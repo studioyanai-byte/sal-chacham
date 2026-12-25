@@ -158,6 +158,32 @@ html.hc .deal{background:#000;color:#fff;border-color:#ffeb3b} html.hc .sprice s
 .wres .wn{flex:1;min-width:0}.wres .wn small{display:block;color:var(--muted);font-size:.8rem}
 .wres .wp{font-weight:800;text-align:end;white-space:nowrap}.wres .wp small{display:block;font-weight:700;font-size:.75rem}
 .wres li.bestp button{background:#e3f5e9;border:2px solid #1a7f3c;border-radius:.8rem;padding:.55rem .5rem;margin:.2rem 0}
+.revov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.revov.hidden{display:none}
+.revp{background:#fff;width:100%;max-width:40rem;max-height:92vh;overflow:auto;border-radius:1rem 1rem 0 0;padding:1rem}
+.revs{border:1px solid var(--line);border-radius:.8rem;padding:.6rem;margin-bottom:.6rem}
+.revi{display:flex;align-items:center;gap:.45rem;min-height:2.9rem;padding:.2rem 0;border-bottom:1px solid var(--line)}
+.revi input{width:1.4rem;height:1.4rem;flex:none}
+.revi small{display:block;color:var(--muted)}
+html.hc .revp{background:#000;color:#fff;border:2px solid #fff}
+.thumb{display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border-radius:.5rem;background:#f3f5f4;font-size:1.35rem;flex:none;overflow:hidden;vertical-align:middle}
+.thumb img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
+.thumb.big{width:4.2rem;height:4.2rem;font-size:2rem;margin-inline-end:.3rem}
+html.hc .thumb{background:#111}
+li .subl,.subl{display:block;font-size:.82rem;font-weight:700;color:#3b2e7a;margin-top:.2rem}
+.subb{font-size:.8rem;padding:.1rem .2rem;min-height:2.75rem}
+.subp{border:1.5px solid #6b5fb5;border-radius:.6rem;padding:.5rem;margin-top:.3rem;background:#f6f4ff}
+.subo{display:flex;align-items:center;gap:.4rem;width:100%;text-align:start;min-height:2.9rem;border:0;border-bottom:1px solid var(--line);background:none;padding:.3rem .2rem;cursor:pointer}
+.subo small{display:block;color:var(--muted);font-size:.75rem}
+.x.sm{min-width:2.75rem;min-height:2.75rem;font-size:.8rem}
+html.hc .subp{background:#000;border-color:#fff} html.hc .subl{color:#d6ccff}
+li .alt,.alt{display:block;font-size:.85rem;background:#eef8f1;border:1.5px solid #1a7f3c;border-radius:.6rem;padding:.35rem .5rem;margin-top:.3rem;color:#0d3d1f}
+html.hc .alt{background:#000;color:#fff;border-color:#8ef0b6}
+li.nf{list-style:none;margin:.6rem 0 .2rem}
+.nfbtn{width:100%;min-height:2.9rem;border:2px dashed #5b6b63;background:#fff;border-radius:.8rem;font-weight:800;font-size:.95rem;color:#1d2a24;cursor:pointer}
+.nfbtn:hover{background:#f1f5f2}
+html.hc .nfbtn{background:#000;color:#fff;border-color:#fff}
+li.simh{list-style:none;padding:.3rem .2rem .4rem}
 [role=option].bestp{background:#e3f5e9;border:2px solid #1a7f3c;border-radius:.6rem}
 html.hc [role=option].bestp{background:#000;border-color:#8ef0b6}
 .btag{display:inline-block;background:#1a7f3c;color:#fff;font-size:.75rem;font-weight:800;border-radius:.5rem;padding:.05rem .45rem;margin-inline-end:.35rem}
@@ -338,6 +364,7 @@ html.nomo *{animation:none!important;transition:none!important;scroll-behavior:a
         </form>
         <p class="hint" id="wCount" role="status" aria-live="polite"></p>
         <ul class="wres" id="wRes"></ul>
+        <p class="hint" id="imgCr" style="font-size:.75rem;margin:.4rem 0 0"></p>
       </div>
       <div id="whereCard"></div>
     </section>
@@ -423,6 +450,12 @@ he:{ name:'עברית', dir:'rtl',
  homeH:'🏠 לפני שיוצאים מהבית', homeBest:'הרשימה הקבועה שלך ({n} מוצרים) הכי משתלמת ב{s}: {t}', homeSave:'חיסכון של {p} לעומת {w}', homeOpen:'פתחו את ההשוואה המלאה', homeEmpty:'בנו רשימת קניות קבועה – ולפני כל יציאה תראו כאן איפה הכי משתלם לקנות אותה.', homeBuild:'⭐ לבניית הרשימה הקבועה', homeMiss:'({n} מוצרים לא נמכרים שם)',
  mfr:'יצרן', bestTag:'💚 הכי משתלם', bestByUnit:'הכי משתלם לפי מחיר ל{u}', bestByPrice:'הכי משתלם לפי מחיר',
  watchOff:'🔔 התראה על ירידת מחיר / מבצע', watchOn:'🔔 במעקב – לחצו להפסקה', watchAdded:'נוסף למעקב. נודיע כשהמחיר ירד או כשיהיה מבצע.', watchRemoved:'הוסר מהמעקב', watchH:'🔔 מוצרים במעקב מחיר', watchHint:'הבדיקה נעשית בכל פתיחה של האפליקציה ובכל עדכון מחירים (המחירים מתעדכנים כל שעה). התראה בטלפון מופיעה רק אם אישרתם התראות בדפדפן.', wDrop:'ירד ב-{p}! עכשיו {n} ב{s}', wPromo:'מבצע חדש: {d} ב{s}', wSame:'ללא שינוי · {n} ב{s}', wUp:'עלה ל-{n}', wSeen:'סמנו כנקרא', alertsH:'🔔 יש {n} עדכוני מחיר על מוצרים שאתם עוקבים אחריהם', alertsOpen:'לצפייה בעדכונים', notifyAsk:'🔔 לקבל התראות גם בטלפון', notifyOn:'✓ התראות בדפדפן מופעלות', notifyNo:'הדפדפן לא מאפשר התראות כאן – העדכונים יופיעו בתוך האפליקציה.', notifTitle:'סל חכם – עדכון מחיר', watchShort:'עקוב', watchShortOn:'במעקב', watchItem:'מעקב מחיר: {n}',
+ nfBtn:'🤔 לא מצאתי – הציעו לי מוצרים דומים', simH:'מוצרים דומים ל״{q}״', simSub:'הזול ביותר ראשון', simNone:'לא מצאנו מוצרים דומים. נסו לכתוב בקיצור (למשל ״קמח״ במקום ״קמח כוסמין מלא״) או לחפש לפי שם החברה.', simAuto:'לא נמצאה התאמה מדויקת – הנה מוצרים דומים:',
+ altH:'💡 חלופה זהה וזולה יותר', altLine:'{n} · {p} ב{s} – חוסך {v}', altSwap:'החלף לחלופה', altSwapped:'הוחלף ל{n}', altSwappedN:'הוחלפו {n} מוצרים לחלופות זולות', altAll:'💡 אפשר לחסוך עוד {v} אם תחליפו {k} מוצרים לחלופות זהות וזולות יותר (לרוב מותג פרטי):', altAllBtn:'החלף את כולם', splitRule:'✂️ פיצול הקנייה בין {a} ל{b} יחסוך רק {p} – פחות מ־50 ₪, אז לא מומלץ לפצל. עדיף לקנות הכול בסניף אחד.', splitBig:'👍 מומלץ לפצל – החיסכון מעל 50 ₪', diffH:'הפרש מהסניף הזול ביותר',
+ kgApprox:'≈ {n} ק״ג', totalForKg:'סה״כ בקירוב {t} ל־{n} ק״ג', kgNote:'⚖️ משקל בקירוב – אפשר לבחור בקפיצות של חצי קילו. המחיר הסופי נקבע בשקילה בקופה.', approxTot:'≈ ',
+ subBtn:'🔄 תחליף אם חסר', subIf:'🔄 אם חסר – {n}', subPickH:'מה להביא אם {n} חסר?', subSearch:'חיפוש מוצר אחר', subSet:'נקבע תחליף: {n}', subRm:'הסר תחליף', subNone:'לא נמצאו מוצרים מתאימים – נסו לחפש.', subUsed:'(תחליף)', subClose:'סגור',
+ imgCredit:'תמונות המוצרים: Open Food Facts (רישיון CC BY-SA), לפי ברקוד. למוצר בלי תמונה מוצג סמל.',
+ revBtn:'✅ סיימתי – לעבור על הרשימה ולאשר', revH:'עוברים על הרשימה', revStep1:'שלב 1 מתוך 2: בדקו את המוצרים. הורידו סימון ממה שלא צריך.', revConfirm:'אישור הרשימה', revH2:'הרשימה אושרה – איך מזמינים?', revStep2:'שלב 2 מתוך 2: לכל סופר – הזמנה באתר שלו, או הגעה לסניף.', revOnline:'🚚 לאתר ההזמנות של {s}', revCopy:'📋 העתק את המוצרים של {s}', revNav:'🧭 ניווט לסניף', revNoOnline:'ל{s} אין כרגע הזמנה אונליין מחוברת – מגיעים לסניף.', revHow:'איך זה עובד: הרשתות עדיין לא מאפשרות לאתר חיצוני להכניס מוצרים ישירות לסל שלהן. לכן הרשימה מועתקת, ונפתח אתר ההזמנות – מדביקים בחיפוש באתר ומוסיפים. כשתהיה הסכמה עם רשת, ההזמנה תיכנס לסל שלה אוטומטית.', revBack:'חזרה לעריכה', revClose:'סגירה', revTot:'סה״כ ב{s}: {t}', revRemoved:'הוסרו {n} מוצרים מהרשימה', revWa:'📤 שליחת כל הרשימה בוואטסאפ',
  nbScan:'סריקה', nbLists:'הרשימות שלי', nbInfo:'מידע ונגישות',
  listsH:'הרשימות שלי', emptyLists:'עוד אין כלום ברשימות. סרקו מוצר והחליטו: קונים כאן, או מוסיפים לרשימה של סופר זול יותר.',
  ifHere:'אם הייתם קונים הכול בסניף שבו סרקתם: {p}', splitPay:'בפיצול הקנייה תשלמו {p} ותחסכו', storesItems:'{s} סניפים · {i} מוצרים',
@@ -497,6 +530,12 @@ ru:{ name:'Русский', dir:'ltr',
  homeH:'🏠 Перед выходом из дома', homeBest:'Ваш постоянный список ({n} товаров) выгоднее всего в {s}: {t}', homeSave:'Экономия {p} по сравнению с {w}', homeOpen:'Открыть полное сравнение', homeEmpty:'Составьте постоянный список – и перед каждым выходом здесь будет видно, где выгоднее его купить.', homeBuild:'⭐ Составить постоянный список', homeMiss:'({n} товаров там не продаются)',
  mfr:'Производитель', bestTag:'💚 Выгоднее всего', bestByUnit:'выгоднее всего по цене за {u}', bestByPrice:'выгоднее всего по цене',
  watchOff:'🔔 Уведомить о снижении цены / акции', watchOn:'🔔 Отслеживается – нажмите, чтобы отключить', watchAdded:'Добавлено в отслеживание. Сообщим о снижении цены или акции.', watchRemoved:'Удалено из отслеживания', watchH:'🔔 Отслеживаемые товары', watchHint:'Проверка выполняется при каждом открытии приложения и обновлении цен (цены обновляются каждый час). Уведомление на телефоне появится, только если вы разрешили уведомления в браузере.', wDrop:'Подешевело на {p}! Сейчас {n} в {s}', wPromo:'Новая акция: {d} в {s}', wSame:'Без изменений · {n} в {s}', wUp:'Подорожало до {n}', wSeen:'Отметить как прочитанное', alertsH:'🔔 {n} изменений цен на отслеживаемые товары', alertsOpen:'Посмотреть', notifyAsk:'🔔 Получать уведомления на телефон', notifyOn:'✓ Уведомления браузера включены', notifyNo:'Браузер не разрешает уведомления здесь – изменения будут видны в приложении.', notifTitle:'Сал Хахам – изменение цены', watchShort:'Следить', watchShortOn:'Слежу', watchItem:'Отслеживать цену: {n}',
+ nfBtn:'🤔 Не нашёл – предложите похожие товары', simH:'Товары, похожие на «{q}»', simSub:'самые дешёвые сначала', simNone:'Похожих товаров не нашлось. Попробуйте короче или поищите по производителю.', simAuto:'Точного совпадения нет – вот похожие товары:',
+ altH:'💡 Такой же товар дешевле', altLine:'{n} · {p} в {s} – экономия {v}', altSwap:'Заменить', altSwapped:'Заменено на {n}', altSwappedN:'Заменено товаров: {n}', altAll:'💡 Можно сэкономить ещё {v}, заменив {k} товаров на такие же, но дешевле (обычно собственная марка сети):', altAllBtn:'Заменить все', splitRule:'✂️ Разделение покупки между {a} и {b} сэкономит только {p} – меньше 50 ₪, поэтому делить не стоит. Лучше купить всё в одном магазине.', splitBig:'👍 Стоит разделить – экономия больше 50 ₪', diffH:'Разница с самым дешёвым магазином',
+ kgApprox:'≈ {n} кг', totalForKg:'Итого примерно {t} за {n} кг', kgNote:'⚖️ Вес приблизительный – можно выбирать по полкило. Окончательная цена – после взвешивания на кассе.', approxTot:'≈ ',
+ subBtn:'🔄 Замена, если нет', subIf:'🔄 Если нет – {n}', subPickH:'Что взять, если нет «{n}»?', subSearch:'Найти другой товар', subSet:'Замена выбрана: {n}', subRm:'Убрать замену', subNone:'Подходящих товаров нет – попробуйте поиск.', subUsed:'(замена)', subClose:'Закрыть',
+ imgCredit:'Фото товаров: Open Food Facts (лицензия CC BY-SA), по штрихкоду. Если фото нет – показан значок.',
+ revBtn:'✅ Готово – проверить и подтвердить список', revH:'Проверка списка', revStep1:'Шаг 1 из 2: проверьте товары. Снимите отметку с ненужных.', revConfirm:'Подтвердить список', revH2:'Список подтверждён – как заказать?', revStep2:'Шаг 2 из 2: для каждого магазина – заказ на его сайте или визит в магазин.', revOnline:'🚚 На сайт заказов {s}', revCopy:'📋 Скопировать товары для {s}', revNav:'🧭 Маршрут к магазину', revNoOnline:'У {s} пока нет подключённого онлайн-заказа – только визит.', revHow:'Как это работает: сети пока не позволяют внешнему сайту класть товары прямо в их корзину. Поэтому список копируется и открывается сайт заказов – вставьте в поиск и добавьте. При договорённости с сетью заказ будет попадать в корзину автоматически.', revBack:'Вернуться к редактированию', revClose:'Закрыть', revTot:'Итого в {s}: {t}', revRemoved:'Удалено товаров: {n}', revWa:'📤 Отправить весь список в WhatsApp',
  nbScan:'Сканер', nbLists:'Мои списки', nbInfo:'Инфо и доступность',
  listsH:'Мои списки', emptyLists:'Списки пока пусты. Отсканируйте товар и решите: купить здесь или добавить в список более дешёвого магазина.',
  ifHere:'Если бы вы купили всё там, где сканировали: {p}', splitPay:'Разделив покупку, вы заплатите {p} и сэкономите', storesItems:'Магазинов: {s} · товаров: {i}',
@@ -571,6 +610,12 @@ am:{ name:'አማርኛ', dir:'ltr',
  homeH:'🏠 ከቤት ከመውጣትዎ በፊት', homeBest:'ቋሚ ዝርዝርዎ ({n} ምርቶች) በ{s} በጣም ርካሽ ነው፦ {t}', homeSave:'ከ{w} ጋር ሲነጻጸር {p} ቁጠባ', homeOpen:'ሙሉ ንጽጽሩን ይክፈቱ', homeEmpty:'ቋሚ የግዢ ዝርዝር ይስሩ – ከመውጣትዎ በፊት የት መግዛት እንደሚሻል እዚህ ያያሉ።', homeBuild:'⭐ ቋሚ ዝርዝር ለመስራት', homeMiss:'({n} ምርቶች እዚያ አይሸጡም)',
  mfr:'አምራች', bestTag:'💚 በጣም አዋጭ', bestByUnit:'በ{u} ዋጋ በጣም አዋጭ', bestByPrice:'በዋጋ በጣም አዋጭ',
  watchOff:'🔔 ዋጋ ሲቀንስ / ቅናሽ ሲኖር አሳውቀኝ', watchOn:'🔔 እየተከታተለ ነው – ለማቆም ይጫኑ', watchAdded:'ወደ ክትትል ተጨምሯል። ዋጋ ሲቀንስ ወይም ቅናሽ ሲኖር እናሳውቃለን።', watchRemoved:'ከክትትል ተወግዷል', watchH:'🔔 የሚከታተሉ ምርቶች', watchHint:'ፍተሻው መተግበሪያውን በከፈቱ ቁጥርና ዋጋ ሲዘመን ይከናወናል (ዋጋዎች በየሰዓቱ ይዘመናሉ)። በስልክ ማሳወቂያ የሚታየው በአሳሹ ማሳወቂያ ከፈቀዱ ብቻ ነው።', wDrop:'በ{p} ቀንሷል! አሁን {n} በ{s}', wPromo:'አዲስ ቅናሽ፦ {d} በ{s}', wSame:'ለውጥ የለም · {n} በ{s}', wUp:'ወደ {n} ጨምሯል', wSeen:'እንደተነበበ ምልክት አድርግ', alertsH:'🔔 በሚከታተሏቸው ምርቶች ላይ {n} የዋጋ ለውጦች', alertsOpen:'ለውጦቹን ይመልከቱ', notifyAsk:'🔔 በስልክም ማሳወቂያ ተቀበል', notifyOn:'✓ የአሳሽ ማሳወቂያዎች በርተዋል', notifyNo:'አሳሹ እዚህ ማሳወቂያ አይፈቅድም – ለውጦቹ በመተግበሪያው ውስጥ ይታያሉ።', notifTitle:'ሳል ሐሓም – የዋጋ ለውጥ', watchShort:'ተከታተል', watchShortOn:'እየተከታተለ', watchItem:'ዋጋ ተከታተል፦ {n}',
+ nfBtn:'🤔 አላገኘሁም – ተመሳሳይ ምርቶችን አሳዩኝ', simH:'ከ«{q}» ጋር ተመሳሳይ ምርቶች', simSub:'በጣም ርካሹ መጀመሪያ', simNone:'ተመሳሳይ ምርቶች አልተገኙም። በአጭሩ ይጻፉ ወይም በአምራቹ ስም ይፈልጉ።', simAuto:'ትክክለኛ ተዛማጅ የለም – ተመሳሳይ ምርቶች እነሆ፦',
+ altH:'💡 ተመሳሳይና ርካሽ አማራጭ', altLine:'{n} · {p} በ{s} – {v} ይቆጥባል', altSwap:'ቀይር', altSwapped:'ወደ {n} ተቀይሯል', altSwappedN:'{n} ምርቶች ተቀይረዋል', altAll:'💡 {k} ምርቶችን በተመሳሳይና ርካሽ አማራጮች ቢቀይሩ ተጨማሪ {v} መቆጠብ ይችላሉ (በአብዛኛው የሱቁ የግል ምርት)፦', altAllBtn:'ሁሉንም ቀይር', splitRule:'✂️ ግዢውን በ{a}ና በ{b} መከፋፈል {p} ብቻ ይቆጥባል – ከ50 ₪ በታች ስለሆነ አይመከርም። ሁሉንም በአንድ ሱቅ መግዛት ይሻላል።', splitBig:'👍 መከፋፈል ይመከራል – ቁጠባው ከ50 ₪ በላይ ነው', diffH:'ከርካሹ ሱቅ ያለው ልዩነት',
+ kgApprox:'≈ {n} ኪ.ግ', totalForKg:'በግምት {t} ለ{n} ኪ.ግ', kgNote:'⚖️ ክብደቱ ግምታዊ ነው – በግማሽ ኪሎ መምረጥ ይቻላል። የመጨረሻው ዋጋ በክፍያ ቦታ ሲመዘን ይወሰናል።', approxTot:'≈ ',
+ subBtn:'🔄 ከሌለ ምትክ', subIf:'🔄 ከሌለ – {n}', subPickH:'{n} ከሌለ ምን ይምጣ?', subSearch:'ሌላ ምርት ፈልግ', subSet:'ምትክ ተመርጧል፦ {n}', subRm:'ምትኩን አስወግድ', subNone:'ተስማሚ ምርቶች አልተገኙም – ይፈልጉ።', subUsed:'(ምትክ)', subClose:'ዝጋ',
+ imgCredit:'የምርት ፎቶዎች፦ Open Food Facts (CC BY-SA ፈቃድ)፣ በባርኮድ። ፎቶ ከሌለ ምልክት ይታያል።',
+ revBtn:'✅ ጨርሻለሁ – ዝርዝሩን ገምግሞ ማረጋገጥ', revH:'ዝርዝሩን መገምገም', revStep1:'ደረጃ 1 ከ2፦ ምርቶቹን ያረጋግጡ። የማያስፈልገውን ምልክት ያንሱ።', revConfirm:'ዝርዝሩን አረጋግጥ', revH2:'ዝርዝሩ ተረጋግጧል – እንዴት ይዘዛል?', revStep2:'ደረጃ 2 ከ2፦ ለእያንዳንዱ ሱቅ – በድረ-ገጹ ማዘዝ ወይም ወደ ሱቁ መሄድ።', revOnline:'🚚 ወደ {s} የትዕዛዝ ድረ-ገጽ', revCopy:'📋 የ{s} ምርቶችን ቅዳ', revNav:'🧭 ወደ ሱቁ አቅጣጫ', revNoOnline:'{s} ገና የተገናኘ የመስመር ላይ ትዕዛዝ የለውም – ወደ ሱቁ ይሂዱ።', revHow:'እንዴት እንደሚሠራ፦ ሰንሰለቶቹ ውጫዊ ድረ-ገጽ ምርቶችን በቀጥታ ወደ ጋሪያቸው እንዲያስገባ ገና አይፈቅዱም። ስለዚህ ዝርዝሩ ይቀዳል የትዕዛዝ ድረ-ገጹም ይከፈታል – በፍለጋው ይለጥፉ። ከሰንሰለት ጋር ስምምነት ሲኖር ትዕዛዙ በራሱ ይገባል።', revBack:'ወደ ማስተካከያ ተመለስ', revClose:'ዝጋ', revTot:'ጠቅላላ በ{s}፦ {t}', revRemoved:'{n} ምርቶች ተወግደዋል', revWa:'📤 ሙሉውን ዝርዝር በWhatsApp ላክ',
  nbScan:'ቅኝት', nbLists:'የእኔ ዝርዝሮች', nbInfo:'መረጃና ተደራሽነት',
  listsH:'የእኔ ዝርዝሮች', emptyLists:'ዝርዝሮቹ ገና ባዶ ናቸው። ምርት ይቃኙና ይወስኑ፦ እዚህ ይግዙ ወይም ርካሽ ሱቅ ዝርዝር ውስጥ ያስገቡ።',
  ifHere:'ሁሉንም በቃኙበት ሱቅ ቢገዙ፦ {p}', splitPay:'ግዢውን ሲከፋፍሉ {p} ይከፍላሉ፤ የሚቆጥቡት', storesItems:'{s} ሱቆች · {i} ምርቶች',
@@ -708,8 +753,8 @@ function saveProf(){ LS.set('salchacham3:profiles',PROF); }
 function pidOf(code){const i=CODEIDX.get(String(code).replace(/^0+/,'')); return i===undefined?-1:i;}
 function hydrate(raw){ // persisted by barcode -> in-memory by product index
   const st=STORES.map(s=>s.id);
-  state.items=(raw.items||[]).map(it=>({...it,pid:pidOf(it.code)})).filter(it=>it.pid>=0&&st.includes(it.sid)&&st.includes(it.fromSid));
-  state.fixed=(raw.fixed||[]).map(f=>f.custom?{custom:String(f.custom),qty:f.qty||1}:{pid:pidOf(f.code),qty:f.qty||1}).filter(f=>f.custom||f.pid>=0);
+  state.items=(raw.items||[]).map(it=>{ const o={...it,pid:pidOf(it.code)}; delete o.sub; if(it.subc){const sp=pidOf(it.subc); if(sp>=0)o.sub=sp;} return o; }).filter(it=>it.pid>=0&&st.includes(it.sid)&&st.includes(it.fromSid));
+  state.fixed=(raw.fixed||[]).map(f=>{ if(f.custom)return {custom:String(f.custom),qty:f.qty||1}; const o={pid:pidOf(f.code),qty:f.qty||1}; if(f.sub){const sp=pidOf(f.sub); if(sp>=0)o.sub=sp;} return o; }).filter(f=>f.custom||f.pid>=0);
   state.hist={}; for(const [c,n] of Object.entries(raw.hist||{})){const i=pidOf(c); if(i>=0)state.hist[i]=n;}
   state.watch=(raw.watch||[]).map(w=>({...w,pid:pidOf(w.code)})).filter(w=>w.pid>=0);
 }
@@ -717,10 +762,33 @@ function loadState(){ state={here:'rl041',radius:10,far:true,items:[],fixed:[],w
  const s=store.get(); if(s&&typeof s==='object'){ for(const k of ['here','radius','far','lang','autoLoc','loc'])if(s[k]!==undefined)state[k]=s[k]; state.a11y=Object.assign({fs:0,hc:false,ul:false,mo:false},s.a11y||{}); hydrate(s); }
  if(!STORES.some(s=>s.id===state.here))state.here='rl041'; if(!I18N[state.lang])state.lang='he'; L=state.lang; if(state.loc)setDistances(state.loc[0],state.loc[1]); }
 function save(){ const o={loc:state.loc,here:state.here,radius:state.radius,far:state.far,lang:state.lang,autoLoc:state.autoLoc,a11y:state.a11y,
-  items:state.items.map(it=>({code:PRODUCTS[it.pid].code,sid:it.sid,fromSid:it.fromSid,qty:it.qty,got:it.got})),
-  fixed:state.fixed.map(f=>f.custom?{custom:f.custom,qty:f.qty}:{code:PRODUCTS[f.pid].code,qty:f.qty}),
+  items:state.items.map(it=>({code:PRODUCTS[it.pid].code,sid:it.sid,fromSid:it.fromSid,qty:it.qty,got:it.got,subc:it.sub!=null&&PRODUCTS[it.sub]?PRODUCTS[it.sub].code:undefined})),
+  fixed:state.fixed.map(f=>f.custom?{custom:f.custom,qty:f.qty}:{code:PRODUCTS[f.pid].code,qty:f.qty,sub:f.sub!=null&&PRODUCTS[f.sub]?PRODUCTS[f.sub].code:undefined}),
   hist:Object.fromEntries(Object.entries(state.hist).map(([i,n])=>[PRODUCTS[i].code,n])), watch:watchOut()}; store.set(o); PROF.lang=state.lang; saveProf(); }
 let current=null, qty=1;
+/* Product thumbnails: looked up by barcode in Open Food Facts (open database, CC BY-SA), only for rows on screen,
+   at most ~1 request/second, cached on the device (misses re-checked after 30 days). Emoji when there is no photo. */
+const IMGK='salchacham:img'; let IMGC={}; try{ IMGC=JSON.parse(localStorage.getItem(IMGK)||'{}')||{}; }catch(e){ IMGC={}; }
+function imgSave(){ try{ const k=Object.keys(IMGC); if(k.length>4000)k.slice(0,k.length-4000).forEach(x=>delete IMGC[x]); localStorage.setItem(IMGK,JSON.stringify(IMGC)); }catch(e){} }
+function imgOk(code){ return /^\d{8,14}$/.test(code)&&!/^(2|0{3})/.test(code); }
+function thumbOf(p,big){ if(!p)return ''; const c=p.code||'', hit=IMGC[c];
+  if(hit&&hit.u) return `<span class="thumb${big?' big':''}" aria-hidden="true"><img src="${esc(hit.u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='${p.emoji}'"></span>`;
+  return `<span class="thumb${big?' big':''}" aria-hidden="true"${!p.produce&&imgOk(c)&&!(hit&&Date.now()-hit.t<2592e6)?` data-img="${esc(c)}"`:''}>${p.emoji}</span>`; }
+const IMGQ=[]; let imgBusy=0, imgIO=null;
+function imgPump(){ if(imgBusy>=2||!IMGQ.length)return; const el=IMGQ.shift(), c=el.dataset.img; if(!c||!el.isConnected){ imgPump(); return; }
+  const hit=IMGC[c]; if(hit&&(hit.u||Date.now()-hit.t<2592e6)){ imgPut(c); imgPump(); return; }
+  imgBusy++; fetch(`https://world.openfoodfacts.org/api/v2/product/${c}.json?fields=image_front_thumb_url,image_front_small_url,image_thumb_url`,{headers:{'Accept':'application/json'}})
+   .then(r=>r.ok?r.json():null).then(j=>{ const pr=j&&j.product||{}; const u=pr.image_front_small_url||pr.image_front_thumb_url||pr.image_thumb_url||''; IMGC[c]=u&&/^https:\/\//.test(u)?{u}:{t:Date.now()}; imgSave(); imgPut(c); })
+   .catch(()=>{}).finally(()=>{ imgBusy--; setTimeout(imgPump,600); }); }
+function imgPut(c){ const h=IMGC[c]; document.querySelectorAll(`.thumb[data-img="${c}"]`).forEach(el=>{ el.removeAttribute('data-img'); if(h&&h.u){ const em=el.textContent; el.textContent=''; const im=new Image(); im.alt=''; im.loading='lazy'; im.referrerPolicy='no-referrer'; im.onerror=()=>{el.textContent=em;}; im.src=h.u; el.appendChild(im); } }); }
+function imgScan(root){ if(!('IntersectionObserver' in window)||!('fetch' in window))return; if(!imgIO)imgIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ imgIO.unobserve(e.target); IMGQ.push(e.target); imgPump(); } }),{rootMargin:'200px'});
+  (root||document).querySelectorAll('.thumb[data-img]:not([data-obs])').forEach(el=>{ el.setAttribute('data-obs','1'); imgIO.observe(el); }); }
+try{ new MutationObserver(ms=>{ if(ms.some(m=>m.addedNodes.length))imgScan(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+/* Produce sold by weight: quantities in half-kilo steps, always shown as approximate. */
+function qStep(p){ return p&&p.produce?0.5:1; }
+function qAdd(p,q,d){ const st=qStep(p); return Math.max(st,Math.min(99,Math.round((q+d*st)*2)/2)); }
+function qFmt(p,q){ return p&&p.produce?T('kgApprox',{n:String(q).replace('.5','½').replace(/^0½$/,'½')}):String(q); }
+function totFor(p,t,n){ return p&&p.produce?T('totalForKg',{t,n:String(n).replace('.5','½').replace(/^0½$/,'½')}):T('totalFor',{t,n}); }
 
 // ================= HELPERS =================
 const $=id=>document.getElementById(id);
@@ -757,6 +825,25 @@ function bestPick(rows){ // rows: [{p,price}] -> {id,by}
 function bestLabel(bp){ if(!bp)return ''; const u={kg:L==='he'?'ק״ג':L==='ru'?'кг':'ኪ.ግ',l:L==='he'?'ליטר':L==='ru'?'литр':'ሊትር',u:L==='he'?'יחידה':L==='ru'?'штуку':'አሃድ'}[bp.by]; return bp.by?T('bestByUnit',{u}):T('bestByPrice'); }
 // Order rows so the cheapest real match is always first: true matches first, sorted by price per kg/litre/unit
 // when the sizes are comparable (otherwise by price); loosely related products after them, also cheapest first.
+let LASTSHOWN=new Set();
+/* "Not found" helper: products that resemble the query (shared word start, small typos, partial words,
+   or the same product family as the first results), excluding what was already shown. Cheapest first. */
+function similarProducts(q,exclude){ nnames(); const words=[...new Set(heTerms(q).flatMap(t=>norm(t).split(' ')))].filter(w=>w.length>=2); if(!words.length)return [];
+  const fam=new Set([...(exclude||[])].slice(0,8).map(i=>PRODUCTS[i]&&PRODUCTS[i].emoji).filter(e=>e&&e!=='🛒'));
+  const sc=new Float32Array(PRODUCTS.length), out=[];
+  for(let i=0;i<PRODUCTS.length;i++){ if(exclude&&exclude.has(i))continue; const p=PRODUCTS[i]; if(p.custom)continue; const toks=NN0[i].split(' '); let s0=0;
+    for(const w of words){ let best=0; toks.forEach((t,k)=>{ if(t.length<2)return; let v=0;
+        if(t===w)v=2.5; else if(w.length>=3&&t.length>=3&&t.slice(0,3)===w.slice(0,3))v=1.5; else if(w.length>=4&&t.length>=3&&lev(t,w)<=1)v=1.5; else if(w.length>=3&&(t.includes(w)||(t.length>=3&&w.includes(t))))v=1;
+        if(v&&k===0)v+=0.5; if(v>best)best=v; }); s0+=best; }
+    if(fam.size&&fam.has(p.emoji))s0+=s0?0.5:0.7;
+    if(s0>=0.7){ sc[i]=s0; out.push(i); } }
+  out.sort((a,b)=>sc[b]-sc[a]); const top=out.slice(0,300); const rel=new Uint8Array(PRODUCTS.length); const mx=top.length?sc[top[0]]:0;
+  top.forEach(i=>rel[i]=sc[i]>=Math.max(1.5,mx-1)?2:1); LASTREL=rel; return top.map(i=>PRODUCTS[i]); }
+function nfButton(kind){ return `<li class="nf"><button class="nfbtn" data-nf="${kind}">${esc(T('nfBtn'))}</button></li>`; }
+function showSimilar(kind,auto){ const isW=kind==='where', box=isW?$('wRes'):$('results'), q=(isW?$('wq'):$('q')).value.trim(); if(!q)return;
+  const list=similarProducts(q,auto?new Set():LASTSHOWN), rows=list.length?resRows(list,state.radius,isW?'data-wpi':'data-pi',false,30):'';
+  box.className='wres'; box.innerHTML=`<li class="simh"><h3 id="simH-${kind}" tabindex="-1" style="margin:.2rem 0 0;font-size:1rem">${auto?esc(T('simAuto'))+' ':''}${esc(T('simH',{q}))}</h3>${rows?`<small class="hint">${esc(T('simSub'))}</small>`:''}</li>`+(rows||`<li class="hint">${esc(T('simNone'))}</li>`);
+  if(isW)$('wCount').textContent=''; announce(rows?T('simH',{q}):T('simNone')); if(!auto){ const h=$('simH-'+kind); h&&h.focus(); } }
 function cheapOrder(rows){ if(rows.length<2)return {rows,bp:null};
   const tier=r=>LASTREL?LASTREL[r.p.id]:1, top=Math.max(...rows.map(tier)); if(top<=0)return {rows,bp:null}; /* only typo/fuzzy matches: keep relevance order */ let main=top>0?rows.filter(r=>tier(r)===top):rows, rest=top>0?rows.filter(r=>tier(r)!==top):[];
   const nu=main.map(r=>({r,n:normUnit(r.p,r.price)})); const cnt={}; nu.forEach(x=>{ if(x.n)cnt[x.n.b]=(cnt[x.n.b]||0)+1; });
@@ -765,9 +852,9 @@ function cheapOrder(rows){ if(rows.length<2)return {rows,bp:null};
   nu.sort((a,b)=>key(a)-key(b)||a.r.price-b.r.price); /* loosely related products keep the search's relevance order */
   const out=nu.map(x=>x.r).concat(rest); return {rows:out,bp:main.length>=1&&out[0]?{id:out[0].p.id,by:useU?base:null}:null}; }
 function resRows(list,R,attr,noSort,lim){ let rows=list.map(p=>{const r=cheapestIn(p.id,R); return {p,r,price:r[0]?r[0].price:0};}).filter(x=>x.r.length);
-  let bp=null; if(!noSort){ const o=cheapOrder(rows); rows=o.rows; bp=rows.length>1?o.bp:null; } rows=rows.slice(0,lim||60);
+  let bp=null; if(!noSort){ const o=cheapOrder(rows); rows=o.rows; bp=rows.length>1?o.bp:null; } rows=rows.slice(0,lim||60); LASTSHOWN=new Set(rows.map(r=>r.p.id));
   return rows.map(({p,r})=>{ const b=r[0], hi=r[r.length-1], isB=bp&&bp.id===p.id, up=unitPrice(p,b.price);
-    return `<li${isB?' class="bestp"':''}><button ${attr}="${p.id}">${isB?`<span class="sr-only">${esc(T('bestTag'))}: </span>`:''}<span aria-hidden="true" style="font-size:1.4rem">${p.emoji}</span><span class="wn">${isB?`<span class="btag" aria-hidden="true">${esc(T('bestTag'))}</span>`:''}${esc(pName(p))}${pBrand(p)?` <span class="brand">${esc(pBrand(p))}</span>`:''}<small>${esc([pSize(p),up].filter(Boolean).join(' · '))}</small><small>${esc(T('cheapestAt',{s:sName(b.s.id)+' '+sCity(b.s.id),p:kmTxt(b.s.km)}))}</small>${isB?`<small class="bby">${esc(bestLabel(bp))}</small>`:''}</span><span class="wp">${money(b.price)}${r.length>1&&hi.price>b.price?`<small style="color:var(--brand)"><bdi dir="ltr">−${Math.round((hi.price-b.price)/hi.price*100)}%</bdi></small>`:''}</span></button></li>`; }).join(''); }
+    return `<li${isB?' class="bestp"':''}><button ${attr}="${p.id}">${isB?`<span class="sr-only">${esc(T('bestTag'))}: </span>`:''}${thumbOf(p)}<span class="wn">${isB?`<span class="btag" aria-hidden="true">${esc(T('bestTag'))}</span>`:''}${esc(pName(p))}${pBrand(p)?` <span class="brand">${esc(pBrand(p))}</span>`:''}<small>${esc([pSize(p),up].filter(Boolean).join(' · '))}</small><small>${esc(T('cheapestAt',{s:sName(b.s.id)+' '+sCity(b.s.id),p:kmTxt(b.s.km)}))}</small>${isB?`<small class="bby">${esc(bestLabel(bp))}</small>`:''}</span><span class="wp">${money(b.price)}${r.length>1&&hi.price>b.price?`<small style="color:var(--brand)"><bdi dir="ltr">−${Math.round((hi.price-b.price)/hi.price*100)}%</bdi></small>`:''}</span></button></li>`; }).join(''); }
 function promoText(pr){ if(!pr)return ''; if(pr.mq>1) return T('promo').multi.replace('{n}',pr.mq).replace('{p}',money(pr.t))+' · '+money(pr.e)+' '+T('perUnitShort'); return (L==='he'&&pr.d)?pr.d:T('promo').sale; }
 function promoBadge(pa){ const pr=pa.promo; if(!pr)return ''; return pr.mq>1?T('dealBadge',{n:pr.mq,t:money(pr.t)}):T('saleSingle',{e:money(pr.e),r:money(pa.reg)}); }
 function rowNote(pa){ const pr=pa&&pa.promo; if(!pr||pr.mq<=1)return ''; return `<small class="pn">${esc(pr.applies?T('perUnitInDeal',{n:pr.mq,t:money(pr.t)}):T('perOneDeal',{n:pr.mq}))}</small>`; }
@@ -777,6 +864,28 @@ function promoBlock(pa,q,btnId){ const pr=pa&&pa.promo; if(!pr)return '';
   if(!pr.applies) return `<div class="deal"><strong>🏷️ ${esc(T('dealT',{n:pr.mq,t:money(pr.t)}))}</strong><span>${esc(T('dealNot',{r:money(pa.reg),n:pr.mq,e:money(pr.e)}))}</span>${name}<button class="dealbtn" id="${btnId}" data-mq="${pr.mq}">${esc(T('buyDeal',{n:pr.mq}))}</button></div>`;
   return `<div class="deal"><strong>🏷️ ${esc(T('dealT',{n:pr.mq,t:money(pr.t)}))}</strong><span>${esc(T('dealYes',{e:money(pa.price),r:money(pa.reg),t:money(pa.price*q),n:q}))}</span>${name}</div>`; }
 function staleTxt(s){ if(!s.upd)return ''; const h=(Date.parse(DATA_GEN)-Date.parse(s.upd))/36e5; return h>12?' · '+esc(T('staleNote',{t:fmtTime(s.upd)})):''; }
+/* Cheaper identical alternative: same product type (first two words of the name, e.g. "שמן קנולה"), same kind of unit,
+   size within ±25%, same fat % and same qualifiers (organic, light, gluten-free...). Usually a private label. */
+const ALTQ=['אורגני','לייט','דיאט','זירו','ללא','מופחת','מלא','מלאה','דל','דלת','כשר','לפסח','טבעוני','צמחי','קפוא','מעושן','חריף','מתוק','מומלח','לא'];
+const ALTSTOP=new Set(['גרם','גר','ג','ליטר','ל','מל','מ"ל','קג','ק"ג','יח','יחידות','יח\'','במשקל','פחית','בקבוק','ארוז','שקית','מארז','רמי','לוי','רמילוי','רמיל','רמ','יו','יוחננוף','טיב','טעם','שופרסל','אושר','עד','וילי','פוד','ויליפוד','מותג','פרטי','בע"מ','גדול','קטן','חדש','מבצע','x','X']);
+let ALTBR=null; function altBrandToks(){ if(!ALTBR){ ALTBR=new Set(); brandList().forEach(b=>norm(b).split(' ').forEach(w=>{ if(w.length>1)ALTBR.add(w); })); } return ALTBR; }
+function coreToks(i){ const br=altBrandToks(), own=new Set(norm(pBrand(PRODUCTS[i])||'').split(' ')); return NN0[i].split(' ').filter(w=>w.length>1&&!/\d/.test(w)&&!ALTSTOP.has(w)&&!br.has(w)&&!own.has(w)); }
+function tokEq(a,b){ return a===b||(a.length>=3&&b.length>=3&&(a.startsWith(b)||b.startsWith(a))); }
+function sameCore(i,j){ const a=coreToks(i).slice(0,3), b=coreToks(j).slice(0,3); if(a.length<2||b.length<2)return false; if(a.length!==b.length)return false; const n=a.length;
+  if(!tokEq(a[0],b[0]))return false; const A=a.slice(0,n), B=b.slice(0,n); return A.every(x=>B.some(y=>tokEq(x,y)))&&B.every(y=>A.some(x=>tokEq(x,y))); }
+let ALTIX=null; function altKey(i){ const t=coreToks(i); return t.length>=2?t[0]:null; }
+function altSig(i){ const n=' '+NN0[i]+' '; return ALTQ.filter(w=>n.includes(' '+w+' ')).join(',')+'|'+(n.match(/\d+(\.\d+)?%/g)||[]).join(','); }
+function cheapAlt(pi,qty,sid){ const p=PRODUCTS[pi]; if(!p||p.custom||p.produce||!p.q||!p.u)return null; nnames();
+  if(!ALTIX){ ALTIX=new Map(); PRODUCTS.forEach((x,i)=>{ if(x.produce||!x.q||!x.u)return; const k=altKey(i); if(!k)return; if(!ALTIX.has(k))ALTIX.set(k,[]); ALTIX.get(k).push(i); }); }
+  const k=altKey(pi); if(!k)return null; const R=state.radius, at=(i,q)=>{ if(!sid)return cheapestIn(i,R)[0]; const v=priceAt(i,sid,q||1); return v?{...v,s:storeObj(sid)}:null; }, me=at(pi,qty); if(!me)return null; const nm=normUnit(p,me.price); if(!nm)return null; const sig=altSig(pi); qty=qty||1;
+  let best=null; for(const i of ALTIX.get(k)||[]){ if(i===pi)continue; const c=PRODUCTS[i]; const n2=normUnit(c,1); if(!n2||n2.b!==nm.b)continue;
+    const ratio=(nm.v/me.price)/(n2.v); /* = size(c)/size(p) */ if(ratio<0.75||ratio>1.34)continue; if(altSig(i)!==sig)continue; if(!sameCore(pi,i))continue;
+    const b=at(i,qty); if(!b)continue; const nv=normUnit(c,b.price).v; if(nv>nm.v*0.92)continue;
+    const save=(me.price-b.price*(1/ratio))*qty; if(save<0.5)continue; if(!best||save>best.save)best={pid:i,b,save,ratio}; }
+  return best; }
+function altHtml(pi,qty,swapIx){ const a=cheapAlt(pi,qty); if(!a)return ''; const c=PRODUCTS[a.pid];
+  return `<div class="alt"><strong>${esc(T('altH'))}:</strong> ${esc(T('altLine',{n:pName(c)+(pSize(c)?' '+pSize(c):''),p:money(a.b.price),s:sName(a.b.s.id),v:money(a.save)}))}
+   ${swapIx!==undefined?` <button class="lnk" data-swap="${swapIx}" data-to="${a.pid}">${esc(T('altSwap'))}<span class="sr-only"> – ${esc(pName(c))}</span></button>`:` <button class="lnk" data-open="${a.pid}">🔍<span class="sr-only"> ${esc(pName(c))}</span></button>`}</div>`; }
 function similarFor(pi,R,exclude){ // similar products sold in stores that don't carry this one
   const p=PRODUCTS[pi]; const fw=eqKey(p).split('|')[0].split(' ')[0]; if(!fw)return [];
   const have=new Set(carriers(pi).map(s=>s.id)); const stores=STORES.filter(s=>(s.km<=R||s.id===state.here)&&!have.has(s.id)); if(!stores.length)return [];
@@ -819,7 +928,7 @@ function eanSvg(code,label){const d=code.split('').map(Number);let bits='101';co
   return `<svg viewBox="0 0 ${w} 76" role="img" aria-label="${esc(label)} – ${code}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr"><rect width="${w}" height="76" fill="#fff"/><g fill="#000">${r}</g><text x="${w/2}" y="74" font-size="9" text-anchor="middle" font-family="monospace" fill="#000">${code}</text></svg>`;}
 
 // ================= RENDER STATIC TEXT =================
-function applyLang(){
+function applyLang(){ try{ $('imgCr').textContent=T('imgCredit'); }catch(e){}
   const D=I18N[L]; document.documentElement.lang=L; document.documentElement.dir=D.dir; document.title=D.appName+' – '+D.tagline;
   $('skip').textContent=T('skip'); $('appName').textContent=T('appName'); $('tagline').textContent=T('tagline');
   $('trial').innerHTML=`<span aria-hidden="true">🧪</span><span style="flex:1"><strong>${esc(T('trialStrong'))}</strong> ${esc(T('trialText',{t:fmtTime(DATA_GEN)}))}</span><button class="lnk" id="updBtn" style="min-height:2.75rem;white-space:nowrap">${esc(T('upd'))}</button>`;
@@ -899,15 +1008,15 @@ $('chips').onclick=e=>{const b=e.target.closest('button[data-pi]'); if(b)showPro
 $('toLists').onclick=()=>go('lists');
 ['scan','where','lists','info'].forEach(t=>$('nb-'+t).onclick=()=>go(t));
 $('searchForm').onsubmit=e=>{e.preventDefault();search();};
-$('results').onclick=e=>{const b=e.target.closest('button[data-pi]'); if(b){$('results').innerHTML='';showProduct(+b.dataset.pi);}};
+$('results').onclick=e=>{ if(e.target.closest('[data-nf]')){showSimilar('scan');return;} const b=e.target.closest('button[data-pi]'); if(b){$('results').innerHTML='';showProduct(+b.dataset.pi);}};
 
 function search(){
   const q=$('q').value.trim(), box=$('results'); box.innerHTML=''; hideErr(); if(!q)return;
   if(/^\d{8,14}$/.test(q)){const i=findByCode(q); if(i>=0){showProduct(i);return;} showErr(T('unknownCode',{c:esc(q)}));return;}
   const hits=searchProducts(q,500);
-  if(!hits.length){box.innerHTML=`<li class="hint">${esc(T('notFound'))}</li>`;return;}
+  if(!hits.length){showSimilar('scan',true);return;}
   if(hits.length===1){showProduct(hits[0].id);return;}
-  box.className='wres'; box.innerHTML=resRows(hits,state.radius,'data-pi',false,25)||hits.map(p=>`<li><button data-pi="${p.id}"><span class="wn">${esc(pName(p))} <small>${esc(pMeta(p))}</small></span></button></li>`).join('');
+  box.className='wres'; box.innerHTML=(resRows(hits,state.radius,'data-pi',false,25)||hits.map(p=>`<li><button data-pi="${p.id}"><span class="wn">${esc(pName(p))} <small>${esc(pMeta(p))}</small></span></button></li>`).join(''))+nfButton('scan');
 }
 function showErr(html){const e=$('scanErr');e.innerHTML=html;e.classList.remove('hidden');}
 function hideErr(){$('scanErr').classList.add('hidden');}
@@ -982,17 +1091,17 @@ function showProduct(pi,noScroll){
   let h=`<article class="card" aria-labelledby="pTitle">
    <div class="verdict v-${r.k}">
      <p class="lbl" style="margin:0"><span aria-hidden="true">${r.icon}</span> <span>${esc(T('r_'+r.k))}</span> · <span>${esc(sFull(here))}</span></p>
-     <h2 id="pTitle" tabindex="-1"><span aria-hidden="true">${p.emoji}</span> ${esc(pName(p))} <span class="size">${esc(pSize(p))}</span></h2>
+     <h2 id="pTitle" tabindex="-1">${thumbOf(p,true)} ${esc(pName(p))} <span class="size">${esc(pSize(p))}</span></h2>
      ${pBrand(p)?`<p class="mfr" style="margin:0">🏭 ${esc(T('mfr'))}: <strong>${esc(pBrand(p))}</strong></p>`:''}
      ${hereOk?`<p class="price" style="margin:0">${money(ph.price)} <span class="unit">${esc(p.produce?T('perKg'):T('unitWord'))}</span></p>
      ${up?`<p class="unit" style="margin:0">${esc(up)}</p>`:''}`:`<p class="price" style="margin:0;font-size:1.2rem">${esc(T('notHere'))}</p>`}
      ${r.ref?`<p class="ref" style="margin:0">${esc(T('normal',{p:money(r.ref)}))}${hereOk&&r.k!=='na'?` · <span dir="ltr">${esc(dTxt)}</span>`:''}</p>`:''}
-     ${hereOk&&qty>1?`<p class="unit" style="margin:0;font-weight:700">${esc(T('totalFor',{t:money(ph.price*qty),n:qty}))}</p>`:''}
+     ${hereOk&&qty!==1?`<p class="unit" style="margin:0;font-weight:700">${esc(totFor(p,money(ph.price*qty),qty))}</p>`:''}
      ${hereOk?promoBlock(ph,qty,'dealP'):''}
      <div class="meter ${r.k==='na'?'hidden':''}" aria-hidden="true"><i style="background:#c3e05a"></i><i style="background:#3fd27f"></i><i style="background:#ffb454"></i><i style="background:#ff7a72"></i><span class="pin" style="left:${pinPct}%"></span></div>
    </div>
    <div class="actions">
-     <div class="qty" role="group" aria-label="${esc(T('qty'))}"><button id="qDec" aria-label="${esc(T('dec'))}">−</button><output id="qv" aria-live="polite">${qty}</output><button id="qInc" aria-label="${esc(T('inc'))}">+</button></div>
+     <div class="qty" role="group" aria-label="${esc(T('qty'))}"><button id="qDec" aria-label="${esc(T('dec'))}">−</button><output id="qv" aria-live="polite">${esc(qFmt(p,qty))}</output><button id="qInc" aria-label="${esc(T('inc'))}">+</button></div>${p.produce?`<p class="hint" style="margin:.3rem 0 0;width:100%">${esc(T('kgNote'))}</p>`:''}
      ${hereOk?`<button class="btn pri" data-add="${here}">🛒 ${esc(T('addCart'))}</button>`:''}
    </div>`;
   h+=`<div class="l2" style="padding:.6rem .9rem 0"><button class="lnk" id="toWhere">🔍 ${esc(T('openWhere'))}</button>${fixedBtn(pi,'fxP')}${watchBtn(pi,'wtP')}</div>`;
@@ -1019,10 +1128,11 @@ function showProduct(pi,noScroll){
       <a class="navl" href="${mapsUrl(n.s.id)}" target="_blank" rel="noopener" >🗺️ ${esc(T('maps'))}<span class="sr-only"> Google – ${esc(sFull(n.s.id))}</span></a></div>`}</li>`;});
   h+='</ul>';
   const sim=similarFor(pi,R); if(sim.length){ h+=`<h3 class="sect" style="margin:0">${esc(T('similarH'))}</h3><ul class="stores">`+sim.map(o=>`<li class="store"><div class="l1"><span aria-hidden="true">${PRODUCTS[o.pi].emoji}</span><div class="sinfo"><div class="sname">${esc(pName(PRODUCTS[o.pi]))}${pBrand(PRODUCTS[o.pi])?` <span class="brand">${esc(pBrand(PRODUCTS[o.pi]))}</span>`:''}</div><div class="smeta">${esc(sName(o.s.id))} · ${esc(sCity(o.s.id))} · ${esc(kmTxt(o.s.km))}</div></div><div class="sprice">${money(o.price)}</div></div><div class="l2"><button class="addto" data-open="${o.pi}">🔍 ${esc(T('openWhere'))}<span class="sr-only"> – ${esc(pName(PRODUCTS[o.pi]))}</span></button></div></li>`).join('')+'</ul>'; }
+  h+=altHtml(pi,1);
   h+='</article>';
   const pc=$('productCard'); pc.innerHTML=h; $('results').innerHTML='';
   $('qDec').onclick=()=>chq(-1); $('qInc').onclick=()=>chq(1);
-  const dp=$('dealP'); if(dp)dp.onclick=()=>{ qty=+dp.dataset.mq; showProduct(pi,true); const t=$('qv'); announce(T('totalFor',{t:money(priceAt(pi,state.here,qty).price*qty),n:qty})); const b2=$('productCard').querySelector('.btn.pri'); b2&&b2.focus(); };
+  const dp=$('dealP'); if(dp)dp.onclick=()=>{ qty=+dp.dataset.mq; showProduct(pi,true); const t=$('qv'); announce(totFor(PRODUCTS[pi],money(priceAt(pi,state.here,qty).price*qty),qty)); const b2=$('productCard').querySelector('.btn.pri'); b2&&b2.focus(); };
   $('fxP').onclick=()=>{toggleFixed(pi,qty);showProduct(pi,true);$('fxP').focus();};
   $('wtP').onclick=()=>{toggleWatch(pi);showProduct(pi,true);$('wtP').focus();};
   $('toWhere').onclick=()=>{ go('where'); $('wq').value=pName(p); showWhere(pi); };
@@ -1031,7 +1141,7 @@ function showProduct(pi,noScroll){
   if(!noScroll){ const t=$('pTitle'); t.focus({preventScroll:true}); pc.scrollIntoView({behavior:state.a11y.mo?'auto':'smooth',block:'start'});
     announce(hereOk?T('found',{n:pName(p),p:money(ph.price),r:T('r_'+r.k)}):pName(p)+' – '+T('notHere'),false); }
 }
-function chq(d){qty=Math.max(1,Math.min(99,qty+d)); $('qv').textContent=qty; showProduct(current,true); const b=$(d>0?'qInc':'qDec'); b&&b.focus();}
+function chq(d){qty=qAdd(PRODUCTS[current],qty,d); $('qv').textContent=qFmt(PRODUCTS[current],qty); showProduct(current,true); const b=$(d>0?'qInc':'qDec'); b&&b.focus();}
 function inFixed(pi){return state.fixed.some(f=>f.pid===pi);}
 function toggleFixed(pi,q){ const i=state.fixed.findIndex(f=>f.pid===pi); if(i>=0){state.fixed.splice(i,1);announce(T('removedFixed'));} else {state.fixed.push({pid:pi,qty:q||1});announce(T('addedFixed'));} save(); }
 function watchOut(){ return (state.watch||[]).map(w=>({code:PRODUCTS[w.pid].code,base:w.base,pr:w.pr,seen:w.seen,al:w.al||null})); }
@@ -1060,7 +1170,7 @@ function watchBtn(pi,id){ const on=inWatch(pi); return `<button class="addto wat
 function watchHtml(){ if(!state.watch.length)return ''; const np='Notification' in window;
   let h=`<section class="lst" aria-labelledby="wtH"><div class="lhead"><h3 id="wtH">${esc(T('watchH'))}</h3><div class="m">${esc(T('items',{n:state.watch.length}))}</div></div><p class="hint" style="padding:.5rem .9rem 0;margin:0">${esc(T('watchHint'))}</p><ul class="items">`;
   state.watch.forEach((w,i)=>{ const p=PRODUCTS[w.pid], st=watchStatus(w), hot=st.k==='drop'||st.k==='promo';
-    h+=`<li class="li${hot?' hot':''}"><span style="flex:1;min-width:0"><span aria-hidden="true">${p.emoji}</span> ${esc(pName(p))}<small>${esc(pMeta(p))}</small><small class="${hot?'wst hotx':'wst'}">${esc(st.k==='na'?T('notHere'):watchMsg(w,st).split(': ').slice(1).join(': '))}</small></span>
+    h+=`<li class="li${hot?' hot':''}"><span style="flex:1;min-width:0">${thumbOf(p)} ${esc(pName(p))}<small>${esc(pMeta(p))}</small><small class="${hot?'wst hotx':'wst'}">${esc(st.k==='na'?T('notHere'):watchMsg(w,st).split(': ').slice(1).join(': '))}</small></span>
       ${hot?`<button class="lnk" data-wack="${i}">${esc(T('wSeen'))}</button>`:''}<button class="lnk" data-wopen="${w.pid}">🔍<span class="sr-only"> ${esc(T('openWhere'))} – ${esc(pName(p))}</span></button>
       <button class="x" data-wrm="${i}" aria-label="${esc(T('remove',{n:pName(p)}))}">✕</button></li>`; });
   h+='</ul>'; if(np) h+=`<div style="padding:.6rem .9rem">${Notification.permission==='granted'?`<p class="hint" style="margin:0">${esc(T('notifyOn'))}</p>`:`<button class="btn" id="notifyBtn">${esc(T('notifyAsk'))}</button><p id="notifyMsg" class="hint" role="status" style="margin:.3rem 0 0"></p>`}</div>`;
@@ -1081,9 +1191,9 @@ function addTo(sid,piArg,fromWhere){
   save(); renderBadge(); const pf=priceAt(pi,from,qty), sv=pf?(pf.price-priceAt(pi,sid,qty).price)*qty:0;
   if(sid===from){ const ai=asideInfo(pi,qty); announce(ai?T('asideToast',{s:sName(ai.s.id),p:money(ai.sv)}):T('okToast')); if(ai)buzz([60,80,60]); }
   else announce(T('addedTo',{s:sName(sid)})+(sv>0.005?' · '+T('saving',{p:money(sv)}):''));
-  const focusSel=`[data-add="${sid}"]`;
-  if(fromWhere){ showWhere(pi,true); const b=$('whereCard').querySelector(focusSel); b&&b.focus(); return; }
-  showProduct(pi,true); const b=$('productCard').querySelector(focusSel); b&&b.focus();
+  /* after adding: clear the search so the next product can be typed right away */
+  if(fromWhere){ showWhere(pi,true); const w=$('wq'); if(w){ w.value=''; $('wRes').innerHTML=''; $('wCount').textContent=''; setTimeout(()=>w.focus(),30); } return; }
+  showProduct(pi,true); const q=$('q'); if(q){ q.value=''; $('results').innerHTML=''; setTimeout(()=>q.focus(),30); }
 }
 
 // ================= WHERE IS IT CHEAPEST =================
@@ -1097,29 +1207,29 @@ function matchProducts(q,lim){ const ql=q.trim(); if(!ql)return PRODUCTS.slice(0
 function renderWhereResults(){
   const q=$('wq').value, list=matchProducts(q,500), R=state.radius;
   const shN=Math.min(60,list.length); $('wCount').textContent=q.trim()?(lastFound>shN?T('shown',{n:lastFound,m:shN}):T('resultsN',{n:shN})):T('popular',{n:list.length,t:PRODUCTS.length.toLocaleString()});
-  if(!list.length){ $('wRes').innerHTML=`<li class="hint">${esc(T('notFound'))}</li>`; return; }
-  $('wRes').innerHTML=resRows(list,R,'data-wpi',!q.trim());
+  if(!list.length){ if(q.trim())showSimilar('where',true); else $('wRes').innerHTML=`<li class="hint">${esc(T('notFound'))}</li>`; return; }
+  $('wRes').innerHTML=resRows(list,R,'data-wpi',!q.trim())+(q.trim()?nfButton('where'):'');
 }
 $('wq').addEventListener('input',()=>{ clearTimeout(wTimer); wTimer=setTimeout(()=>{ wCur=null; $('whereCard').innerHTML=''; renderWhereResults(); },200); });
 $('whereForm').onsubmit=e=>{ e.preventDefault(); wCur=null; $('whereCard').innerHTML=''; renderWhereResults(); const l=matchProducts($('wq').value); if(l.length===1)showWhere(l[0].id); };
-$('wRes').onclick=e=>{ const b=e.target.closest('button[data-wpi]'); if(b)showWhere(+b.dataset.wpi); };
+$('wRes').onclick=e=>{ if(e.target.closest('[data-nf]')){showSimilar('where');return;} const b=e.target.closest('button[data-wpi]'); if(b)showWhere(+b.dataset.wpi); };
 function refreshWhere(){ if($('tab-where').classList.contains('hidden'))return; if(wCur!==null)showWhere(wCur,true); else renderWhereResults(); }
 function showWhere(pi,noScroll){
   if(wCur!==pi)wQty=1; wCur=pi; const p=PRODUCTS[pi], R=state.radius, here=state.here, rows=cheapestIn(pi,R,wQty), b=rows[0], hi=rows[rows.length-1], inList=state.items.filter(it=>it.pid===pi);
   if(!b){ $('whereCard').innerHTML=`<p class="empty">${esc(T('notFound'))}</p>`; return; }
   const hpa=priceAt(pi,here,wQty), hp=hpa?hpa.price:0, up=unitPrice(p,b.price);
   let h=`<article class="card" aria-labelledby="wTitle"><div class="wbest">
-    <h2 id="wTitle" tabindex="-1"><span aria-hidden="true">${p.emoji}</span> ${esc(pName(p))} <span class="hint" style="font-weight:400">${esc(pSize(p))}</span></h2>
+    <h2 id="wTitle" tabindex="-1">${thumbOf(p,true)} ${esc(pName(p))} <span class="hint" style="font-weight:400">${esc(pSize(p))}</span></h2>
     ${pBrand(p)?`<p class="mfr" style="margin:.1rem 0 0">🏭 ${esc(T('mfr'))}: <strong>${esc(pBrand(p))}</strong></p>`:''}
     <p style="margin:.4rem 0 0;font-weight:700">🏆 ${esc(T('whereBest',{r:kmTxt(R)}))}</p>
     <p class="bs" style="margin:.1rem 0 0">${esc(sFull(b.s.id))} · ${esc(kmTxt(b.s.km))}</p>
-    <p class="bp" style="margin:0">${money(b.price)} <span class="hint">${esc(p.produce?T('perKg'):T('unitWord'))}</span></p>${wQty>1?`<p style="margin:0;font-weight:700">${esc(T('totalFor',{t:money(b.price*wQty),n:wQty}))}</p>`:''}
+    <p class="bp" style="margin:0">${money(b.price)} <span class="hint">${esc(p.produce?T('perKg'):T('unitWord'))}</span></p>${wQty!==1?`<p style="margin:0;font-weight:700">${esc(totFor(p,money(b.price*wQty),wQty))}</p>`:''}
     ${up?`<p class="hint" style="margin:0">${esc(up)}</p>`:''}
     <p style="margin:.2rem 0 0"><span aria-hidden="true">${b.rt.icon}</span> ${esc(T('r_'+b.rt.k))}</p>${promoBlock(b,wQty,'dealW')}
     ${rows.length>1?`<p class="hint" style="margin:.3rem 0 0">${esc(T('rangeTxt',{lo:money(b.price),hi:money(hi.price),d:money(hi.price-b.price),pct:Math.round((hi.price-b.price)/hi.price*100)}))}</p>`:''}
     ${b.s.id!==here&&hpa&&hp>b.price?`<p style="margin:.3rem 0 0;font-weight:700;color:var(--brand-d)">${esc(T('vsYour',{s:sName(here),p:money(hp-b.price)}))}</p>`:''}
     <div class="l2" style="padding:0;margin-top:.6rem">
-      <div class="qty" role="group" aria-label="${esc(T('qty'))}"><button id="wDec" aria-label="${esc(T('dec'))}">−</button><output id="wqv" aria-live="polite">${wQty}</output><button id="wInc" aria-label="${esc(T('inc'))}">+</button></div>
+      <div class="qty" role="group" aria-label="${esc(T('qty'))}"><button id="wDec" aria-label="${esc(T('dec'))}">−</button><output id="wqv" aria-live="polite">${esc(qFmt(p,wQty))}</output><button id="wInc" aria-label="${esc(T('inc'))}">+</button></div>${p.produce?`<p class="hint" style="margin:.3rem 0 0;width:100%">${esc(T('kgNote'))}</p>`:''}
       <button class="addto" data-add="${b.s.id}" aria-pressed="${inList.some(it=>it.sid===b.s.id)}">${inList.some(it=>it.sid===b.s.id)?'✔ '+esc(T('inList')):'+ '+esc(T('addListOf',{s:sName(b.s.id)}))}<span class="sr-only"> – ${money(b.price)}</span></button>
       <a class="navl" href="${wazeUrl(b.s.id)}" target="_blank" rel="noopener">🧭 Waze<span class="sr-only"> – ${esc(sFull(b.s.id))}</span></a>
       <a class="navl" href="${mapsUrl(b.s.id)}" target="_blank" rel="noopener">🗺️ ${esc(T('maps'))}<span class="sr-only"> Google – ${esc(sFull(b.s.id))}</span></a>
@@ -1138,10 +1248,10 @@ function showWhere(pi,noScroll){
       <div class="l2"><button class="addto" data-add="${n.s.id}" aria-pressed="${already}">${already?'✔ '+esc(T('inList')):'+ '+esc(T('addList'))}<span class="sr-only"> – ${esc(sName(n.s.id))}, ${money(n.price)}</span></button>
       <a class="navl" href="${wazeUrl(n.s.id)}" target="_blank" rel="noopener">🧭 Waze<span class="sr-only"> – ${esc(sFull(n.s.id))}</span></a></div></li>`;});
   h+=`</ol><div style="padding:.8rem"><button class="lnk" id="wBack">← ${esc(T('back'))}</button></div></article>`;
-  const wc=$('whereCard'); wc.innerHTML=h; $('wRes').innerHTML=''; $('wCount').textContent='';
-  const dw=$('dealW'); if(dw)dw.onclick=()=>{ wQty=+dw.dataset.mq; showWhere(pi,true); announce(T('totalFor',{t:money(cheapestIn(pi,state.radius,wQty)[0].price*wQty),n:wQty})); const b2=$('whereCard').querySelector('[data-add]'); b2&&b2.focus(); };
-  $('wDec').onclick=()=>{wQty=Math.max(1,wQty-1);showWhere(pi,true);$('wDec').focus();};
-  $('wInc').onclick=()=>{wQty=Math.min(99,wQty+1);showWhere(pi,true);$('wInc').focus();};
+  h=h.replace(/<\/article>\s*$/,'')+altHtml(pi,1)+(/<\/article>\s*$/.test(h)?'</article>':''); const wc=$('whereCard'); wc.innerHTML=h; wc.querySelectorAll('.alt [data-open]').forEach(b=>b.onclick=()=>showWhere(+b.dataset.open)); $('wRes').innerHTML=''; $('wCount').textContent='';
+  const dw=$('dealW'); if(dw)dw.onclick=()=>{ wQty=+dw.dataset.mq; showWhere(pi,true); announce(totFor(PRODUCTS[pi],money(cheapestIn(pi,state.radius,wQty)[0].price*wQty),wQty)); const b2=$('whereCard').querySelector('[data-add]'); b2&&b2.focus(); };
+  $('wDec').onclick=()=>{wQty=qAdd(PRODUCTS[pi],wQty,-1);showWhere(pi,true);$('wDec').focus();};
+  $('wInc').onclick=()=>{wQty=qAdd(PRODUCTS[pi],wQty,1);showWhere(pi,true);$('wInc').focus();};
   wc.querySelectorAll('[data-add]').forEach(x=>x.onclick=()=>{ const q0=qty; qty=wQty; addTo(x.dataset.add,pi,true); qty=q0; });
   $('fxW').onclick=()=>{toggleFixed(pi,wQty);showWhere(pi,true);$('fxW').focus();};
   $('wtW').onclick=()=>{toggleWatch(pi);showWhere(pi,true);$('wtW').focus();};
@@ -1179,12 +1289,27 @@ function finishHtml(){ const f=finishCalc(); if(!f.aside.length||!f.best) return
    <p class="worth ${ok?'ok':'meh'}" style="border-radius:.6rem;margin:.5rem 0">${esc(ok?T('finWorth',{km:kmTxt(f.best.s.km)}):T('finNot'))}</p>
    <div class="row2" style="margin:0"><button class="btn" id="finAll">${esc(T('optAllBtn'))}</button><button class="btn pri" id="finSplit" data-s="${f.best.s.id}">${esc(T('optSplitBtn',{s:sName(f.best.s.id)}))}</button></div>
    ${onlineHtml(f.best.s.id,f.best.moved.map(it=>it.pid).join(','))}</div>`; }
+function fxPrice(f,sid){ const v=pp(f.pid,sid,f.qty); if(v!==null||f.sub==null)return v; return pp(f.sub,sid,f.qty); }
 function basketCalc(){ const R=state.radius, st=STORES.filter(s=>s.km<=R||s.id===state.here);
   const FX=state.fixed.filter(f=>!f.custom);
-  const tot=st.map(s=>{let t=0,miss=0; FX.forEach(f=>{const v=pp(f.pid,s.id,f.qty); if(v===null)miss++; else t+=v*f.qty;}); return {s,t,miss};}).sort((a,b)=>a.miss-b.miss||a.t-b.t||a.s.km-b.s.km);
-  let split=null; for(let i=0;i<st.length;i++)for(let j=i+1;j<st.length;j++){ let t=0,miss=0; const asg=FX.map(f=>{const a=pp(f.pid,st[i].id,f.qty),b=pp(f.pid,st[j].id,f.qty); if(a===null&&b===null){miss++;return null;} if(b===null||(a!==null&&a<=b)){t+=a*f.qty;return st[i].id;} t+=b*f.qty; return st[j].id;});
+  const tot=st.map(s=>{let t=0,miss=0; FX.forEach(f=>{const v=fxPrice(f,s.id); if(v===null)miss++; else t+=v*f.qty;}); return {s,t,miss};}).sort((a,b)=>a.miss-b.miss||a.t-b.t||a.s.km-b.s.km);
+  let split=null; for(let i=0;i<st.length;i++)for(let j=i+1;j<st.length;j++){ let t=0,miss=0; const asg=FX.map(f=>{const a=fxPrice(f,st[i].id),b=fxPrice(f,st[j].id); if(a===null&&b===null){miss++;return null;} if(b===null||(a!==null&&a<=b)){t+=a*f.qty;return st[i].id;} t+=b*f.qty; return st[j].id;});
     if(new Set(asg.filter(Boolean)).size<2)continue; if(!split||miss<split.miss||(miss===split.miss&&t<split.t-0.001))split={a:st[i],b:st[j],t,asg,miss}; }
   return {tot,split,FX}; }
+let subOpen=-1, subQ='';
+function subCands(pi){ nnames(); const p=PRODUCTS[pi], k=coreToks(pi)[0], me=normUnit(p,1), out=[];
+  if(subQ.trim()) return searchProducts(subQ,60).filter(x=>x.id!==pi&&cheapestIn(x.id,state.radius).length).slice(0,6);
+  if(k){ for(let i=0;i<PRODUCTS.length;i++){ if(i===pi)continue; const c=PRODUCTS[i]; if(coreToks(i)[0]!==k)continue; if(!cheapestIn(i,state.radius).length)continue;
+      const n=normUnit(c,1); let r=1; if(me&&n){ if(n.b!==me.b)continue; r=me.v/n.v; if(r<0.5||r>2)continue; } out.push({c,sc:(sameCore(pi,i)?2:0)+(Math.abs(Math.log(r))<0.2?1:0),pr:cheapestIn(i,state.radius)[0].price}); } }
+  out.sort((a,b)=>b.sc-a.sc||a.pr-b.pr); return out.slice(0,6).map(x=>x.c); }
+function subHtml(f,ix){ const p=PRODUCTS[f.pid];
+  if(f.sub!=null&&PRODUCTS[f.sub]) return `<span class="subl">${esc(T('subIf',{n:pName(PRODUCTS[f.sub])}))} <button class="x sm" data-subrm="${ix}" aria-label="${esc(T('subRm'))} – ${esc(pName(p))}">✕</button></span>`;
+  if(subOpen!==ix) return `<button class="lnk subb" data-subpick="${ix}" aria-expanded="false">${esc(T('subBtn'))}<span class="sr-only"> – ${esc(pName(p))}</span></button>`;
+  const c=subCands(f.pid);
+  return `<div class="subp" role="group" aria-labelledby="subH${ix}"><p id="subH${ix}" style="margin:0 0 .3rem;font-weight:800">${esc(T('subPickH',{n:pName(p)}))}</p>
+    <label class="sr-only" for="subq">${esc(T('subSearch'))}</label><input id="subq" type="search" value="${esc(subQ)}" placeholder="${esc(T('subSearch'))}" autocomplete="off" style="width:100%;min-height:2.6rem;border:1.5px solid #8a968f;border-radius:.6rem;padding:.3rem .6rem;margin-bottom:.3rem">
+    <ul id="subList" style="list-style:none;margin:0;padding:0">${c.length?c.map(x=>{const b=cheapestIn(x.id,state.radius)[0]; return `<li><button class="subo" data-subset="${ix}" data-to="${x.id}">${thumbOf(x)} <span style="flex:1;min-width:0">${esc(pName(x))}<small>${esc(pMeta(x))}</small></span>${b?`<small style="font-weight:700">${money(b.price)}</small>`:''}</button></li>`;}).join(''):`<li class="hint">${esc(T('subNone'))}</li>`}</ul>
+    <button class="lnk" data-subclose="${ix}">${esc(T('subClose'))}</button></div>`; }
 function fixedHtml(){
   let h=`<section class="lst" aria-labelledby="fxH"><div class="lhead"><h3 id="fxH">⭐ ${esc(T('fixedH'))}</h3><div class="m">${esc(T('items',{n:state.fixed.length}))}</div></div>
    <div class="cbx" style="padding:.7rem .9rem;position:relative"><label for="fxq" style="font-weight:700;font-size:.9rem">${esc(T('fxAddLbl'))}</label>
@@ -1192,14 +1317,15 @@ function fixedHtml(){
     <div id="fxlist" role="listbox" aria-label="${esc(T('fxAddLbl'))}" class="sugg hidden"></div>
     <p id="fxsr" class="sr-only" role="status" aria-live="polite"></p></div>`;
   if(!state.fixed.length) h+=`<p class="hint" style="padding:.8rem .9rem;margin:0">${esc(T('fixedEmpty'))}</p>`;
-  else { h+='<ul class="items">'+state.fixed.map((f,ix)=>{const p=f.custom?{emoji:'📝',name:{he:f.custom,ru:f.custom,am:f.custom}}:PRODUCTS[f.pid]; return `<li class="li"><span style="flex:1;min-width:0"><span aria-hidden="true">${p.emoji}</span> ${esc(pName(p))}<small>${f.custom?esc(T('customNoPrice')):esc(pMeta(p))}</small></span>
-      <div class="qty" role="group" aria-label="${esc(T('qty'))}: ${esc(pName(p))}"><button data-fq="${ix}" data-d="-1" aria-label="${esc(T('dec'))}">−</button><output>${f.qty}</output><button data-fq="${ix}" data-d="1" aria-label="${esc(T('inc'))}">+</button></div>
+  else { h+='<ul class="items">'+state.fixed.map((f,ix)=>{const p=f.custom?{emoji:'📝',name:{he:f.custom,ru:f.custom,am:f.custom}}:PRODUCTS[f.pid]; return `<li class="li"><span style="flex:1;min-width:0">${thumbOf(p)} ${esc(pName(p))}<small>${f.custom?esc(T('customNoPrice')):esc(pMeta(p))}</small>${f.custom?'':altHtml(f.pid,f.qty,ix)}${f.custom?'':subHtml(f,ix)}</span>
+      <div class="qty" role="group" aria-label="${esc(T('qty'))}: ${esc(pName(p))}"><button data-fq="${ix}" data-d="-1" aria-label="${esc(T('dec'))}">−</button><output>${esc(f.custom?String(f.qty):qFmt(p,f.qty))}</output><button data-fq="${ix}" data-d="1" aria-label="${esc(T('inc'))}">+</button></div>
       <button class="x" data-frm="${ix}" aria-label="${esc(T('remove',{n:pName(p)}))}">✕</button></li>`;}).join('')+'</ul>';
+    if(state.fixed.some(f=>!f.custom&&PRODUCTS[f.pid].produce)) h+=`<p class="hint" style="padding:.5rem .9rem 0;margin:0">${esc(T('kgNote'))}</p>`;
     h+=`<div style="padding:.8rem .9rem"><button class="bigscan" id="bestBtn" aria-expanded="${basketOpen}" aria-controls="basketRes">${esc(T('bestBtn'))}</button></div><div id="basketRes" role="region" aria-live="polite">${basketOpen?basketHtml():''}</div>`; }
   // history
   const hist=Object.entries(state.hist).map(([k,v])=>[+k,v]).filter(([k])=>PRODUCTS[k]).sort((a,b)=>b[1]-a[1]);
   if(hist.length){ h+=`<div style="padding:.2rem .9rem .9rem"><h4 style="margin:.4rem 0 0;font-size:.95rem">🕘 ${esc(T('histH'))}</h4><p class="hint" style="margin:0">${esc(T('histHint'))}</p><ul class="chips">`+
-    hist.map(([k,v])=>{const p=PRODUCTS[k],on=inFixed(k); return `<li><button class="chip" data-hist="${k}" aria-pressed="${on}">${on?'⭐ ':''}<span aria-hidden="true">${p.emoji}</span> ${esc(pName(p))} <small class="hint">· ${esc(T('timesBought',{n:v}))}</small></button></li>`;}).join('')+'</ul></div>'; }
+    hist.map(([k,v])=>{const p=PRODUCTS[k],on=inFixed(k); return `<li><button class="chip" data-hist="${k}" aria-pressed="${on}">${on?'⭐ ':''}${thumbOf(p)} ${esc(pName(p))} <small class="hint">· ${esc(T('timesBought',{n:v}))}</small></button></li>`;}).join('')+'</ul></div>'; }
   return h+'</section>'; }
 function basketHtml(){ const {tot,split,FX}=basketCalc(), b=tot[0], w=tot[tot.length-1], hereT=tot.find(x=>x.s.id===state.here), nC=state.fixed.length-FX.length;
   if(!FX.length) return `<p class="hint" style="padding:0 .9rem .9rem;margin:0">${esc(T('excluded',{n:nC}))}</p>`;
@@ -1209,15 +1335,18 @@ function basketHtml(){ const {tot,split,FX}=basketCalc(), b=tot[0], w=tot[tot.le
    ${tot.length>1&&w.t>b.t&&w.miss===b.miss?`<p style="margin:.2rem 0 0">${esc(T('vsWorst',{p:money(w.t-b.t),s:sName(w.s.id)}))}</p>`:''}
    ${hereT&&b.s.id!==state.here&&hereT.t>b.t&&hereT.miss===b.miss?`<p style="margin:.2rem 0 0;font-weight:700;color:var(--brand-d)">${esc(T('vsYour',{s:sName(state.here),p:money(hereT.t-b.t)}))}</p>`:''}
    <div class="l2" style="padding:0;margin-top:.5rem"><button class="addto" data-make="${b.s.id}">${esc(T('makeOne',{s:sName(b.s.id)}))}</button><a class="navl" href="${wazeUrl(b.s.id)}" target="_blank" rel="noopener">🧭 Waze<span class="sr-only"> – ${esc(sFull(b.s.id))}</span></a></div>${b.s.id!==state.here?onlineHtml(b.s.id,FX.map(f=>f.pid).join(',')):''}</div>`;
-  if(split&&split.miss<=b.miss&&(split.miss<b.miss||split.t<b.t-0.005)){ const sv=b.t-split.t, ok=sv>=15;
+  { const alts=FX.map((f,i)=>({f,ix:state.fixed.indexOf(f),a:cheapAlt(f.pid,f.qty,b.s.id)})).filter(x=>x.a); if(alts.length){ const v=alts.reduce((t,x)=>t+x.a.save,0);
+    h+=`<div class="alt" style="margin:.7rem 0 0">${esc(T('altAll',{v:money(v),k:alts.length}))}<ul style="margin:.3rem 0;padding-inline-start:1.2rem">${alts.map(x=>`<li>${esc(pName(PRODUCTS[x.f.pid]))} ← ${esc(pName(PRODUCTS[x.a.pid]))} (${esc(money(x.a.save))})</li>`).join('')}</ul><button class="addto" data-swapall="${b.s.id}">${esc(T('altAllBtn'))}</button></div>`; } }
+  if(split&&split.miss<=b.miss&&split.miss===b.miss&&split.t<b.t-0.005&&b.t-split.t<=50){ h+=`<p class="hint" style="margin:.7rem 0 0;font-weight:700">${esc(T('splitRule',{a:sName(split.a.id),b:sName(split.b.id),p:money(b.t-split.t)}))}</p>`; }
+  if(split&&split.miss<=b.miss&&(split.miss<b.miss||b.t-split.t>50)){ const sv=b.t-split.t, ok=sv>50;
     h+=`<div class="callout ${ok?'far':'sponsor'}" style="margin:.7rem 0 0"><div class="k">✂️ ${esc(T('splitH'))}</div>
-      ${esc(T('splitTxt',{a:sName(split.a.id),b:sName(split.b.id),t:money(split.t),p:money(sv),s1:sName(b.s.id)}))}<br><strong>${esc(ok?T('splitWorth'):T('splitMeh'))}</strong>
+      ${esc(T('splitTxt',{a:sName(split.a.id),b:sName(split.b.id),t:money(split.t),p:money(sv),s1:sName(b.s.id)}))}<br><strong>${esc(ok?T('splitBig'):T('splitMeh'))}</strong>
       <ul style="margin:.4rem 0 0;padding-inline-start:1.2rem">${[split.a,split.b].map(S=>`<li>${esc(T('inX',{s:sName(S.id)}))} ${FX.filter((f,i)=>split.asg[i]===S.id).map(f=>esc(pName(PRODUCTS[f.pid]))).join(', ')}</li>`).join('')}</ul>
       <div class="l2" style="padding:0"><button class="addto" data-makesplit="1">${esc(T('makeSplit'))}</button></div></div>`; }
   h+=`<h4 style="margin:.8rem 0 .2rem;font-size:.95rem">${esc(T('rankStores'))}</h4><ol class="stores" style="list-style:none;margin:0;padding:0">`+
     tot.map((x,i)=>`<li class="store ${x.s.id===state.here?'isHere':''}" style="padding:.5rem 0"><div class="l1"><span class="rank" aria-hidden="true">${i+1}</span><div class="sinfo"><div class="sname">${esc(sName(x.s.id))}${x.s.id===state.here?`<span class="badge b-here">${esc(T('youHere'))}</span>`:''}</div><div class="smeta">${esc(sCity(x.s.id))} · ${esc(kmTxt(x.s.km))}</div></div><div class="sprice">${money(x.t)}${x.miss?`<small class="neg">${esc(T('missing',{n:x.miss}))}</small>`:(i>0&&x.t>b.t?`<small class="neg">${esc(T('costsMore',{p:money(x.t-b.t)}))}</small>`:'')}</div></div></li>`).join('')+'</ol></div>';
   return h; }
-function makeListsFrom(assign){ state.fixed.filter(f=>!f.custom).forEach((f,i)=>{ let sid=assign(i); if(!sid||pp(f.pid,sid,f.qty)===null){ const c=cheapestIn(f.pid,state.radius)[0]; if(!c)return; sid=c.s.id; } const ex=state.items.find(it=>it.pid===f.pid&&it.sid===sid); if(ex)ex.qty+=f.qty; else state.items.push({pid:f.pid,sid,fromSid:state.here,qty:f.qty,got:false}); state.hist[f.pid]=(state.hist[f.pid]||0)+1; });
+function makeListsFrom(assign){ state.fixed.filter(f=>!f.custom).forEach((f,i)=>{ let sid=assign(i), pid=f.pid; if(sid&&pp(pid,sid,f.qty)===null&&f.sub!=null&&pp(f.sub,sid,f.qty)!==null)pid=f.sub; if(!sid||pp(pid,sid,f.qty)===null){ const c=cheapestIn(f.pid,state.radius)[0]; if(!c)return; sid=c.s.id; pid=f.pid; } const ex=state.items.find(it=>it.pid===pid&&it.sid===sid); if(ex)ex.qty+=f.qty; else { const o={pid,sid,fromSid:state.here,qty:f.qty,got:false}; if(pid===f.pid&&f.sub!=null)o.sub=f.sub; state.items.push(o); } state.hist[f.pid]=(state.hist[f.pid]||0)+1; });
   save(); renderBadge(); basketOpen=false; renderLists(); announce(T('listsMade')); const h=$('shopH'); h&&h.focus(); }
 function renderLists(){
   const el=$('listsBody'); let pre=fixedHtml()+watchHtml();
@@ -1225,13 +1354,14 @@ function renderLists(){
   const Tt=totals(), groups={}; state.items.forEach((it,ix)=>{(groups[it.sid]=groups[it.sid]||[]).push([it,ix]);});
   const order=Object.keys(groups).sort((a,b)=>a===state.here?-1:b===state.here?1:storeObj(a).km-storeObj(b).km);
   let h=pre+`<h3 id="shopH" tabindex="-1" style="margin:1.1rem 0 0;font-size:1.05rem">🛒 ${esc(T('shopH'))}</h3><div class="tot"><p style="margin:0;font-size:.85rem;opacity:.9">${esc(T('ifHere',{p:money(Tt.ifHere)}))}</p><p style="margin:.2rem 0 0">${esc(T('splitPay',{p:money(Tt.spend)}))}</p><p class="big" style="margin:0">${money(Math.max(0,Tt.sv))}</p><p style="margin:0;font-size:.8rem;opacity:.85">${esc(T('storesItems',{s:order.length,i:state.items.length}))}</p></div>`;
+  h+=`<div style="margin:.8rem 0 .2rem"><button class="bigscan" id="revBtn" aria-haspopup="dialog">${esc(T('revBtn'))}</button></div>`;
   order.forEach(sid=>{const g=groups[sid],sum=g.reduce((a,[it])=>a+(pp(it.pid,sid,it.qty)||0)*it.qty,0),sv=g.reduce((a,[it])=>a+itemSaving(it),0),isH=sid===state.here;
     h+=`<section class="lst" aria-labelledby="lh-${sid}"><div class="lhead"><h3 id="lh-${sid}">${isH?'🛒 '+esc(T('cartHere',{s:sName(sid)})):'📋 '+esc(T('listOf',{s:sName(sid)}))}</h3><div class="m">${esc(sCity(sid))} · ${isH?esc(T('youHere')):esc(kmTxt(storeObj(sid).km))} · ${esc(T('items',{n:g.length}))}</div></div><ul class="items">`;
     g.forEach(([it,ix])=>{const p=PRODUCTS[it.pid],pr=pp(it.pid,sid,it.qty)||0,isv=itemSaving(it);
-      h+=`<li class="li ${it.got?'got':''}"><label><input type="checkbox" data-got="${ix}" ${it.got?'checked':''} aria-label="${esc(T('got',{n:pName(p)}))}"><span><span class="nm"><span aria-hidden="true">${p.emoji}</span> ${esc(pName(p))} ×${it.qty}</span><small>${esc(pMeta(p))}${it.fromSid!==sid?' · '+esc(T('scannedAt',{s:sName(it.fromSid)})):''}</small></span></label>
+      h+=`<li class="li ${it.got?'got':''}"><label><input type="checkbox" data-got="${ix}" ${it.got?'checked':''} aria-label="${esc(T('got',{n:pName(p)}))}"><span><span class="nm">${thumbOf(p)} ${esc(pName(p))} ${p.produce?'· '+esc(qFmt(p,it.qty)):'×'+it.qty}</span>${it.sub!=null&&PRODUCTS[it.sub]?`<small class="subl">${esc(T('subIf',{n:pName(PRODUCTS[it.sub])}))}</small>`:''}<small>${esc(pMeta(p))}${it.fromSid!==sid?' · '+esc(T('scannedAt',{s:sName(it.fromSid)})):''}</small></span></label>
         ${isH?(()=>{const ai=asideInfo(it.pid,it.qty); return ai?`<span class="aside">${esc(T('asideTag',{s:sName(ai.s.id),p:money(ai.sv)}))}</span>`:'';})():''}
         <button class="wsm" data-watch="${it.pid}" aria-pressed="${inWatch(it.pid)}"><span aria-hidden="true">🔔</span> ${esc(inWatch(it.pid)?T('watchShortOn'):T('watchShort'))}<span class="sr-only"> – ${esc(pName(p))}</span></button>
-        <div class="p">${money(pr*it.qty)}${isv>0.005?`<small>${esc(T('saved',{p:money(isv)}))}</small>`:''}${(()=>{const pa=priceAt(it.pid,sid,it.qty); return pa&&pa.promo&&pa.promo.mq>1?`<small class="pn">${esc(pa.promo.applies?T('perUnitInDeal',{n:pa.promo.mq,t:money(pa.promo.t)}):T('dealHintList',{n:pa.promo.mq,t:money(pa.promo.t)}))}</small>`:'';})()}</div>
+        <div class="p">${p.produce?esc(T('approxTot')):''}${money(pr*it.qty)}${isv>0.005?`<small>${esc(T('saved',{p:money(isv)}))}</small>`:''}${(()=>{const pa=priceAt(it.pid,sid,it.qty); return pa&&pa.promo&&pa.promo.mq>1?`<small class="pn">${esc(pa.promo.applies?T('perUnitInDeal',{n:pa.promo.mq,t:money(pa.promo.t)}):T('dealHintList',{n:pa.promo.mq,t:money(pa.promo.t)}))}</small>`:'';})()}</div>
         <button class="x" data-rm="${ix}" aria-label="${esc(T('remove',{n:pName(p)}))}">✕</button></li>`;});
     h+='</ul>';
     if(isH){ const nA=g.filter(([it])=>asideInfo(it.pid,it.qty)).length; h+=`<div style="padding:.7rem .9rem">${nA?`<p style="margin:0 0 .4rem;font-weight:800;color:var(--v-red)">${esc(T('asideN',{n:nA}))}</p>`:''}<button class="bigscan" id="finBtn" aria-expanded="${finOpen}" aria-controls="finBox">${esc(T('finishBtn'))}</button></div><div id="finBox" aria-live="polite">${finOpen?finishHtml():''}</div>`; }
@@ -1269,7 +1399,8 @@ function searchProducts(q,lim){ const terms=heTerms(q); if(!terms.length){lastFo
   const cnt=i=>{let c=0;for(const a of PRICE)if(a[i])c++;return c;};
   idx.sort((a,b)=>sc[b]-sc[a]||cnt(b)-cnt(a)||a-b); lastFound=idx.length; LASTREL=rel; return idx.slice(0,lim||60).map(i=>PRODUCTS[i]); }
 function scoreP(p,q){ return searchProducts(q,99999).includes(p)?1:0; }
-function suggest(q){ let m=searchProducts(q,500); if(!m.length)return {m,alt:[]};
+function suggest(q){ let m=searchProducts(q,500); if(!m.length){ m=similarProducts(q,new Set()).slice(0,150); if(!m.length)return {m,alt:[]}; }
+  { const rel=LASTREL, top=rel?Math.max(...m.map(p=>rel[p.id])):0; if(rel&&top>0){ const a=m.filter(p=>rel[p.id]===top).slice(0,150), b=m.filter(p=>rel[p.id]!==top).slice(0,30); m=a.concat(b); } else m=m.slice(0,60); }
   { const rows=m.map(p=>{const b=cheapestIn(p.id,state.radius)[0]; return {p,price:b?b.price:0};}); const priced=rows.filter(r=>r.price>0), un=rows.filter(r=>!r.price); m=cheapOrder(priced).rows.concat(un).map(r=>r.p).slice(0,6); }
   const fw=norm(m[0].name.he).split(' ')[0]; const names=nnames(); const alt=[];
   for(let i=0;i<names.length&&alt.length<40;i++){ if(names[i].startsWith(fw+' ')&&!m.includes(PRODUCTS[i]))alt.push(PRODUCTS[i]); }
@@ -1279,7 +1410,7 @@ let sugIdx=-1, sugItems=[];
 function renderSugg(){ const inp=$('fxq'), box=$('fxlist'); if(!inp)return; const q=inp.value;
   if(!q.trim()){ box.classList.add('hidden'); inp.setAttribute('aria-expanded','false'); inp.removeAttribute('aria-activedescendant'); sugItems=[]; return; }
   const {m,alt}=suggest(q); sugItems=m.concat(alt); sugIdx=-1; inp.removeAttribute('aria-activedescendant');
-  const opt=(p,i)=>{const b=cheapestIn(p.id,state.radius)[0], top=i===0&&m.length>1&&b, up=b?unitPrice(p,b.price):''; return `<div role="option" id="fxo-${i}" data-sp="${p.id}" aria-selected="false"${top?' class="bestp"':''}><span aria-hidden="true" style="font-size:1.3rem">${p.emoji}</span><span class="on">${top?`<span class="btag">${esc(T('bestTag'))}</span>`:''}${esc(pName(p))}${inFixed(p.id)?' ⭐':''}<small>${esc([pMeta(p),up].filter(Boolean).join(' · '))}</small></span>${b?`<small style="font-weight:700;color:var(--brand)">${esc(T('fromP',{p:money(b.price)}))}</small>`:''}</div>`;};
+  const opt=(p,i)=>{const b=cheapestIn(p.id,state.radius)[0], top=i===0&&m.length>1&&b, up=b?unitPrice(p,b.price):''; return `<div role="option" id="fxo-${i}" data-sp="${p.id}" aria-selected="false"${top?' class="bestp"':''}>${thumbOf(p)}<span class="on">${top?`<span class="btag">${esc(T('bestTag'))}</span>`:''}${esc(pName(p))}${inFixed(p.id)?' ⭐':''}<small>${esc([pMeta(p),up].filter(Boolean).join(' · '))}</small></span>${b?`<small style="font-weight:700;color:var(--brand)">${esc(T('fromP',{p:money(b.price)}))}</small>`:''}</div>`;};
   const cust=`<div role="option" id="fxo-c" data-custom="1" aria-selected="false"><span class="on">${esc(T('addCustom',{q:q.trim()}))}</span></div>`;
   if(!sugItems.length){ box.innerHTML=`<p class="hint" style="margin:0;padding:.4rem .7rem">${esc(T('sugNone'))}</p>`+cust; }
   else box.innerHTML=(m.length?`<div role="group" aria-labelledby="gh1"><div class="gh" id="gh1" role="presentation">${esc(T('sugMatch'))}</div>${m.map((p,i)=>opt(p,i)).join('')}</div>`:'')+(alt.length?`<div role="group" aria-labelledby="gh2"><div class="gh" id="gh2" role="presentation">${esc(T('sugAlt'))}</div>${alt.map((p,i)=>opt(p,m.length+i)).join('')}</div>`:'')+cust;
@@ -1289,22 +1420,30 @@ function pickCustom(txt){ if(!txt)return; const ex=state.fixed.find(f=>f.custom=
 function pickItem(it){ if(it.custom!==undefined)pickCustom(it.custom); else pickSugg(it.id); }
 function pickSugg(pi){ const ex=state.fixed.find(f=>f.pid===pi); if(ex)ex.qty++; else state.fixed.push({pid:pi,qty:1}); save(); const nm=pName(PRODUCTS[pi]); renderLists(); const inp=$('fxq'); inp.value=''; inp.focus(); announce(T('added',{n:nm})); }
 function wireFixed(){ const el=$('listsBody');
-  const inp=$('fxq'); if(inp){ inp.addEventListener('input',renderSugg);
-    inp.addEventListener('keydown',e=>{ const box=$('fxlist'); if(!sugItems.length)return;
+  const inp=$('fxq'); if(inp){ let tm=0; inp.addEventListener('input',()=>{ clearTimeout(tm); inp.dataset.dirty='1'; tm=setTimeout(()=>{ inp.dataset.dirty=''; const wasHidden=$('fxlist').classList.contains('hidden'); renderSugg(); if(wasHidden&&!$('fxlist').classList.contains('hidden')&&window.innerWidth<700){ try{inp.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){} } },120); });
+    inp.addEventListener('keydown',e=>{ const box=$('fxlist'); if(inp.dataset.dirty&&(e.key==='Enter'||e.key==='ArrowDown'||e.key==='ArrowUp')){ clearTimeout(tm); inp.dataset.dirty=''; renderSugg(); } if(!sugItems.length)return;
       if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); sugIdx=(sugIdx+(e.key==='ArrowDown'?1:-1)+sugItems.length)%sugItems.length;
         box.querySelectorAll('[role=option]').forEach(o=>o.setAttribute('aria-selected','false')); const oid=sugItems[sugIdx].custom!==undefined?'fxo-c':'fxo-'+sugIdx; const o=$(oid); if(o){o.setAttribute('aria-selected','true'); o.scrollIntoView({block:'nearest'}); inp.setAttribute('aria-activedescendant',oid);} }
       else if(e.key==='Enter'){ e.preventDefault(); pickItem(sugIdx>=0?sugItems[sugIdx]:sugItems[0]); }
       else if(e.key==='Escape'){ e.stopPropagation(); inp.value=''; renderSugg(); } });
     $('fxlist').addEventListener('mousedown',e=>e.preventDefault());
     $('fxlist').addEventListener('click',e=>{ const o=e.target.closest('[data-sp]'); if(o){pickSugg(+o.dataset.sp);return;} if(e.target.closest('[data-custom]'))pickCustom($('fxq').value.trim()); }); }
-  el.querySelectorAll('[data-fq]').forEach(b=>b.onclick=()=>{const ix=+b.dataset.fq,f=state.fixed[ix];f.qty=Math.max(1,Math.min(99,f.qty+(+b.dataset.d)));save();renderLists();const n=$('listsBody').querySelector(`[data-fq="${ix}"][data-d="${b.dataset.d}"]`);n&&n.focus();});
+  el.querySelectorAll('[data-fq]').forEach(b=>b.onclick=()=>{const ix=+b.dataset.fq,f=state.fixed[ix];f.qty=f.custom?Math.max(1,Math.min(99,f.qty+(+b.dataset.d))):qAdd(PRODUCTS[f.pid],f.qty,+b.dataset.d);save();renderLists();const n=$('listsBody').querySelector(`[data-fq="${ix}"][data-d="${b.dataset.d}"]`);n&&n.focus();});
   el.querySelectorAll('[data-frm]').forEach(b=>b.onclick=()=>{state.fixed.splice(+b.dataset.frm,1);save();renderLists();announce(T('removedFixed'));$('fxH').setAttribute('tabindex','-1');$('fxH').focus();});
   el.querySelectorAll('[data-hist]').forEach(b=>b.onclick=()=>{const k=+b.dataset.hist;toggleFixed(k,1);renderLists();const n=$('listsBody').querySelector(`[data-hist="${k}"]`);n&&n.focus();});
+  el.querySelectorAll('[data-subpick]').forEach(b=>b.onclick=()=>{ subOpen=+b.dataset.subpick; subQ=''; renderLists(); const q=$('subq'); q&&q.focus(); });
+  el.querySelectorAll('[data-subclose]').forEach(b=>b.onclick=()=>{ const ix=+b.dataset.subclose; subOpen=-1; renderLists(); const n=$('listsBody').querySelector(`[data-subpick="${ix}"]`); n&&n.focus(); });
+  el.querySelectorAll('[data-subset]').forEach(b=>b.onclick=()=>{ const ix=+b.dataset.subset, to=+b.dataset.to; if(state.fixed[ix])state.fixed[ix].sub=to; subOpen=-1; save(); renderLists(); announce(T('subSet',{n:pName(PRODUCTS[to])})); const n=$('listsBody').querySelector(`[data-subrm="${ix}"]`); n&&n.focus(); });
+  el.querySelectorAll('[data-subrm]').forEach(b=>b.onclick=()=>{ const ix=+b.dataset.subrm; if(state.fixed[ix])delete state.fixed[ix].sub; save(); renderLists(); const n=$('listsBody').querySelector(`[data-subpick="${ix}"]`); n&&n.focus(); });
+  const sq=$('subq'); if(sq){ let tm=0; sq.addEventListener('input',()=>{ clearTimeout(tm); tm=setTimeout(()=>{ subQ=sq.value; const ix=subOpen; const f=state.fixed[ix]; if(!f)return; const c=subCands(f.pid); $('subList').innerHTML=c.length?c.map(x=>{const b=cheapestIn(x.id,state.radius)[0]; return `<li><button class="subo" data-subset="${ix}" data-to="${x.id}">${thumbOf(x)} <span style="flex:1;min-width:0">${esc(pName(x))}<small>${esc(pMeta(x))}</small></span>${b?`<small style="font-weight:700">${money(b.price)}</small>`:''}</button></li>`;}).join(''):`<li class="hint">${esc(T('subNone'))}</li>`;
+      $('subList').querySelectorAll('[data-subset]').forEach(b2=>b2.onclick=()=>{ state.fixed[ix].sub=+b2.dataset.to; subOpen=-1; save(); renderLists(); announce(T('subSet',{n:pName(PRODUCTS[+b2.dataset.to])})); }); },200); }); sq.addEventListener('keydown',e=>{ if(e.key==='Escape'){ e.stopPropagation(); subOpen=-1; renderLists(); } }); }
   const bb=$('bestBtn'); if(bb)bb.onclick=()=>{basketOpen=!basketOpen;renderLists();$('bestBtn').focus();};
   el.querySelectorAll('[data-make]').forEach(b=>b.onclick=()=>{const sid=b.dataset.make;makeListsFrom(()=>sid);});
+  el.querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>{ const ix=+b.dataset.swap, to=+b.dataset.to; if(!state.fixed[ix])return; if(inFixed(to)){state.fixed.splice(ix,1);} else state.fixed[ix].pid=to; save(); renderLists(); announce(T('altSwapped',{n:pName(PRODUCTS[to])})); $('fxH').setAttribute('tabindex','-1'); $('fxH').focus(); });
+  el.querySelectorAll('[data-swapall]').forEach(b=>b.onclick=()=>{ let n=0; const sid=b.dataset.swapall; state.fixed.slice().forEach(f=>{ if(f.custom)return; const a=cheapAlt(f.pid,f.qty,sid); if(a&&!inFixed(a.pid)){f.pid=a.pid;n++;} }); save(); renderLists(); announce(T('altSwappedN',{n})); const r=$('basketRes'); if(r){r.setAttribute('tabindex','-1');r.focus();} });
   el.querySelectorAll('[data-makesplit]').forEach(b=>b.onclick=()=>{const sp=basketCalc().split;makeListsFrom(i=>sp.asg[i]);});
 }
-function wireCopySite(){ $('listsBody').querySelectorAll('[data-copysite]').forEach(b=>b.onclick=async()=>{ const t=b.dataset.copysite.split(',').filter(Boolean).map(i=>{const it=state.items.find(x=>x.pid===+i)||state.fixed.find(x=>x.pid===+i); return PRODUCTS[+i].name.he+(it&&it.qty>1?' ×'+it.qty:'');}).join('\n');
+function wireCopySite(){ $('listsBody').querySelectorAll('[data-copysite]').forEach(b=>b.onclick=async()=>{ const t=b.dataset.copysite.split(',').filter(Boolean).map(i=>{const it=state.items.find(x=>x.pid===+i)||state.fixed.find(x=>x.pid===+i); return PRODUCTS[+i].name.he+(it&&it.qty!==1?' ×'+it.qty:'');}).join('\n');
   try{ await navigator.clipboard.writeText(t); announce(T('copied')); }catch(e){ announce(T('copyFail')); } }); }
 function wireFinish(){ wireCopySite(); wireWatch(); const fb=$('finBtn'); if(fb)fb.onclick=()=>{finOpen=!finOpen;renderLists();$('finBtn').focus();};
   const fa=$('finAll'); if(fa)fa.onclick=()=>{finOpen=false;renderLists();announce(T('keptAll'));};
@@ -1312,17 +1451,44 @@ function wireFinish(){ wireCopySite(); wireWatch(); const fb=$('finBtn'); if(fb)
 function onlineHtml(sid,ids){ const s=storeObj(sid), o=ONLINE[s.chain];
   if(!o) return `<p class="hint" style="margin:.4rem 0 0">🚚 ${esc(T('noOnline',{s:sName(sid)}))}</p>`;
   return `<div class="online"><p class="hint" style="margin:0 0 .4rem">${esc(T('deliveryNote'))}</p><div class="row2" style="margin:0"><a class="navl" href="${o.url}" target="_blank" rel="noopener">${esc(T('deliveryBtn',{s:sName(sid)}))}${o.pickup?' '+esc(T('pickupNote')):''}</a><button class="lnk" data-copysite="${esc(ids)}">${esc(T('copyForSite'))}</button></div></div>`; }
-function wireShare(){ const c=$('shCopy'); if(c)c.onclick=async()=>{ try{ await navigator.clipboard.writeText(shareLink()); announce(T('copied')); }catch(e){ announce(T('copyFail')); } }; }
+/* Review & order: step 1 check the list, step 2 per store order online (open the chain's site + copy its items) or go there. */
+let revStep=1, revKeep=null;
+function storeItemsText(sid){ return state.items.filter(it=>it.sid===sid).map(it=>{ const p=PRODUCTS[it.pid]; return p.name.he+(p.produce?' '+qFmt(p,it.qty):(it.qty>1?' ×'+it.qty:''))+(it.sub!=null&&PRODUCTS[it.sub]?' ('+T('subIf',{n:PRODUCTS[it.sub].name.he}).replace('🔄 ','')+')':''); }).join('\n'); }
+function revHtml(){ const g={}; state.items.forEach((it,ix)=>{(g[it.sid]=g[it.sid]||[]).push([it,ix]);}); const order=Object.keys(g).sort((a,b)=>storeObj(a).km-storeObj(b).km);
+  if(revStep===1) return `<h2 id="revH" tabindex="-1" style="margin:0 0 .3rem">${esc(T('revH'))}</h2><p class="hint" style="margin:0 0 .6rem">${esc(T('revStep1'))}</p>`+
+    order.map(sid=>{ const rows=g[sid]; const tot=rows.filter(([,ix])=>revKeep[ix]).reduce((a,[it])=>a+(pp(it.pid,sid,it.qty)||0)*it.qty,0);
+      return `<section class="revs" aria-labelledby="rv-${sid}"><h3 id="rv-${sid}" style="margin:0 0 .3rem;font-size:1rem">📍 ${esc(sFull(sid))}</h3><ul style="list-style:none;margin:0;padding:0">${rows.map(([it,ix])=>{const p=PRODUCTS[it.pid]; return `<li><label class="revi">${thumbOf(p)}<input type="checkbox" data-rk="${ix}" ${revKeep[ix]?'checked':''}><span style="flex:1;min-width:0">${esc(pName(p))} <small>${esc(p.produce?qFmt(p,it.qty):'×'+it.qty)}${it.sub!=null&&PRODUCTS[it.sub]?' · '+esc(T('subIf',{n:pName(PRODUCTS[it.sub])})):''}</small></span><small style="font-weight:700">${money((pp(it.pid,sid,it.qty)||0)*it.qty)}</small></label></li>`;}).join('')}</ul>
+      <p style="margin:.3rem 0 0;font-weight:800" data-rt="${sid}">${esc(T('revTot',{s:sName(sid),t:money(tot)}))}</p></section>`; }).join('')+
+    `<div class="row2" style="margin-top:.7rem"><button class="btn" id="revCancel">${esc(T('revClose'))}</button><button class="btn pri" id="revOk">${esc(T('revConfirm'))}</button></div>`;
+  return `<h2 id="revH" tabindex="-1" style="margin:0 0 .3rem">${esc(T('revH2'))}</h2><p class="hint" style="margin:0 0 .6rem">${esc(T('revStep2'))}</p>`+
+    order.map(sid=>{ const st=storeObj(sid), o=ONLINE[st.chain], tot=g[sid].reduce((a,[it])=>a+(pp(it.pid,sid,it.qty)||0)*it.qty,0);
+      return `<section class="revs"><h3 style="margin:0 0 .2rem;font-size:1rem">📍 ${esc(sFull(sid))}</h3><p style="margin:0 0 .4rem;font-weight:800">${esc(T('revTot',{s:sName(sid),t:money(tot)}))} · ${esc(T('items',{n:g[sid].length}))}</p>
+      <div class="row2" style="margin:0">${o?`<a class="btn pri" href="${o.url}" target="_blank" rel="noopener" data-revgo="${sid}" style="display:flex;align-items:center;justify-content:center;text-decoration:none">${esc(T('revOnline',{s:sName(sid)}))}${o.pickup?' '+esc(T('pickupNote')):''}</a>`:`<a class="btn" href="${wazeUrl(sid)}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">${esc(T('revNav'))}<span class="sr-only"> – ${esc(sFull(sid))}</span></a>`}<button class="btn" data-revcopy="${sid}">${esc(T('revCopy',{s:sName(sid)}))}</button></div>
+      ${o?'':`<p class="hint" style="margin:.3rem 0 0">${esc(T('revNoOnline',{s:sName(sid)}))}</p>`}</section>`; }).join('')+
+    `<p class="hint" style="margin:.6rem 0">${esc(T('revHow'))}</p><div class="row2"><button class="btn" id="revBack">${esc(T('revBack'))}</button><button class="btn" id="revWa">${esc(T('revWa'))}</button></div><div class="row2" style="margin-top:.4rem"><button class="btn" id="revCancel">${esc(T('revClose'))}</button></div>`; }
+function openReview(){ revStep=1; revKeep=state.items.map(()=>true); let d=$('revDlg'); if(!d){ d=document.createElement('div'); d.id='revDlg'; d.className='revov'; d.innerHTML='<div class="revp" role="dialog" aria-modal="true" aria-labelledby="revH"></div>'; document.body.appendChild(d);
+    d.addEventListener('keydown',e=>{ if(e.key==='Escape'){ e.preventDefault(); closeReview(); } if(e.key==='Tab'){ const f=[...d.querySelectorAll('button,a[href],input')].filter(x=>!x.disabled&&x.offsetParent); if(!f.length)return; if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus();} else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus();} } }); }
+  d.classList.remove('hidden'); document.body.style.overflow='hidden'; drawReview(); }
+function closeReview(){ const d=$('revDlg'); if(d)d.classList.add('hidden'); document.body.style.overflow=''; const b=$('revBtn'); b&&b.focus(); }
+function drawReview(){ const p=$('revDlg').querySelector('.revp'); p.innerHTML=revHtml(); p.scrollTop=0; $('revH').focus();
+  p.querySelectorAll('[data-rk]').forEach(c=>c.onchange=()=>{ revKeep[+c.dataset.rk]=c.checked; const sid=state.items[+c.dataset.rk].sid; const t=state.items.reduce((a,it,ix)=>a+(it.sid===sid&&revKeep[ix]?(pp(it.pid,sid,it.qty)||0)*it.qty:0),0); const el=p.querySelector(`[data-rt="${sid}"]`); if(el)el.textContent=T('revTot',{s:sName(sid),t:money(t)}); });
+  const ok=$('revOk'); if(ok)ok.onclick=()=>{ const n=revKeep.filter(x=>!x).length; if(n){ state.items=state.items.filter((it,ix)=>revKeep[ix]); save(); announce(T('revRemoved',{n})); } revStep=2; renderLists(); drawReview(); };
+  const bk=$('revBack'); if(bk)bk.onclick=()=>{ closeReview(); };
+  p.querySelectorAll('#revCancel').forEach(b=>b.onclick=closeReview);
+  p.querySelectorAll('[data-revcopy]').forEach(b=>b.onclick=async()=>{ try{ await navigator.clipboard.writeText(storeItemsText(b.dataset.revcopy)); announce(T('copied')); }catch(e){ announce(T('copyFail')); } });
+  p.querySelectorAll('[data-revgo]').forEach(a=>a.addEventListener('click',()=>{ try{ navigator.clipboard.writeText(storeItemsText(a.dataset.revgo)); announce(T('copied')); }catch(e){} }));
+  const wa=$('revWa'); if(wa)wa.onclick=()=>{ const g={}; state.items.forEach(it=>{(g[it.sid]=g[it.sid]||[]).push(it);}); let t='🛒 '+T('appName')+'\n'; Object.keys(g).forEach(sid=>{ t+='\n📍 '+sFull(sid)+'\n'+storeItemsText(sid).split('\n').map(x=>'• '+x).join('\n')+'\n'; }); window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener'); }; }
+function wireShare(){ const rb=$('revBtn'); if(rb)rb.onclick=openReview; const c=$('shCopy'); if(c)c.onclick=async()=>{ try{ await navigator.clipboard.writeText(shareLink()); announce(T('copied')); }catch(e){ announce(T('copyFail')); } }; }
 function moveBack(sid){state.items.forEach(it=>{if(it.sid===sid)it.sid=it.fromSid;});const m={};state.items=state.items.filter(it=>{const k=it.pid+'|'+it.sid;if(m[k]){m[k].qty+=it.qty;return false;}m[k]=it;return true;});save();renderBadge();renderLists();announce(T('movedBack'));$('listsBody').querySelector('h3')&&$('main').focus();}
 async function copyLists(){const g={};state.items.forEach(it=>{(g[it.sid]=g[it.sid]||[]).push(it);});let t='🛒 '+T('appName')+'\n';
-  Object.keys(g).forEach(sid=>{t+=`\n📍 ${sFull(sid)}\n`;g[sid].forEach(it=>{t+=`• ${pName(PRODUCTS[it.pid])} ×${it.qty} – ${money(priceAt(it.pid,sid).price*it.qty)}\n`;});});
+  Object.keys(g).forEach(sid=>{t+=`\n📍 ${sFull(sid)}\n`;g[sid].forEach(it=>{t+=`• ${pName(PRODUCTS[it.pid])} ×${it.qty} – ${money(priceAt(it.pid,sid).price*it.qty)}${it.sub!=null&&PRODUCTS[it.sub]?' ('+T('subIf',{n:pName(PRODUCTS[it.sub])}).replace('🔄 ','')+')':''}\n`;});});
   t+=`\n💰 ${T('saveSub')}: ${money(Math.max(0,totals().sv))}`;
   try{await navigator.clipboard.writeText(t);announce(T('copied'));}catch(e){announce(T('copyFail'));}}
 
 // ================= UPDATE PRICES =================
 async function updatePrices(){ const b=$('updBtn'); if(b)b.disabled=true;
   try{ const r=await fetch('data.json?'+Date.now(),{cache:'no-store'}); if(!r.ok)throw 0; const D=await r.json(); if(!D||!D.P)throw 0;
-    const keep={items:state.items.map(it=>({...it,code:PRODUCTS[it.pid].code})),fixed:state.fixed.map(f=>f.custom?f:{code:PRODUCTS[f.pid].code,qty:f.qty}),hist:Object.fromEntries(Object.entries(state.hist).map(([i,n])=>[PRODUCTS[i].code,n])),watch:watchOut()};
+    const keep={items:state.items.map(it=>({...it,code:PRODUCTS[it.pid].code,subc:it.sub!=null&&PRODUCTS[it.sub]?PRODUCTS[it.sub].code:undefined})),fixed:state.fixed.map(f=>f.custom?f:{code:PRODUCTS[f.pid].code,qty:f.qty,sub:f.sub!=null&&PRODUCTS[f.sub]?PRODUCTS[f.sub].code:undefined}),hist:Object.fromEntries(Object.entries(state.hist).map(([i,n])=>[PRODUCTS[i].code,n])),watch:watchOut()};
     loadData(D); NN=null; _ex=null; hydrate(keep); if(state.loc)setDistances(state.loc[0],state.loc[1]); save(); applyLang(); announce(T('updOk',{t:fmtTime(DATA_GEN)})); checkWatch(true);
   }catch(e){ announce(T('updFail',{t:fmtTime(DATA_GEN)})); }
   finally{ const b2=$('updBtn'); if(b2)b2.disabled=false; } }
@@ -1351,7 +1517,7 @@ $('welcome').addEventListener('keydown',e=>{ if(e.key==='Tab'){ const f=[...$('w
 const SITE='https://studioyanai-byte.github.io/sal-chacham/';
 function b64u(str){ return btoa(String.fromCharCode(...new TextEncoder().encode(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function unb64u(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4)s+='='; return new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))); }
-function shareLink(){ const o={n:PROF.current||'',f:state.fixed.map(f=>f.custom?{x:f.custom,q:f.qty}:{c:PRODUCTS[f.pid].code,q:f.qty}),i:state.items.map(it=>({c:PRODUCTS[it.pid].code,s:it.sid,q:it.qty}))};
+function shareLink(){ const o={n:PROF.current||'',f:state.fixed.map(f=>f.custom?{x:f.custom,q:f.qty}:(f.sub!=null&&PRODUCTS[f.sub]?{c:PRODUCTS[f.pid].code,q:f.qty,s:PRODUCTS[f.sub].code}:{c:PRODUCTS[f.pid].code,q:f.qty})),i:state.items.map(it=>({c:PRODUCTS[it.pid].code,s:it.sid,q:it.qty}))};
   const base=/github\.io$/.test(location.hostname)?location.origin+location.pathname:SITE; return base+'#share-'+b64u(JSON.stringify(o)); }
 function shareHtml(){ const n=state.fixed.length+state.items.length;
   return `<section class="share" aria-labelledby="shH"><h3 id="shH" style="margin:0;font-size:1.05rem">${esc(T('shareH'))}</h3><p class="hint" style="margin:.2rem 0 .6rem">${esc(n?T('shareTxt'):T('shareEmpty'))}</p>
@@ -1366,7 +1532,7 @@ function checkShare(){ const h=location.hash||''; if(!h.startsWith('#share-'))re
   $('importDlg').classList.remove('hidden'); $('impAdd').focus(); return true; }
 $('impAdd').onclick=()=>{ const o=pendingShare||{};
   for(const x of (o.f||[])){ if(x.x){ const ex=state.fixed.find(f=>f.custom===x.x); if(ex)ex.qty=Math.max(ex.qty,x.q||1); else state.fixed.push({custom:String(x.x),qty:x.q||1}); continue; }
-    const pi=pidOf(x.c); if(pi<0)continue; const ex=state.fixed.find(f=>f.pid===pi); if(ex)ex.qty=Math.max(ex.qty,x.q||1); else state.fixed.push({pid:pi,qty:x.q||1}); }
+    const pi=pidOf(x.c); if(pi<0)continue; const ex=state.fixed.find(f=>f.pid===pi), sp=x.s?pidOf(x.s):-1; if(ex){ex.qty=Math.max(ex.qty,x.q||1); if(sp>=0&&ex.sub==null)ex.sub=sp;} else { const o={pid:pi,qty:x.q||1}; if(sp>=0)o.sub=sp; state.fixed.push(o); } }
   for(const x of (o.i||[])){ const pi=pidOf(x.c); if(pi<0||!STORES.some(s=>s.id===x.s))continue; const ex=state.items.find(it=>it.pid===pi&&it.sid===x.s); if(ex)ex.qty=Math.max(ex.qty,x.q||1); else state.items.push({pid:pi,sid:x.s,fromSid:state.here,qty:x.q||1,got:false}); }
   save(); renderBadge(); $('importDlg').classList.add('hidden'); pendingShare=null; go('lists'); announce(T('imported')); };
 $('impCancel').onclick=()=>{ $('importDlg').classList.add('hidden'); pendingShare=null; };
