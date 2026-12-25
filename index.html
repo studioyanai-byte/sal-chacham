@@ -158,6 +158,8 @@ html.hc .deal{background:#000;color:#fff;border-color:#ffeb3b} html.hc .sprice s
 .wres .wn{flex:1;min-width:0}.wres .wn small{display:block;color:var(--muted);font-size:.8rem}
 .wres .wp{font-weight:800;text-align:end;white-space:nowrap}.wres .wp small{display:block;font-weight:700;font-size:.75rem}
 .wres li.bestp button{background:#e3f5e9;border:2px solid #1a7f3c;border-radius:.8rem;padding:.55rem .5rem;margin:.2rem 0}
+[role=option].bestp{background:#e3f5e9;border:2px solid #1a7f3c;border-radius:.6rem}
+html.hc [role=option].bestp{background:#000;border-color:#8ef0b6}
 .btag{display:inline-block;background:#1a7f3c;color:#fff;font-size:.75rem;font-weight:800;border-radius:.5rem;padding:.05rem .45rem;margin-inline-end:.35rem}
 .wres .wn small.bby{color:#0d5c2a;font-weight:700}
 .brand{display:inline-block;font-size:.78rem;font-weight:700;color:#3d4a44;background:#eef1ef;border-radius:.4rem;padding:0 .35rem}
@@ -429,7 +431,7 @@ he:{ name:'עברית', dir:'rtl',
  movedBack:'הועבר לעגלה שלך', remove:'הסר את {n}', got:'סמן כנקנה: {n}',
  copy:'העתק רשימות', copied:'הועתק! אפשר להדביק בוואטסאפ', copyFail:'ההעתקה נחסמה בדפדפן הזה',
  newShop:'קנייה חדשה', confirmQ:'למחוק את כל הרשימות?', yesDel:'כן, מחק', cancel:'ביטול', cleared:'הרשימות נמחקו',
- km:'{n} ק״מ', u_l:'ליטר', u_g:'גרם', u_kg:'ק״ג', u_u:'יח׳', u_ml:'מ״ל', perKg:'לק״ג', perLabel:{l:'ליטר',kg:'ק״ג',u:'יחידה',g100:'100 גרם'},
+ km:'{n} ק״מ', u_l:'ליטר', u_g:'גרם', u_kg:'ק״ג', u_u:'יח׳', u_ml:'מ״ל', perKg:'לק״ג', perLabel:{l:'ליטר',kg:'ק״ג',u:'יחידה',g100:'100 גרם',ml100:'100 מ״ל'},
  a_font:'הגדלת טקסט', a_fontDown:'הקטנת טקסט', a_hc:'ניגודיות גבוהה', a_ul:'הדגשת קישורים', a_mo:'עצירת אנימציות', a_reset:'איפוס הגדרות', a_stmt:'הצהרת נגישות',
  promo:{weekly:'מבצע שבועי',untilThu:'מבצע עד יום ה׳',multi:'{n} ב־{p}',club:'מבצע מועדון',sale:'מבצע',huge:'מבצע ענק',veg:'מבצע ירקות',market:'מחיר שוק',weekend:'מבצע סוף שבוע',meat:'מבצע בשר'},
  infoHtml:`<h2 id="infoH">איך זה עובד</h2>
@@ -503,7 +505,7 @@ ru:{ name:'Русский', dir:'ltr',
  movedBack:'Перенесено в вашу корзину', remove:'Удалить: {n}', got:'Отметить как купленное: {n}',
  copy:'Скопировать списки', copied:'Скопировано! Можно вставить в WhatsApp', copyFail:'Браузер заблокировал копирование',
  newShop:'Новая покупка', confirmQ:'Удалить все списки?', yesDel:'Да, удалить', cancel:'Отмена', cleared:'Списки удалены',
- km:'{n} км', u_l:'л', u_g:'г', u_kg:'кг', u_u:'шт.', u_ml:'мл', perKg:'за кг', perLabel:{l:'литр',kg:'кг',u:'шт.',g100:'100 г'},
+ km:'{n} км', u_l:'л', u_g:'г', u_kg:'кг', u_u:'шт.', u_ml:'мл', perKg:'за кг', perLabel:{l:'литр',kg:'кг',u:'шт.',g100:'100 г',ml100:'100 мл'},
  a_font:'Увеличить текст', a_fontDown:'Уменьшить текст', a_hc:'Высокая контрастность', a_ul:'Подчеркнуть ссылки', a_mo:'Остановить анимацию', a_reset:'Сбросить настройки', a_stmt:'Заявление о доступности',
  promo:{weekly:'Акция недели',untilThu:'Акция до четверга',multi:'{n} за {p}',club:'Акция для членов клуба',sale:'Акция',huge:'Мега-акция',veg:'Акция на овощи',market:'Рыночная цена',weekend:'Акция выходных',meat:'Акция на мясо'},
  infoHtml:`<h2 id="infoH">Как это работает</h2>
@@ -577,7 +579,7 @@ am:{ name:'አማርኛ', dir:'ltr',
  movedBack:'ወደ ጋሪዎ ተዛውሯል', remove:'{n}ን አስወግድ', got:'እንደተገዛ ምልክት አድርግ፦ {n}',
  copy:'ዝርዝሮችን ቅዳ', copied:'ተቀድቷል! በWhatsApp መለጠፍ ይችላሉ', copyFail:'አሳሹ መቅዳትን ከልክሏል',
  newShop:'አዲስ ግዢ', confirmQ:'ሁሉንም ዝርዝሮች ልሰርዝ?', yesDel:'አዎ፣ ሰርዝ', cancel:'ተወው', cleared:'ዝርዝሮቹ ተሰርዘዋል',
- km:'{n} ኪ.ሜ', u_l:'ሊትር', u_g:'ግራም', u_kg:'ኪ.ግ', u_u:'ቁጥር', u_ml:'ሚ.ሊ', perKg:'በኪ.ግ', perLabel:{l:'ሊትር',kg:'ኪ.ግ',u:'አንድ',g100:'100 ግራም'},
+ km:'{n} ኪ.ሜ', u_l:'ሊትር', u_g:'ግራም', u_kg:'ኪ.ግ', u_u:'ቁጥር', u_ml:'ሚ.ሊ', perKg:'በኪ.ግ', perLabel:{l:'ሊትር',kg:'ኪ.ግ',u:'አንድ',g100:'100 ግራም',ml100:'100 ሚ.ሊ'},
  a_font:'ጽሑፍ አሳድግ', a_fontDown:'ጽሑፍ አሳንስ', a_hc:'ከፍተኛ ንፅፅር', a_ul:'ማገናኛዎችን አስምር', a_mo:'እንቅስቃሴን አቁም', a_reset:'ቅንብሮችን መልስ', a_stmt:'የተደራሽነት መግለጫ',
  promo:{weekly:'የሳምንቱ ቅናሽ',untilThu:'እስከ ሐሙስ ቅናሽ',multi:'{n} በ{p}',club:'የአባላት ቅናሽ',sale:'ቅናሽ',huge:'ታላቅ ቅናሽ',veg:'የአትክልት ቅናሽ',market:'የገበያ ዋጋ',weekend:'የሳምንቱ መጨረሻ ቅናሽ',meat:'የሥጋ ቅናሽ'},
  infoHtml:`<h2 id="infoH">እንዴት ይሠራል</h2>
@@ -733,7 +735,7 @@ function sFull(id){return sName(id)+' '+sCity(id);}
 function pName(p){return p.name[L];}
 function pSize(p){if(p.produce)return T('perKg'); if(!p.q||!p.u)return ''; const u={l:T('u_l'),g:T('u_g'),kg:T('u_kg'),u:T('u_u'),ml:T('u_ml')}[p.u]; const q=L==='ru'?String(p.q).replace('.',','):String(p.q); return q+' '+u;}
 function unitPrice(p,price){ if(p.produce||!p.q||!p.u)return null; let per,lab;
-  if(p.u==='g'){per=price/(p.q/100);lab='g100';} else if(p.u==='ml'){per=price/(p.q/100);lab='ml100';} else if(p.u==='kg'){per=price/p.q;lab='kg';} else if(p.u==='l'){per=price/p.q;lab='l';} else {if(p.q<=1)return null; per=price/p.q;lab='u';}
+  if(p.u==='g'&&p.q>=500){per=price/(p.q/1000);lab='kg';} else if(p.u==='ml'&&p.q>=500){per=price/(p.q/1000);lab='l';} else if(p.u==='g'){per=price/(p.q/100);lab='g100';} else if(p.u==='ml'){per=price/(p.q/100);lab='ml100';} else if(p.u==='kg'){per=price/p.q;lab='kg';} else if(p.u==='l'){per=price/p.q;lab='l';} else {if(p.q<=1)return null; per=price/p.q;lab='u';}
   return T('perUnit',{p:money(per),u:(I18N[L].perLabel[lab]||I18N.he.perLabel[lab])}); }
 const BADM=/^(unknown|משתנה|לא ידוע|לא מוגדר|כללי|ללא|ללא יצרן|יצור עצמי|ייצור עצמי|שונים|n\/a|none|-|\.|0)$/i;
 function cleanM(m){ m=(m||'').replace(/["'״׳]/g,'').replace(/\s*(בע\s*מ|בעמ|בע|ltd\.?|inc\.?)\s*$/i,'').replace(/\s+/g,' ').trim(); return BADM.test(m)||m.length<2?'':m; }
@@ -753,8 +755,17 @@ function bestPick(rows){ // rows: [{p,price}] -> {id,by}
   if(base&&cnt[base]>=2&&cnt[base]>=nu.length*0.6){ const c=nu.filter(r=>r.n&&r.n.b===base).sort((a,b)=>a.n.v-b.n.v); return {id:c[0].p.id,by:base}; }
   const c=nu.sort((a,b)=>a.price-b.price); return {id:c[0].p.id,by:null}; }
 function bestLabel(bp){ if(!bp)return ''; const u={kg:L==='he'?'ק״ג':L==='ru'?'кг':'ኪ.ግ',l:L==='he'?'ליטר':L==='ru'?'литр':'ሊትር',u:L==='he'?'יחידה':L==='ru'?'штуку':'አሃድ'}[bp.by]; return bp.by?T('bestByUnit',{u}):T('bestByPrice'); }
-function resRows(list,R,attr){ const rows=list.map(p=>{const r=cheapestIn(p.id,R); return {p,r,price:r[0]?r[0].price:0};}).filter(x=>x.r.length);
-  const bp=bestPick(rows); if(bp){ const k=rows.findIndex(x=>x.p.id===bp.id); if(k>0)rows.unshift(rows.splice(k,1)[0]); }
+// Order rows so the cheapest real match is always first: true matches first, sorted by price per kg/litre/unit
+// when the sizes are comparable (otherwise by price); loosely related products after them, also cheapest first.
+function cheapOrder(rows){ if(rows.length<2)return {rows,bp:null};
+  const tier=r=>LASTREL?LASTREL[r.p.id]:1, top=Math.max(...rows.map(tier)); if(top<=0)return {rows,bp:null}; /* only typo/fuzzy matches: keep relevance order */ let main=top>0?rows.filter(r=>tier(r)===top):rows, rest=top>0?rows.filter(r=>tier(r)!==top):[];
+  const nu=main.map(r=>({r,n:normUnit(r.p,r.price)})); const cnt={}; nu.forEach(x=>{ if(x.n)cnt[x.n.b]=(cnt[x.n.b]||0)+1; });
+  const base=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0], useU=base&&cnt[base]>=2&&cnt[base]>=nu.length*0.6;
+  const key=x=>useU?(x.n&&x.n.b===base?x.n.v:Infinity):x.r.price;
+  nu.sort((a,b)=>key(a)-key(b)||a.r.price-b.r.price); /* loosely related products keep the search's relevance order */
+  const out=nu.map(x=>x.r).concat(rest); return {rows:out,bp:main.length>=1&&out[0]?{id:out[0].p.id,by:useU?base:null}:null}; }
+function resRows(list,R,attr,noSort,lim){ let rows=list.map(p=>{const r=cheapestIn(p.id,R); return {p,r,price:r[0]?r[0].price:0};}).filter(x=>x.r.length);
+  let bp=null; if(!noSort){ const o=cheapOrder(rows); rows=o.rows; bp=rows.length>1?o.bp:null; } rows=rows.slice(0,lim||60);
   return rows.map(({p,r})=>{ const b=r[0], hi=r[r.length-1], isB=bp&&bp.id===p.id, up=unitPrice(p,b.price);
     return `<li${isB?' class="bestp"':''}><button ${attr}="${p.id}">${isB?`<span class="sr-only">${esc(T('bestTag'))}: </span>`:''}<span aria-hidden="true" style="font-size:1.4rem">${p.emoji}</span><span class="wn">${isB?`<span class="btag" aria-hidden="true">${esc(T('bestTag'))}</span>`:''}${esc(pName(p))}${pBrand(p)?` <span class="brand">${esc(pBrand(p))}</span>`:''}<small>${esc([pSize(p),up].filter(Boolean).join(' · '))}</small><small>${esc(T('cheapestAt',{s:sName(b.s.id)+' '+sCity(b.s.id),p:kmTxt(b.s.km)}))}</small>${isB?`<small class="bby">${esc(bestLabel(bp))}</small>`:''}</span><span class="wp">${money(b.price)}${r.length>1&&hi.price>b.price?`<small style="color:var(--brand)"><bdi dir="ltr">−${Math.round((hi.price-b.price)/hi.price*100)}%</bdi></small>`:''}</span></button></li>`; }).join(''); }
 function promoText(pr){ if(!pr)return ''; if(pr.mq>1) return T('promo').multi.replace('{n}',pr.mq).replace('{p}',money(pr.t))+' · '+money(pr.e)+' '+T('perUnitShort'); return (L==='he'&&pr.d)?pr.d:T('promo').sale; }
@@ -893,10 +904,10 @@ $('results').onclick=e=>{const b=e.target.closest('button[data-pi]'); if(b){$('r
 function search(){
   const q=$('q').value.trim(), box=$('results'); box.innerHTML=''; hideErr(); if(!q)return;
   if(/^\d{8,14}$/.test(q)){const i=findByCode(q); if(i>=0){showProduct(i);return;} showErr(T('unknownCode',{c:esc(q)}));return;}
-  const hits=searchProducts(q,30);
+  const hits=searchProducts(q,500);
   if(!hits.length){box.innerHTML=`<li class="hint">${esc(T('notFound'))}</li>`;return;}
   if(hits.length===1){showProduct(hits[0].id);return;}
-  box.className='wres'; box.innerHTML=resRows(hits,state.radius,'data-pi')||hits.map(p=>`<li><button data-pi="${p.id}"><span class="wn">${esc(pName(p))} <small>${esc(pMeta(p))}</small></span></button></li>`).join('');
+  box.className='wres'; box.innerHTML=resRows(hits,state.radius,'data-pi',false,25)||hits.map(p=>`<li><button data-pi="${p.id}"><span class="wn">${esc(pName(p))} <small>${esc(pMeta(p))}</small></span></button></li>`).join('');
 }
 function showErr(html){const e=$('scanErr');e.innerHTML=html;e.classList.remove('hidden');}
 function hideErr(){$('scanErr').classList.add('hidden');}
@@ -1084,10 +1095,10 @@ function matchProducts(q,lim){ const ql=q.trim(); if(!ql)return PRODUCTS.slice(0
   if(/^\d{6,14}$/.test(ql)){const i=findByCode(ql); return i>=0?[PRODUCTS[i]]:[];}
   return searchProducts(q,lim||60); }
 function renderWhereResults(){
-  const q=$('wq').value, list=matchProducts(q,60), R=state.radius;
-  $('wCount').textContent=q.trim()?(lastFound>list.length?T('shown',{n:lastFound,m:list.length}):T('resultsN',{n:list.length})):T('popular',{n:list.length,t:PRODUCTS.length.toLocaleString()});
+  const q=$('wq').value, list=matchProducts(q,500), R=state.radius;
+  const shN=Math.min(60,list.length); $('wCount').textContent=q.trim()?(lastFound>shN?T('shown',{n:lastFound,m:shN}):T('resultsN',{n:shN})):T('popular',{n:list.length,t:PRODUCTS.length.toLocaleString()});
   if(!list.length){ $('wRes').innerHTML=`<li class="hint">${esc(T('notFound'))}</li>`; return; }
-  $('wRes').innerHTML=q.trim()?resRows(list,R,'data-wpi'):resRows(list,R,'data-wpi').replace(/ class="bestp"/,'').replace(/<span class="btag"[^>]*>.*?<\/span>|<small class="bby">.*?<\/small>|<span class="sr-only">[^<]*: <\/span>/g,'');
+  $('wRes').innerHTML=resRows(list,R,'data-wpi',!q.trim());
 }
 $('wq').addEventListener('input',()=>{ clearTimeout(wTimer); wTimer=setTimeout(()=>{ wCur=null; $('whereCard').innerHTML=''; renderWhereResults(); },200); });
 $('whereForm').onsubmit=e=>{ e.preventDefault(); wCur=null; $('whereCard').innerHTML=''; renderWhereResults(); const l=matchProducts($('wq').value); if(l.length===1)showWhere(l[0].id); };
@@ -1244,19 +1255,22 @@ let NN=null, NN0=null; function nnames(){ if(!NN){NN0=PRODUCTS.map(p=>norm(p.nam
 function heTerms(q){ const nq=norm(q).trim(); if(!nq)return []; if(/[֐-׿\d]/.test(nq))return [nq];
   const t=new Set(); for(const s of SYN){ if(norm(s.ru).includes(nq)||norm(s.am).includes(nq)){ t.add(norm(s.he).replace(/[\d%×.]+.*$/,'').trim().split(' ').slice(0,2).join(' ')); } } return t.size?[...t]:[nq]; }
 let lastFound=0;
-function searchProducts(q,lim){ const terms=heTerms(q); if(!terms.length){lastFound=0;return [];} const names=nnames(); const sc=new Float32Array(PRODUCTS.length); let hits=0;
+let LASTREL=null; // products that truly match the query (whole word / exact), used to sort cheapest-first
+function searchProducts(q,lim){ const terms=heTerms(q); if(!terms.length){lastFound=0;LASTREL=null;return [];} const names=nnames(); const sc=new Float32Array(PRODUCTS.length); const rel=new Uint8Array(PRODUCTS.length); let hits=0;
   for(const nq of terms){ const words=nq.split(/\s+/).filter(Boolean);
     for(let i=0;i<names.length;i++){ const n=names[i]; let s0=0;
       if(words.every(w=>n.includes(w))){ s0=2; if(n.startsWith(nq))s0=3.2; else if(n.startsWith(words[0])||n.includes(' '+words[0]))s0=2.6;
         const n0=NN0[i]; if(n0===nq||n0===nq+'ות'||n0===nq+'ים'||n0+'ות'===nq||n0+'ים'===nq||n0.replace(/(ה|ות|ים)$/,'')===nq.replace(/(ה|ות|ים)$/,''))s0=4.2; else if(PRODUCTS[i].w&&n.startsWith(words[0]))s0=Math.max(s0,3.5); }
-      if(s0&&s0<4.2){ const ww=' '+n.replace(/[,()%\d]+/g,' ')+' '; if(words.every(w=>ww.includes(' '+w+' ')))s0+=0.7; }
+      if(s0){ const f0=NN0[i].split(' ')[0], w0=words[0], st=w=>w.replace(/(ה|ות|ים)$/,''); if(f0===w0||f0===w0+'ים'||f0===w0+'ות'||(w0.length>3&&st(f0)===st(w0)&&f0.length>=w0.length-1&&PRODUCTS[i].produce)){ const ww=' '+n.replace(/[,()%\d]+/g,' ')+' '; if(words.length===1||words.slice(1).every(w=>ww.includes(' '+w)))rel[i]=2; } }
+      if(rel[i]===2){} else if(s0>=4.2)rel[i]=1; else if(s0){ const ww=' '+n.replace(/[,()%\d]+/g,' ')+' '; if(words.every(w=>ww.includes(' '+w+' '))){s0+=0.7;rel[i]=1;} else if(words.every(w=>ww.includes(' '+w+'ים ')||ww.includes(' '+w+'ות ')||ww.includes(' '+w.replace(/(ה|ות|ים)$/,'')+' ')))rel[i]=1; }
       if(s0>sc[i]){ if(!sc[i])hits++; sc[i]=s0; } } }
   if(hits<5&&terms[0].length>=3){ const nq=terms[0]; for(let i=0;i<names.length;i++){ if(sc[i])continue; const ws=names[i].split(/[\s,()]+/); if(ws.some(w=>lev(w,nq)<=1||(w.length>=nq.length&&lev(w.slice(0,nq.length),nq)<=1))){sc[i]=1;hits++;} } }
   const idx=[]; for(let i=0;i<sc.length;i++)if(sc[i])idx.push(i);
   const cnt=i=>{let c=0;for(const a of PRICE)if(a[i])c++;return c;};
-  idx.sort((a,b)=>sc[b]-sc[a]||cnt(b)-cnt(a)||a-b); lastFound=idx.length; return idx.slice(0,lim||60).map(i=>PRODUCTS[i]); }
+  idx.sort((a,b)=>sc[b]-sc[a]||cnt(b)-cnt(a)||a-b); lastFound=idx.length; LASTREL=rel; return idx.slice(0,lim||60).map(i=>PRODUCTS[i]); }
 function scoreP(p,q){ return searchProducts(q,99999).includes(p)?1:0; }
-function suggest(q){ const m=searchProducts(q,6); if(!m.length)return {m,alt:[]};
+function suggest(q){ let m=searchProducts(q,500); if(!m.length)return {m,alt:[]};
+  { const rows=m.map(p=>{const b=cheapestIn(p.id,state.radius)[0]; return {p,price:b?b.price:0};}); const priced=rows.filter(r=>r.price>0), un=rows.filter(r=>!r.price); m=cheapOrder(priced).rows.concat(un).map(r=>r.p).slice(0,6); }
   const fw=norm(m[0].name.he).split(' ')[0]; const names=nnames(); const alt=[];
   for(let i=0;i<names.length&&alt.length<40;i++){ if(names[i].startsWith(fw+' ')&&!m.includes(PRODUCTS[i]))alt.push(PRODUCTS[i]); }
   alt.sort((a,b)=>((cheapestIn(a.id,state.radius)[0]||{price:1e9}).price)-((cheapestIn(b.id,state.radius)[0]||{price:1e9}).price));
@@ -1265,7 +1279,7 @@ let sugIdx=-1, sugItems=[];
 function renderSugg(){ const inp=$('fxq'), box=$('fxlist'); if(!inp)return; const q=inp.value;
   if(!q.trim()){ box.classList.add('hidden'); inp.setAttribute('aria-expanded','false'); inp.removeAttribute('aria-activedescendant'); sugItems=[]; return; }
   const {m,alt}=suggest(q); sugItems=m.concat(alt); sugIdx=-1; inp.removeAttribute('aria-activedescendant');
-  const opt=(p,i)=>{const b=cheapestIn(p.id,state.radius)[0]; return `<div role="option" id="fxo-${i}" data-sp="${p.id}" aria-selected="false"><span aria-hidden="true" style="font-size:1.3rem">${p.emoji}</span><span class="on">${esc(pName(p))}${inFixed(p.id)?' ⭐':''}<small>${esc(pMeta(p))}</small></span>${b?`<small style="font-weight:700;color:var(--brand)">${esc(T('fromP',{p:money(b.price)}))}</small>`:''}</div>`;};
+  const opt=(p,i)=>{const b=cheapestIn(p.id,state.radius)[0], top=i===0&&m.length>1&&b, up=b?unitPrice(p,b.price):''; return `<div role="option" id="fxo-${i}" data-sp="${p.id}" aria-selected="false"${top?' class="bestp"':''}><span aria-hidden="true" style="font-size:1.3rem">${p.emoji}</span><span class="on">${top?`<span class="btag">${esc(T('bestTag'))}</span>`:''}${esc(pName(p))}${inFixed(p.id)?' ⭐':''}<small>${esc([pMeta(p),up].filter(Boolean).join(' · '))}</small></span>${b?`<small style="font-weight:700;color:var(--brand)">${esc(T('fromP',{p:money(b.price)}))}</small>`:''}</div>`;};
   const cust=`<div role="option" id="fxo-c" data-custom="1" aria-selected="false"><span class="on">${esc(T('addCustom',{q:q.trim()}))}</span></div>`;
   if(!sugItems.length){ box.innerHTML=`<p class="hint" style="margin:0;padding:.4rem .7rem">${esc(T('sugNone'))}</p>`+cust; }
   else box.innerHTML=(m.length?`<div role="group" aria-labelledby="gh1"><div class="gh" id="gh1" role="presentation">${esc(T('sugMatch'))}</div>${m.map((p,i)=>opt(p,i)).join('')}</div>`:'')+(alt.length?`<div role="group" aria-labelledby="gh2"><div class="gh" id="gh2" role="presentation">${esc(T('sugAlt'))}</div>${alt.map((p,i)=>opt(p,m.length+i)).join('')}</div>`:'')+cust;
