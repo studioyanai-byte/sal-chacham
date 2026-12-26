@@ -171,6 +171,14 @@ html.hc .revp{background:#000;color:#fff;border:2px solid #fff}
 .thumb img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
 .thumb.big{width:4.2rem;height:4.2rem;font-size:2rem;margin-inline-end:.3rem}
 html.hc .thumb{background:#111}
+.rcbox{border:2px solid #b7791f;background:#fffaf0;border-radius:.9rem;padding:.7rem;margin-bottom:.8rem}
+.rclist{list-style:none;margin:.3rem 0 0;padding:0}
+.rclist li{display:flex;align-items:center;gap:.4rem;padding:.3rem 0;border-bottom:1px solid var(--line)}
+.rclist li small{display:block;color:var(--muted);font-size:.75rem}
+.rclist .qb{min-width:2.75rem;min-height:2.75rem;border:1.5px solid #8a968f;border-radius:.5rem;background:#fff;font-size:1.1rem}
+.rclist output{min-width:2.2rem;text-align:center;font-weight:800}
+.rcwin{font-weight:800;color:#0d5c2a;background:#e3f5e9;border-radius:.6rem;padding:.5rem;margin:.4rem 0}
+html.hc .rcbox,html.hc .rcwin{background:#000;color:#fff;border-color:#fff}
 .missd{margin:.2rem 0 0}
 .missd summary{cursor:pointer;color:#a3141c;font-weight:800;font-size:.85rem;min-height:2.75rem;display:flex;align-items:center}
 .missd ul{list-style:none;margin:0;padding:0}
@@ -355,6 +363,7 @@ html.nomo *{animation:none!important;transition:none!important;scroll-behavior:a
       <div class="box homec" id="homeCard" role="region" aria-labelledby="homeH"></div>
       <div class="box">
         <h2 id="scanH" class="sr-only"></h2>
+        <div id="rcpt"></div>
         <input type="file" id="cam" accept="image/*" capture="environment" class="vh">
         <label class="bigscan" for="cam" id="photoBtn"><span aria-hidden="true">📷</span> <span id="photoLbl"></span></label>
         <button class="btn2 hidden" id="liveBtn"></button>
@@ -484,6 +493,7 @@ he:{ name:'עברית', dir:'rtl',
  shBtn:'⚠️ המחיר במדף או בקופה שונה?', shH:'דיווח על מחיר שונה מהמפורסם', shStore:'סניף', shShelf:'המחיר שראיתי על המדף (₪)', shReg:'המחיר שחויבתי בקופה (₪, לא חובה)', shMake:'הכנת פנייה', shTxtH:'הפנייה מוכנה – העתיקו והדביקו בטופס', shCopy:'📋 העתק את הפנייה', shGov:'🏛️ לטופס הפנייה של הרשות להגנת הצרכן', shWa:'📤 שליחה לעצמי בוואטסאפ', shTip:'כדאי לצלם את המדף ואת הקבלה ולצרף לטופס. לפי חוק הגנת הצרכן, כשמוצגים שני מחירים שונים לאותו מוצר – משלמים את הנמוך. אפשר לבקש זאת במקום, בקופה.', shNeed:'נא להזין את המחיר שראיתם', shClose:'סגירה', delFee:'דמי משלוח: {f} (מינימום הזמנה {m}) · נכון לדצמבר 2026 – המחיר הסופי באתר', delFree:'משלוח חינם מעל {t}', delTot:'סה״כ כולל משלוח: {t}',
  partOf:'{t} על {k} מתוך {n} מוצרים', fillEst:'+ כ־{p} להשלמת {m} מוצרים חסרים במקום אחר', fullEst:'≈ {t} לסל המלא', whyH:'❓ למה הומלץ דווקא הסניף הזה?', whyBest:'{s} הוא הסניף הזול ביותר שיש בו {k} מתוך {n} המוצרים שלך – {t}.', partOf2:'על {k} מתוך {n} מוצרים', whyMiss:'ב{s} רואים {p} – אבל זה רק על {k} מתוך {n} מוצרים, ולכן המחיר נמוך. חסרים שם: {list}. אותם תצטרכו לקנות בסניף נוסף (בערך עוד {e}).', whyAll:'המחיר של כל סניף מחושב רק על המוצרים שנמכרים בו. לכן קודם מדורגים הסניפים שיש בהם הכי הרבה מהמוצרים שלך, ורק אחר כך לפי מחיר. כדי לראות מה חסר בסניף – הקישו על ״חסרים״. אם משתלם לקנות בשני סניפים, תופיע הצעת פיצול.', helpBtn:'💬 שאלות', helpH:'שאלות ותשובות', helpMine:'הסבר על הסל שלי', helpMineEmpty:'עוד אין רשימה קבועה – הוסיפו מוצרים ואז נסביר איפה הכי משתלם ולמה.', helpAsk:'לא מצאתם תשובה? כתבו לנו', helpMail:'✉️ שליחת שאלה במייל', helpClose:'סגירה', q1:'איך נקבע הסניף הכי משתלם?', a1:'מחשבים את מחיר כל הרשימה בכל סניף ברדיוס שבחרתם, לפי המחירים שהרשתות חייבות לפרסם (כולל מבצעים). אם בסניף חסרים מוצרים, מוסיפים את המחיר הזול שלהם בסביבה – כדי להשוות סל מלא מול סל מלא. פיצול בין שני סניפים מומלץ רק כשהוא חוסך יותר מ־50 ₪.', q2:'למה מוצר מסומן ״חסר״ בסניף?', a2:'הסניף לא דיווח על המוצר בקובץ המחירים שלו, כלומר הוא כנראה לא נמכר שם או לא במלאי. אפשר לבחור ״תחליף אם חסר״ ליד המוצר ברשימה.', q3:'עד כמה המחירים עדכניים?', a3:'הקבצים נמשכים מהרשתות בכל שעה. החוק מחייב לעדכן את המחיר שפורסם תוך שעה משינוי בקופה. אם המחיר במדף שונה – יש כפתור דיווח בכרטיס המוצר.', q4:'מה המשמעות של ≈ ליד ירקות?', a4:'ירקות ופירות נמכרים לפי משקל, אז הכמות והמחיר בקירוב. המחיר הסופי נקבע בשקילה בקופה.', q5:'מה זה מחיר מועדון?', a5:'חלק מהרשתות מפרסמות מחירים מיוחדים לחברי המועדון שלהן. סמנו את המועדונים שלכם בהשוואת הסל, והמחירים יחושבו בהתאם. ההצטרפות בדרך כלל חינם.', q6:'איך מבצע ״2 ב־X״ מחושב?', a6:'המחיר המוזל נספר רק כשקונים את הכמות של המבצע. במוצר עצמו כתוב בדיוק כמה צריך לקנות וכמה זה עולה.',
  missWhat:'חסרים {n} – הקישו לראות מה', missNear:'הכי זול בסביבה: {p} ב{s}', missNone:'לא נמכר באף סניף ברדיוס',
+ rcBtn:'🧾 סריקת הקנייה האחרונה שלי', rcH:'🧾 הקנייה האחרונה שלי', rcIntro:'סרקו את הברקודים של כל מה שקניתם (מצלמה או חיפוש). נשמור לכם את המוצרים ונבדוק כמה הייתם יכולים לחסוך במקום אחר.', rcWhere:'איפה קניתם?', rcAdded:'נוסף: {n} ({k} מוצרים)', rcEmpty:'עוד לא נסרקו מוצרים.', rcSearch:'או חפשו מוצר להוספה', rcDone:'סיימתי – כמה יכולתי לחסוך?', rcPaid:'לפי המחירים שפורסמו, הקנייה ב{s} עלתה בערך {t}.', rcBetter:'💡 ב{s} אותם מוצרים היו עולים {t} – יכולתם לחסוך {v}.', rcBest:'👍 קניתם בסניף הזול ביותר באזור לסל הזה. כל הכבוד!', rcSplit:'✂️ בפיצול בין {a} ל{b}: {t} – חיסכון של {v} (מעל 50 ₪, שווה לשקול).', rcMissAt:'{n} מהמוצרים לא מופיעים במחירון של {s} – הם לא נכללו בחישוב.', rcSaveFx:'⭐ שמירת כל המוצרים ברשימה הקבועה', rcSaved:'נשמרו {n} מוצרים ברשימה הקבועה', rcClear:'🗑️ התחלת סריקה חדשה', rcExit:'סיום מצב סריקת קנייה', rcOn:'מצב סריקת קנייה פעיל – כל ברקוד נוסף לרשימה',
  nbScan:'סריקה', nbLists:'הרשימות שלי', nbInfo:'מידע ונגישות',
  listsH:'הרשימות שלי', emptyLists:'עוד אין כלום ברשימות. סרקו מוצר והחליטו: קונים כאן, או מוסיפים לרשימה של סופר זול יותר.',
  ifHere:'אם הייתם קונים הכול בסניף שבו סרקתם: {p}', splitPay:'בפיצול הקנייה תשלמו {p} ותחסכו', storesItems:'{s} סניפים · {i} מוצרים',
@@ -568,6 +578,7 @@ ru:{ name:'Русский', dir:'ltr',
  shBtn:'⚠️ Цена на полке или на кассе другая?', shH:'Сообщить о цене, отличной от опубликованной', shStore:'Магазин', shShelf:'Цена на полке (₪)', shReg:'Цена на кассе (₪, необязательно)', shMake:'Подготовить жалобу', shTxtH:'Жалоба готова – скопируйте и вставьте в форму', shCopy:'📋 Скопировать текст', shGov:'🏛️ Форма Управления по защите прав потребителей', shWa:'📤 Отправить себе в WhatsApp', shTip:'Сфотографируйте полку и чек и приложите к форме. По закону о защите прав потребителей при двух разных ценах на один товар платят меньшую – это можно потребовать прямо на кассе.', shNeed:'Введите цену, которую вы видели', shClose:'Закрыть', delFee:'Доставка: {f} (мин. заказ {m}) · на декабрь 2026 – точная цена на сайте', delFree:'бесплатно от {t}', delTot:'Итого с доставкой: {t}',
  partOf:'{t} за {k} из {n} товаров', fillEst:'+ примерно {p} за {m} недостающих товаров в другом месте', fullEst:'≈ {t} за всю корзину', whyH:'❓ Почему рекомендован этот магазин?', whyBest:'{s} – самый дешёвый магазин, где есть {k} из {n} ваших товаров: {t}.', partOf2:'за {k} из {n} товаров', whyMiss:'В {s} видно {p} – но это только {k} из {n} товаров, поэтому дешевле. Нет: {list}. Их придётся купить в другом магазине (ещё около {e}).', whyAll:'Цена магазина считается только по товарам, которые там продаются. Поэтому сначала идут магазины, где есть больше ваших товаров, потом – по цене. Нажмите «Нет», чтобы увидеть, чего не хватает.', helpBtn:'💬 Вопросы', helpH:'Вопросы и ответы', helpMine:'Объяснение по моей корзине', helpMineEmpty:'Постоянного списка пока нет – добавьте товары, и мы объясним, где выгоднее и почему.', helpAsk:'Не нашли ответ? Напишите нам', helpMail:'✉️ Отправить вопрос по e-mail', helpClose:'Закрыть', q1:'Как выбирается самый выгодный магазин?', a1:'Считаем стоимость всего списка в каждом магазине в выбранном радиусе по ценам, которые сети обязаны публиковать (с акциями). Если в магазине нет каких-то товаров, добавляем их самую низкую цену поблизости. Делить покупку советуем, только если это экономит больше 50 ₪.', q2:'Почему товар помечен «нет»?', a2:'Магазин не указал товар в файле цен – вероятно, его там не продают. Можно выбрать «Замена, если нет».', q3:'Насколько свежие цены?', a3:'Файлы обновляются каждый час. По закону опубликованная цена должна обновиться в течение часа после изменения на кассе.', q4:'Что значит ≈ у овощей?', a4:'Овощи и фрукты продаются на вес, поэтому количество и цена примерные.', q5:'Что такое клубная цена?', a5:'Некоторые сети публикуют цены для членов клуба. Отметьте свои клубы в сравнении корзины.', q6:'Как считается акция «2 за X»?', a6:'Скидка учитывается только при покупке нужного количества.',
  missWhat:'Нет {n} – нажмите, чтобы увидеть', missNear:'Дешевле всего рядом: {p} в {s}', missNone:'Нет ни в одном магазине в радиусе',
+ rcBtn:'🧾 Сканировать мою последнюю покупку', rcH:'🧾 Моя последняя покупка', rcIntro:'Отсканируйте штрихкоды всего, что купили (камера или поиск). Мы сохраним товары и проверим, сколько можно было сэкономить.', rcWhere:'Где вы покупали?', rcAdded:'Добавлено: {n} ({k} товаров)', rcEmpty:'Пока ничего не отсканировано.', rcSearch:'или найдите товар', rcDone:'Готово – сколько я мог сэкономить?', rcPaid:'По опубликованным ценам покупка в {s} стоила около {t}.', rcBetter:'💡 В {s} те же товары стоили бы {t} – экономия {v}.', rcBest:'👍 Вы купили в самом дешёвом магазине района для этой корзины!', rcSplit:'✂️ Разделив между {a} и {b}: {t} – экономия {v} (больше 50 ₪).', rcMissAt:'{n} товаров нет в прайсе {s} – они не учтены.', rcSaveFx:'⭐ Сохранить все товары в постоянный список', rcSaved:'Сохранено товаров: {n}', rcClear:'🗑️ Начать заново', rcExit:'Выйти из режима', rcOn:'Режим сканирования покупки – каждый штрихкод добавляется в список',
  nbScan:'Сканер', nbLists:'Мои списки', nbInfo:'Инфо и доступность',
  listsH:'Мои списки', emptyLists:'Списки пока пусты. Отсканируйте товар и решите: купить здесь или добавить в список более дешёвого магазина.',
  ifHere:'Если бы вы купили всё там, где сканировали: {p}', splitPay:'Разделив покупку, вы заплатите {p} и сэкономите', storesItems:'Магазинов: {s} · товаров: {i}',
@@ -652,6 +663,7 @@ am:{ name:'አማርኛ', dir:'ltr',
  shBtn:'⚠️ በመደርደሪያ ወይም በክፍያ ቦታ ዋጋው ይለያል?', shH:'ከታተመው የተለየ ዋጋ ሪፖርት', shStore:'ሱቅ', shShelf:'በመደርደሪያው ያየሁት ዋጋ (₪)', shReg:'በክፍያ ቦታ የተከፈለው (₪፣ አማራጭ)', shMake:'አቤቱታ አዘጋጅ', shTxtH:'አቤቱታው ዝግጁ ነው – ቀድተው በቅጹ ይለጥፉ', shCopy:'📋 ጽሑፉን ቅዳ', shGov:'🏛️ ወደ የሸማቾች ጥበቃ ባለሥልጣን ቅጽ', shWa:'📤 ለራሴ በWhatsApp ላክ', shTip:'መደርደሪያውንና ደረሰኙን ፎቶ አንሥተው ከቅጹ ጋር ያያይዙ። በሕግ፣ ለአንድ ምርት ሁለት ዋጋዎች ሲታዩ ዝቅተኛውን ይከፍላሉ – በክፍያ ቦታ ሊጠይቁ ይችላሉ።', shNeed:'ያዩትን ዋጋ ያስገቡ', shClose:'ዝጋ', delFee:'የማድረሻ ክፍያ፦ {f} (ዝቅተኛ ትዕዛዝ {m}) · እስከ ዲሴምበር 2026 – ትክክለኛው ዋጋ በድረ-ገጹ', delFree:'ከ{t} በላይ ነፃ', delTot:'ጠቅላላ ከማድረሻ ጋር፦ {t}',
  partOf:'{t} ለ{k} ከ{n} ምርቶች', fillEst:'+ የጎደሉትን {m} ምርቶች ሌላ ቦታ ለመግዛት በግምት {p}', fullEst:'≈ {t} ለሙሉ ቅርጫት', whyH:'❓ ይህ ሱቅ ለምን ተመረጠ?', whyBest:'{s} ከ{n} ምርቶችዎ {k}ቱ ያሉበት በጣም ርካሽ ሱቅ ነው – {t}።', partOf2:'ለ{k} ከ{n} ምርቶች', whyMiss:'በ{s} {p} ይታያል – ግን ይህ ለ{k} ከ{n} ምርቶች ብቻ ነው። የሌሉት፦ {list}። እነሱን በሌላ ሱቅ መግዛት ያስፈልጋል (ተጨማሪ {e} ገደማ)።', whyAll:'የሱቅ ዋጋ የሚሰላው እዚያ በሚሸጡ ምርቶች ብቻ ነው። ስለዚህ መጀመሪያ ብዙ ምርቶችዎ ያሉባቸው ሱቆች ይመጣሉ፣ ከዚያ በዋጋ።', helpBtn:'💬 ጥያቄዎች', helpH:'ጥያቄዎችና መልሶች', helpMine:'ስለ ቅርጫቴ ማብራሪያ', helpMineEmpty:'ገና ቋሚ ዝርዝር የለም – ምርቶችን ያክሉ።', helpAsk:'መልስ አላገኙም? ይጻፉልን', helpMail:'✉️ ጥያቄ በኢሜይል ላክ', helpClose:'ዝጋ', q1:'በጣም አዋጭ ሱቅ እንዴት ይወሰናል?', a1:'የዝርዝሩን ዋጋ በተመረጠው ራዲየስ ውስጥ ባለ እያንዳንዱ ሱቅ እናሰላለን። ምርቶች ከጎደሉ በአካባቢው ያላቸውን ዝቅተኛ ዋጋ እንጨምራለን። መከፋፈል የሚመከረው ከ50 ₪ በላይ ሲቆጥብ ብቻ ነው።', q2:'ምርት ለምን «የለም» ተብሎ ተመለከተ?', a2:'ሱቁ ምርቱን በዋጋ ፋይሉ አላሳወቀም – ምናልባት እዚያ አይሸጥም።', q3:'ዋጋዎቹ ምን ያህል ወቅታዊ ናቸው?', a3:'ፋይሎቹ በየሰዓቱ ይዘመናሉ።', q4:'በአትክልቶች አጠገብ ≈ ምን ማለት ነው?', a4:'በክብደት ስለሚሸጡ መጠኑና ዋጋው ግምታዊ ነው።', q5:'የክለብ ዋጋ ምንድን ነው?', a5:'አንዳንድ ሰንሰለቶች ለክለብ አባላት ዋጋ ያትማሉ። ክለቦችዎን በቅርጫት ንጽጽር ላይ ይምረጡ።', q6:'«2 በX» ቅናሽ እንዴት ይሰላል?', a6:'ቅናሹ የሚቆጠረው የቅናሹን መጠን ሲገዙ ብቻ ነው።',
  missWhat:'{n} የሉም – ለማየት ይጫኑ', missNear:'በአካባቢው ርካሹ፦ {p} በ{s}', missNone:'በራዲየሱ ውስጥ በየትኛውም ሱቅ አይሸጥም',
+ rcBtn:'🧾 የመጨረሻ ግዢዬን ቃኝ', rcH:'🧾 የመጨረሻ ግዢዬ', rcIntro:'የገዙትን ሁሉ ባርኮድ ይቃኙ (ካሜራ ወይም ፍለጋ)። ምርቶቹን እናስቀምጣለን፣ ሌላ ቦታ ምን ያህል መቆጠብ ይቻል እንደነበር እናሳያለን።', rcWhere:'የት ገዙ?', rcAdded:'ተጨመረ፦ {n} ({k} ምርቶች)', rcEmpty:'ገና ምንም አልተቃኘም።', rcSearch:'ወይም ምርት ይፈልጉ', rcDone:'ጨርሻለሁ – ምን ያህል መቆጠብ እችል ነበር?', rcPaid:'በታተሙት ዋጋዎች መሠረት በ{s} የተደረገው ግዢ {t} ገደማ ነው።', rcBetter:'💡 በ{s} ተመሳሳይ ምርቶች {t} ይሆኑ ነበር – {v} መቆጠብ ይቻል ነበር።', rcBest:'👍 ለዚህ ቅርጫት በአካባቢው በጣም ርካሽ በሆነው ሱቅ ገዝተዋል!', rcSplit:'✂️ በ{a}ና በ{b} መከፋፈል፦ {t} – {v} ቁጠባ (ከ50 ₪ በላይ)።', rcMissAt:'{n} ምርቶች በ{s} የዋጋ ዝርዝር ውስጥ የሉም – አልተቆጠሩም።', rcSaveFx:'⭐ ሁሉንም ወደ ቋሚ ዝርዝር አስቀምጥ', rcSaved:'{n} ምርቶች ተቀምጠዋል', rcClear:'🗑️ እንደገና ጀምር', rcExit:'ከዚህ ሁነታ ውጣ', rcOn:'የግዢ ቅኝት ሁነታ በርቷል – እያንዳንዱ ባርኮድ ይጨመራል',
  nbScan:'ቅኝት', nbLists:'የእኔ ዝርዝሮች', nbInfo:'መረጃና ተደራሽነት',
  listsH:'የእኔ ዝርዝሮች', emptyLists:'ዝርዝሮቹ ገና ባዶ ናቸው። ምርት ይቃኙና ይወስኑ፦ እዚህ ይግዙ ወይም ርካሽ ሱቅ ዝርዝር ውስጥ ያስገቡ።',
  ifHere:'ሁሉንም በቃኙበት ሱቅ ቢገዙ፦ {p}', splitPay:'ግዢውን ሲከፋፍሉ {p} ይከፍላሉ፤ የሚቆጥቡት', storesItems:'{s} ሱቆች · {i} ምርቶች',
@@ -797,9 +809,9 @@ function hydrate(raw){ // persisted by barcode -> in-memory by product index
   state.watch=(raw.watch||[]).map(w=>({...w,pid:pidOf(w.code)})).filter(w=>w.pid>=0);
 }
 function loadState(){ state={here:'rl041',radius:10,far:true,items:[],fixed:[],watch:[],clubs:{},hist:{},lang:PROF.lang||'he',a11y:{fs:0,hc:false,ul:false,mo:false}};
- const s=store.get(); if(s&&typeof s==='object'){ for(const k of ['here','radius','far','lang','autoLoc','loc','clubs'])if(s[k]!==undefined)state[k]=s[k]; if(!state.clubs||typeof state.clubs!=='object')state.clubs={}; state.a11y=Object.assign({fs:0,hc:false,ul:false,mo:false},s.a11y||{}); hydrate(s); }
+ const s=store.get(); if(s&&typeof s==='object'){ for(const k of ['here','radius','far','lang','autoLoc','loc','clubs'])if(s[k]!==undefined)state[k]=s[k]; RC.on=!!(s.rc&&s.rc.on); RC.sid=s.rc&&s.rc.sid||null; RC.items=((s.rc&&s.rc.items)||[]).map(x=>({pid:pidOf(x.c),qty:x.q||1})).filter(x=>x.pid>=0); if(!state.clubs||typeof state.clubs!=='object')state.clubs={}; state.a11y=Object.assign({fs:0,hc:false,ul:false,mo:false},s.a11y||{}); hydrate(s); }
  if(!STORES.some(s=>s.id===state.here))state.here='rl041'; if(!I18N[state.lang])state.lang='he'; L=state.lang; if(state.loc)setDistances(state.loc[0],state.loc[1]); }
-function save(){ const o={loc:state.loc,here:state.here,radius:state.radius,far:state.far,lang:state.lang,autoLoc:state.autoLoc,a11y:state.a11y,clubs:state.clubs,
+function save(){ const o={rc:{on:RC.on,sid:RC.sid,items:RC.items.map(x=>({c:PRODUCTS[x.pid].code,q:x.qty}))},loc:state.loc,here:state.here,radius:state.radius,far:state.far,lang:state.lang,autoLoc:state.autoLoc,a11y:state.a11y,clubs:state.clubs,
   items:state.items.map(it=>({code:PRODUCTS[it.pid].code,sid:it.sid,fromSid:it.fromSid,qty:it.qty,got:it.got,subc:it.sub!=null&&PRODUCTS[it.sub]?PRODUCTS[it.sub].code:undefined})),
   fixed:state.fixed.map(f=>f.custom?{custom:f.custom,qty:f.qty}:{code:PRODUCTS[f.pid].code,qty:f.qty,sub:f.sub!=null&&PRODUCTS[f.sub]?PRODUCTS[f.sub].code:undefined}),
   hist:Object.fromEntries(Object.entries(state.hist).map(([i,n])=>[PRODUCTS[i].code,n])), watch:watchOut()}; store.set(o); PROF.lang=state.lang; saveProf(); }
@@ -995,7 +1007,7 @@ function eanSvg(code,label){const d=code.split('').map(Number);let bits='101';co
 
 // ================= RENDER STATIC TEXT =================
 try{ if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window&&/github\.io$/.test(location.hostname)) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }catch(e){}
-function applyLang(){ try{ $('imgCr').textContent=T('imgCredit'); helpFab(); helpFabTxt(); }catch(e){}
+function applyLang(){ try{ $('imgCr').textContent=T('imgCredit'); helpFab(); helpFabTxt(); renderRc(); }catch(e){}
   const D=I18N[L]; document.documentElement.lang=L; document.documentElement.dir=D.dir; document.title=D.appName+' – '+D.tagline;
   $('skip').textContent=T('skip'); $('appName').textContent=T('appName'); $('tagline').textContent=T('tagline');
   $('trial').innerHTML=`<span aria-hidden="true">🧪</span><span style="flex:1"><strong>${esc(T('trialStrong'))}</strong> ${esc(T('trialText',{t:fmtTime(DATA_GEN)}))}</span><button class="lnk" id="updBtn" style="min-height:2.75rem;white-space:nowrap">${esc(T('upd'))}</button>`;
@@ -1120,10 +1132,42 @@ async function decodeImageFile(file){
     return null;
   } finally { URL.revokeObjectURL(url); }
 }
+/* Receipt mode: scan what you already bought -> saved list + how much you could have saved elsewhere */
+const RC={on:false,sid:null,items:[],last:'',lastT:0,lastName:'',res:false};
+function rcAdd(pi){ const ex=RC.items.find(x=>x.pid===pi); if(ex)ex.qty++; else RC.items.unshift({pid:pi,qty:1}); RC.lastName=pName(PRODUCTS[pi]); RC.res=false; save(); renderRc(); announce(T('rcAdded',{n:RC.lastName,k:RC.items.length})); }
+function rcResult(){ const sid=RC.sid||state.here, list=RC.items.map(x=>({pid:x.pid,qty:x.qty})); const {tot,split}=basketCalc(list);
+  const at=tot.find(x=>x.s.id===sid); let h='';
+  if(!at){ return `<p>${esc(T('rcEmpty'))}</p>`; }
+  h+=`<p style="font-weight:800;margin:.3rem 0">${esc(T('rcPaid',{s:sFull(sid),t:money(at.t)}))}</p>`; if(at.miss)h+=`<p class="hint" style="margin:0 0 .3rem">${esc(T('rcMissAt',{n:at.miss,s:sName(sid)}))}</p>`;
+  /* compare only stores that have at least the same products */
+  const cands=tot.filter(x=>x.s.id!==sid&&x.ml.every(pid=>at.ml.includes(pid))).sort((a,b)=>a.t-b.t);
+  const items=list.filter(f=>!at.ml.includes(f.pid)); let best=null;
+  if(items.length){ const sub=basketCalc(items).tot.filter(x=>x.miss===0&&x.s.id!==sid).sort((a,b)=>a.t-b.t)[0]; const mine=basketCalc(items).tot.find(x=>x.s.id===sid); if(sub&&mine&&mine.t-sub.t>=1) best={s:sub.s,t:sub.t,v:mine.t-sub.t}; }
+  h+= best?`<p class="rcwin">${esc(T('rcBetter',{s:sFull(best.s.id),t:money(best.t),v:money(best.v)}))}</p>`:`<p class="rcwin">${esc(T('rcBest'))}</p>`;
+  if(split&&split.miss<=at.miss&&at.t-split.t>50&&(!best||best.t-split.t>5)) h+=`<p style="margin:.3rem 0">${esc(T('rcSplit',{a:sName(split.a.id),b:sName(split.b.id),t:money(split.t),v:money(at.t-split.t)}))}</p>`;
+  return h; }
+function renderRc(){ const el=$('rcpt'); if(!el||!PRODUCTS)return;
+  if(!RC.on){ el.innerHTML=`<button class="btn2" id="rcStart" style="margin-bottom:.6rem">${esc(T('rcBtn'))}</button>`; $('rcStart').onclick=()=>{ RC.on=true; RC.sid=RC.sid||state.here; save(); renderRc(); const h=$('rcH'); h&&h.focus(); }; return; }
+  const st=STORES.filter(x=>x.km<=Math.max(state.radius,30)||x.id===state.here).sort((a,b)=>a.km-b.km);
+  el.innerHTML=`<section class="rcbox" aria-labelledby="rcH"><h2 id="rcH" tabindex="-1" style="margin:0 0 .3rem;font-size:1.1rem">${esc(T('rcH'))}</h2><p class="hint" style="margin:0 0 .5rem" role="status">${esc(T('rcOn'))}. ${esc(T('rcIntro'))}</p>
+    <label class="shl">${esc(T('rcWhere'))}<select id="rcSt">${st.map(x=>`<option value="${x.id}"${x.id===(RC.sid||state.here)?' selected':''}>${esc(sFull(x.id))}</option>`).join('')}</select></label>
+    <label class="shl">${esc(T('rcSearch'))}<input id="rcQ" type="search" autocomplete="off"></label><ul id="rcSug" class="rclist"></ul>
+    <ul class="rclist" aria-label="${esc(T('rcH'))}">${RC.items.length?RC.items.map((x,i)=>{const p=PRODUCTS[x.pid]; return `<li>${thumbOf(p)}<span style="flex:1;min-width:0">${esc(pName(p))}<small>${esc(pMeta(p))}</small></span><button class="qb" data-rcq="${i}" data-d="-1" aria-label="${esc(T('dec'))} – ${esc(pName(p))}">−</button><output>${esc(qFmt(p,x.qty))}</output><button class="qb" data-rcq="${i}" data-d="1" aria-label="${esc(T('inc'))} – ${esc(pName(p))}">+</button></li>`;}).join(''):`<li class="hint">${esc(T('rcEmpty'))}</li>`}</ul>
+    ${RC.items.length?`<button class="bigscan" id="rcDone" style="margin-top:.6rem">${esc(T('rcDone'))}</button>`:''}<div id="rcRes" role="region" aria-live="polite">${RC.res&&RC.items.length?rcResult():''}</div>
+    ${RC.items.length?`<div class="row2" style="margin-top:.5rem"><button class="btn" id="rcSave">${esc(T('rcSaveFx'))}</button><button class="btn" id="rcClear">${esc(T('rcClear'))}</button></div>`:''}
+    <button class="lnk" id="rcExit" style="margin-top:.4rem">${esc(T('rcExit'))}</button></section>`;
+  $('rcSt').onchange=e=>{ RC.sid=e.target.value; save(); if(RC.res)$('rcRes').innerHTML=rcResult(); };
+  el.querySelectorAll('[data-rcq]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.rcq, x=RC.items[i]; if(!x)return; const p=PRODUCTS[x.pid]; const st=qStep(p); if(+b.dataset.d<0&&x.qty<=st){ RC.items.splice(i,1); } else x.qty=qAdd(p,x.qty,+b.dataset.d); save(); renderRc(); const n=$('rcpt').querySelector(`[data-rcq="${Math.min(i,RC.items.length-1)}"][data-d="${b.dataset.d}"]`); (n||$('rcQ')).focus(); });
+  let tm=0; $('rcQ').addEventListener('input',e=>{ clearTimeout(tm); tm=setTimeout(()=>{ const q=e.target.value.trim(); const L=q?searchProducts(q,200).filter(x=>cheapestIn(x.id,30).length).slice(0,5):[]; $('rcSug').innerHTML=L.map(x=>`<li><button class="subo" data-rcadd="${x.id}">${thumbOf(x)} <span style="flex:1;min-width:0">${esc(pName(x))}<small>${esc(pMeta(x))}</small></span></button></li>`).join('');
+    $('rcSug').querySelectorAll('[data-rcadd]').forEach(b=>b.onclick=()=>{ rcAdd(+b.dataset.rcadd); const q2=$('rcQ'); q2.value=''; q2.focus(); }); },150); });
+  const d=$('rcDone'); if(d)d.onclick=()=>{ RC.res=true; renderRc(); const r=$('rcRes'); r.setAttribute('tabindex','-1'); r.focus(); };
+  const sv=$('rcSave'); if(sv)sv.onclick=()=>{ let n=0; RC.items.forEach(x=>{ const ex=state.fixed.find(f=>f.pid===x.pid); if(ex)ex.qty=Math.max(ex.qty,x.qty); else { state.fixed.push({pid:x.pid,qty:x.qty}); n++; } }); save(); announce(T('rcSaved',{n:RC.items.length})); sv.textContent='✓ '+T('rcSaved',{n:RC.items.length}); };
+  const cl=$('rcClear'); if(cl)cl.onclick=()=>{ RC.items=[]; RC.res=false; save(); renderRc(); $('rcH').focus(); };
+  $('rcExit').onclick=()=>{ RC.on=false; save(); renderRc(); const b=$('rcStart'); b&&b.focus(); }; }
 function handleCode(code){
   hideErr(); const i=findByCode(code);
   if(i<0){ buzz([40,60,40]); showErr(T('unknownCode',{c:esc(code)})); announce(T('unknownCode',{c:code}),false); return; }
-  buzz(60); showProduct(i);
+  buzz(60); if(RC.on){ rcAdd(i); return; } showProduct(i);
 }
 $('photoBtn').addEventListener('click',()=>hideErr());
 $('cam').addEventListener('change',async e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f)return;
@@ -1142,7 +1186,7 @@ async function startCam(){ lastFocus=document.activeElement; hideErr();
   scanTimer=setInterval(async()=>{ if(busy||!v.videoWidth)return; busy=true;
     try{ let code=null; if(bd){ try{const r=await bd.detect(v); if(r&&r[0])code=r[0].rawValue;}catch(e){} }
       if(!code){ const w=v.videoWidth,h=v.videoHeight; cv.width=w; cv.height=Math.round(h*0.4); cv.getContext('2d',{willReadFrequently:true}).drawImage(v,0,Math.round(h*0.3),w,cv.height,0,0,w,cv.height); code=zxDecodeCanvas(cv,false); }
-      if(code){ stopCam(); handleCode(code); } } finally{ busy=false; } },280);
+      if(code){ if(RC.on){ const now=Date.now(); if(code!==RC.last||now-RC.lastT>2500){ RC.last=code; RC.lastT=now; handleCode(code); $('camMsg').textContent=T('rcAdded',{n:RC.lastName||'',k:RC.items.length}); } } else { stopCam(); handleCode(code); } } } finally{ busy=false; } },280);
 }
 function stopCam(){ clearInterval(scanTimer); scanTimer=null; if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;} $('camDlg').classList.add('hidden'); if(lastFocus&&document.contains(lastFocus))lastFocus.focus(); }
 $('camDlg').addEventListener('keydown',e=>{ if(e.key==='Tab'){e.preventDefault();$('camClose').focus();} });
@@ -1357,8 +1401,8 @@ function finishHtml(){ const f=finishCalc(); if(!f.aside.length||!f.best) return
    <div class="row2" style="margin:0"><button class="btn" id="finAll">${esc(T('optAllBtn'))}</button><button class="btn pri" id="finSplit" data-s="${f.best.s.id}">${esc(T('optSplitBtn',{s:sName(f.best.s.id)}))}</button></div>
    ${onlineHtml(f.best.s.id,f.best.moved.map(it=>it.pid).join(','))}</div>`; }
 function fxPrice(f,sid){ const v=pp(f.pid,sid,f.qty); if(v!==null||f.sub==null)return v; return pp(f.sub,sid,f.qty); }
-function basketCalc(){ const R=state.radius, st=STORES.filter(s=>s.km<=R||s.id===state.here);
-  const FX=state.fixed.filter(f=>!f.custom);
+function basketCalc(list){ const R=state.radius, st=STORES.filter(s=>s.km<=R||s.id===state.here);
+  const FX=(list||state.fixed).filter(f=>!f.custom);
   const cheapNear=FX.map(f=>{ let m=null; for(const s of st){ const v=fxPrice(f,s.id); if(v!==null&&(m===null||v<m))m=v; } return m; });
   const tot=st.map(s=>{let t=0,miss=0,est=0,ml=[]; FX.forEach((f,i)=>{const v=fxPrice(f,s.id); if(v===null){ miss++; ml.push(f.pid); if(cheapNear[i]!==null)est+=cheapNear[i]*f.qty; } else t+=v*f.qty;}); return {s,t,miss,est,full:t+est,ml};})
     .filter(x=>x.miss<FX.length).sort((a,b)=>a.miss-b.miss||a.t-b.t||a.s.km-b.s.km);
