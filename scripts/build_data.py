@@ -68,8 +68,16 @@ def parse_prices(raw):
         }
     return out
 
+def club_label(club):
+    """Free customer club of the chain (published per section 30(d) of the Food Law). Employee / credit-card clubs are skipped."""
+    if club in ('', '0') or 'כלל' in club: return None
+    if 'עובד' in club or 'אשראי' in club: return None
+    if 'מועדון' not in club: return None
+    m = re.findall(r'\d\s*[=-]\s*([^|)&]*מועדון[^|)&]*)', club)
+    return re.sub(r'\s+', ' ', (m[0] if m else 'מועדון לקוחות')).strip()[:30]
+
 def parse_promos(raw, prices):
-    root = parse(raw); best = {}
+    root = parse(raw); best = {}; club_best = {}
     for pr in root.iter():
         if pr.tag.lower() != 'promotion': continue
         d = kids(pr)
@@ -78,8 +86,12 @@ def parse_promos(raw, prices):
         if en and en.hour == 0 and en.minute == 0 and 'T' not in (d.get('PromotionEndDate') or 'T'): en = en + datetime.timedelta(days=1)
         if (st and st > NOW) or (en and en < NOW): continue
         club = ''.join(x.text or '' for x in pr.iter() if x.tag.lower() == 'clubid').strip()
-        if club not in ('', '0') and 'כלל' not in club: continue          # club-only promos skipped
+        clabel = None
+        if club not in ('', '0') and 'כלל' not in club:
+            clabel = club_label(club)
+            if not clabel: continue                                       # employees / credit-card clubs skipped
         if (d.get('AdditionalIsCoupon') or '0') == '1': continue
+        tgt = club_best if clabel else best
         desc = re.sub(r'\s+', ' ', d.get('PromotionDescription', '')).strip()
         p_price = fnum(d.get('DiscountedPrice'), 0); p_min = fnum(d.get('MinQty'), 0)
         for it in pr.iter():
@@ -93,10 +105,12 @@ def parse_promos(raw, prices):
             w = prices[code]['w']
             eff = dp / mq if (mq >= 2 and not w) else dp
             if not (0.25 * reg <= eff < reg - 0.004): continue      # sanity: must be a real discount
-            cur = best.get(code)
+            cur = tgt.get(code)
             if not cur or eff < cur['e']:
-                best[code] = {'e': round(eff, 2), 'mq': int(mq) if (mq >= 2 and not w) else 1, 't': round(dp, 2), 'd': desc[:60]}
-    return best
+                tgt[code] = {'e': round(eff, 2), 'mq': int(mq) if (mq >= 2 and not w) else 1, 't': round(dp, 2), 'd': desc[:60], 'c': clabel or ''}
+    # keep a club price only where it beats the price for everyone
+    club_best = {c: v for c, v in club_best.items() if c not in best or v['e'] < best[c]['e'] - 0.004}
+    return best, club_best
 
 def load_previous(path):
     """Previous compact data.json -> {store_id: (meta, prices, promos)} to carry over branches whose file is missing right now."""
@@ -109,11 +123,14 @@ def load_previous(path):
             if not v: continue
             c, n, m, q, u, w = (lines[i].split('|') + ['']*6)[:6]
             prices[c] = {'n': n, 'm': m, 'q': fnum(q), 'u': u, 'w': 1 if w == '1' else 0, 'p': int(v, 16)/100, 'upd': ''}
-        promos = {}
+        promos = {}; clubs = {}
         for k, v in d['PR'][j].items():
             c = lines[int(k)].split('|')[0]
             if c in prices: promos[c] = {'e': v[0]/100, 'mq': v[1], 't': v[2]/100, 'd': d['D'][v[3]]}
-        out[st['chain'] + st['sid']] = (st, prices, promos)
+        for k, v in (d.get('PC') or [{}]*len(d['stores']))[j].items():
+            c = lines[int(k)].split('|')[0]
+            if c in prices: clubs[c] = {'e': v[0]/100, 'mq': v[1], 't': v[2]/100, 'd': d['D'][v[3]], 'c': d['D'][v[4]] if len(v) > 4 else ''}
+        out[st['chain'] + st['sid']] = (st, prices, (promos, clubs))
     return out
 
 def main():
@@ -136,9 +153,11 @@ def main():
             else: print('no price file', user, sid)
             continue
         try:
-            meta = store_meta(s, files, sid)
+            try: meta = store_meta(s, files, sid)
+            except Exception:                                   # Stores file missing on the portal right now – reuse last known name/address
+                o = prev.get(f'{chain}{sid}'); meta = {'storename': o[0].get('name', ''), 'address': o[0].get('addr', '')} if o else {}
             prices = parse_prices(get(s, pf))
-            promos = parse_promos(get(s, pm), prices) if pm else {}
+            promos = parse_promos(get(s, pm), prices) if pm else ({}, {})
         except Exception as e:
             print('download failed', chain, sid, e); old = prev.get(f'{chain}{sid}')
             if old:
@@ -146,7 +165,7 @@ def main():
             continue
         ts = re.search(r'-(\d{8})-?(\d{4,6})', pf)
         upd = datetime.datetime.strptime(ts.group(1) + ts.group(2)[:4], '%Y%m%d%H%M').isoformat() if ts else NOW.isoformat()
-        print(f'{chain}:{sid} {meta.get("storename","")} items={len(prices)} promos={len(promos)} file={pf}')
+        print(f'{chain}:{sid} {meta.get("storename","")} items={len(prices)} promos={len(promos[0])} club={len(promos[1])} file={pf}')
         stores.append({'id': f'{chain}{sid}', 'chain': chain, 'sid': sid, 'city': city,
                        'name': meta.get('storename', ''), 'addr': meta.get('address', ''), 'upd': upd})
         per_store.append((prices, promos))
@@ -165,14 +184,19 @@ def main():
         P.append([c, names[c].most_common(1)[0][0], d['m'], d['q'], d['u'], d['w']])
     descs = []; didx = {}
     S = []
-    for prices, promos in per_store:
-        arr = [0] * len(codes); pro = {}
+    def di(t):
+        if t not in didx: didx[t] = len(descs); descs.append(t)
+        return didx[t]
+    for prices, pp in per_store:
+        promos, clubs = pp if isinstance(pp, tuple) else (pp, {})
+        arr = [0] * len(codes); pro = {}; pcl = {}
         for c, d in prices.items():
             arr[idx[c]] = int(round(d['p'] * 100))
         for c, d in promos.items():
-            if d['d'] not in didx: didx[d['d']] = len(descs); descs.append(d['d'])
-            pro[idx[c]] = [int(round(d['e'] * 100)), d['mq'], int(round(d['t'] * 100)), didx[d['d']]]
-        S.append({'p': arr, 'pr': pro})
+            pro[idx[c]] = [int(round(d['e'] * 100)), d['mq'], int(round(d['t'] * 100)), di(d['d'])]
+        for c, d in clubs.items():
+            if c in idx: pcl[idx[c]] = [int(round(d['e'] * 100)), d['mq'], int(round(d['t'] * 100)), di(d['d']), di(d.get('c') or 'מועדון לקוחות')]
+        S.append({'p': arr, 'pr': pro, 'pc': pcl})
     data = {'gen': NOW.isoformat(timespec='minutes'), 'stores': stores, 'products': P, 'prices': S, 'promoDesc': descs}
     json.dump(data, open('data.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     print('products', len(P), 'bytes', len(json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode()))

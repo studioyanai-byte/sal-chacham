@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>סל חכם – סורקים, משווים, חוסכים</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b6b3a"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <meta name="description" content="שירות לציבור בגרסת הרצה: סריקת ברקוד בסופר, דירוג מחיר ברמזור, השוואה לסניפים קרובים ופיצול רשימת קניות.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -170,6 +171,18 @@ html.hc .revp{background:#000;color:#fff;border:2px solid #fff}
 .thumb img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
 .thumb.big{width:4.2rem;height:4.2rem;font-size:2rem;margin-inline-end:.3rem}
 html.hc .thumb{background:#111}
+.shb{font-size:.85rem;margin-top:.4rem;min-height:2.75rem}
+.shf{border:1.5px solid #b7791f;background:#fffaf0;border-radius:.7rem;padding:.6rem;margin-top:.5rem}
+.shl{display:flex;flex-direction:column;gap:.2rem;font-weight:700;font-size:.9rem;margin:.3rem 0}
+.shl input,.shl select{min-height:2.75rem;border:1.5px solid #8a968f;border-radius:.5rem;padding:.2rem .5rem;font-size:1rem}
+.shtxt{white-space:pre-wrap;font-family:inherit;font-size:.85rem;background:#fff;border:1px solid var(--line);border-radius:.5rem;padding:.5rem;margin:0 0 .4rem}
+html.hc .shf,html.hc .shtxt{background:#000;color:#fff;border-color:#fff}
+.clubbox{background:#f3efff;border:1.5px solid #6b5fb5;border-radius:.7rem;padding:.6rem .7rem;color:#2a1f63}
+.clubset{border:1px solid var(--line);border-radius:.7rem;margin:.7rem 0 0;padding:.4rem .7rem .6rem;display:flex;flex-wrap:wrap;gap:.2rem .9rem}
+.clubset legend{font-weight:800;padding:0 .3rem}
+.clubset label{display:inline-flex;align-items:center;gap:.35rem;min-height:2.75rem}
+.clubset input{width:1.3rem;height:1.3rem}
+html.hc .clubbox{background:#000;color:#fff;border-color:#fff}
 li .subl,.subl{display:block;font-size:.82rem;font-weight:700;color:#3b2e7a;margin-top:.2rem}
 .subb{font-size:.8rem;padding:.1rem .2rem;min-height:2.75rem}
 .subp{border:1.5px solid #6b5fb5;border-radius:.6rem;padding:.5rem;margin-top:.3rem;background:#f6f4ff}
@@ -456,6 +469,8 @@ he:{ name:'עברית', dir:'rtl',
  subBtn:'🔄 תחליף אם חסר', subIf:'🔄 אם חסר – {n}', subPickH:'מה להביא אם {n} חסר?', subSearch:'חיפוש מוצר אחר', subSet:'נקבע תחליף: {n}', subRm:'הסר תחליף', subNone:'לא נמצאו מוצרים מתאימים – נסו לחפש.', subUsed:'(תחליף)', subClose:'סגור',
  imgCredit:'תמונות המוצרים: Open Food Facts (רישיון CC BY-SA), לפי ברקוד. למוצר בלי תמונה מוצג סמל.',
  revBtn:'✅ סיימתי – לעבור על הרשימה ולאשר', revH:'עוברים על הרשימה', revStep1:'שלב 1 מתוך 2: בדקו את המוצרים. הורידו סימון ממה שלא צריך.', revConfirm:'אישור הרשימה', revH2:'הרשימה אושרה – איך מזמינים?', revStep2:'שלב 2 מתוך 2: לכל סופר – הזמנה באתר שלו, או הגעה לסניף.', revOnline:'🚚 לאתר ההזמנות של {s}', revCopy:'📋 העתק את המוצרים של {s}', revNav:'🧭 ניווט לסניף', revNoOnline:'ל{s} אין כרגע הזמנה אונליין מחוברת – מגיעים לסניף.', revHow:'איך זה עובד: הרשתות עדיין לא מאפשרות לאתר חיצוני להכניס מוצרים ישירות לסל שלהן. לכן הרשימה מועתקת, ונפתח אתר ההזמנות – מדביקים בחיפוש באתר ומוסיפים. כשתהיה הסכמה עם רשת, ההזמנה תיכנס לסל שלה אוטומטית.', revBack:'חזרה לעריכה', revClose:'סגירה', revTot:'סה״כ ב{s}: {t}', revRemoved:'הוסרו {n} מוצרים מהרשימה', revWa:'📤 שליחת כל הרשימה בוואטסאפ',
+ clubH:'💳 מועדוני לקוחות', clubMine:'אני חבר/ה במועדון של:', clubSave:'💳 אם היית חבר/ה במועדון של {s}, הסל שלך שם היה עולה {t} – חיסכון נוסף של {v}.', clubJoin:'ההצטרפות למועדון בדרך כלל חינם, בקופה או באתר הרשת. בדקו את התנאים.', clubIAm:'אני חבר/ה – חשבו לי מחירי מועדון ב{s}', clubOn:'מחירי מועדון {s} מופעלים', clubOff:'מחירי מועדון {s} כבויים', clubPrice:'💳 במועדון: {p}', clubTag:'מחיר מועדון', clubNote:'מחירי המועדון מתוך הקבצים שהרשתות חייבות לפרסם (מועדוני עובדים ואשראי לא נכללים).',
+ shBtn:'⚠️ המחיר במדף או בקופה שונה?', shH:'דיווח על מחיר שונה מהמפורסם', shStore:'סניף', shShelf:'המחיר שראיתי על המדף (₪)', shReg:'המחיר שחויבתי בקופה (₪, לא חובה)', shMake:'הכנת פנייה', shTxtH:'הפנייה מוכנה – העתיקו והדביקו בטופס', shCopy:'📋 העתק את הפנייה', shGov:'🏛️ לטופס הפנייה של הרשות להגנת הצרכן', shWa:'📤 שליחה לעצמי בוואטסאפ', shTip:'כדאי לצלם את המדף ואת הקבלה ולצרף לטופס. לפי חוק הגנת הצרכן, כשמוצגים שני מחירים שונים לאותו מוצר – משלמים את הנמוך. אפשר לבקש זאת במקום, בקופה.', shNeed:'נא להזין את המחיר שראיתם', shClose:'סגירה', delFee:'דמי משלוח: {f} (מינימום הזמנה {m}) · נכון לדצמבר 2026 – המחיר הסופי באתר', delFree:'משלוח חינם מעל {t}', delTot:'סה״כ כולל משלוח: {t}',
  nbScan:'סריקה', nbLists:'הרשימות שלי', nbInfo:'מידע ונגישות',
  listsH:'הרשימות שלי', emptyLists:'עוד אין כלום ברשימות. סרקו מוצר והחליטו: קונים כאן, או מוסיפים לרשימה של סופר זול יותר.',
  ifHere:'אם הייתם קונים הכול בסניף שבו סרקתם: {p}', splitPay:'בפיצול הקנייה תשלמו {p} ותחסכו', storesItems:'{s} סניפים · {i} מוצרים',
@@ -536,6 +551,8 @@ ru:{ name:'Русский', dir:'ltr',
  subBtn:'🔄 Замена, если нет', subIf:'🔄 Если нет – {n}', subPickH:'Что взять, если нет «{n}»?', subSearch:'Найти другой товар', subSet:'Замена выбрана: {n}', subRm:'Убрать замену', subNone:'Подходящих товаров нет – попробуйте поиск.', subUsed:'(замена)', subClose:'Закрыть',
  imgCredit:'Фото товаров: Open Food Facts (лицензия CC BY-SA), по штрихкоду. Если фото нет – показан значок.',
  revBtn:'✅ Готово – проверить и подтвердить список', revH:'Проверка списка', revStep1:'Шаг 1 из 2: проверьте товары. Снимите отметку с ненужных.', revConfirm:'Подтвердить список', revH2:'Список подтверждён – как заказать?', revStep2:'Шаг 2 из 2: для каждого магазина – заказ на его сайте или визит в магазин.', revOnline:'🚚 На сайт заказов {s}', revCopy:'📋 Скопировать товары для {s}', revNav:'🧭 Маршрут к магазину', revNoOnline:'У {s} пока нет подключённого онлайн-заказа – только визит.', revHow:'Как это работает: сети пока не позволяют внешнему сайту класть товары прямо в их корзину. Поэтому список копируется и открывается сайт заказов – вставьте в поиск и добавьте. При договорённости с сетью заказ будет попадать в корзину автоматически.', revBack:'Вернуться к редактированию', revClose:'Закрыть', revTot:'Итого в {s}: {t}', revRemoved:'Удалено товаров: {n}', revWa:'📤 Отправить весь список в WhatsApp',
+ clubH:'💳 Клубы покупателей', clubMine:'Я в клубе:', clubSave:'💳 Будь вы в клубе {s}, ваша корзина там стоила бы {t} – ещё {v} экономии.', clubJoin:'Вступление обычно бесплатно – на кассе или на сайте сети. Проверьте условия.', clubIAm:'Я в клубе – считать клубные цены в {s}', clubOn:'Клубные цены {s} включены', clubOff:'Клубные цены {s} выключены', clubPrice:'💳 В клубе: {p}', clubTag:'клубная цена', clubNote:'Клубные цены – из файлов, которые сети обязаны публиковать (клубы сотрудников и кредитных карт не учитываются).',
+ shBtn:'⚠️ Цена на полке или на кассе другая?', shH:'Сообщить о цене, отличной от опубликованной', shStore:'Магазин', shShelf:'Цена на полке (₪)', shReg:'Цена на кассе (₪, необязательно)', shMake:'Подготовить жалобу', shTxtH:'Жалоба готова – скопируйте и вставьте в форму', shCopy:'📋 Скопировать текст', shGov:'🏛️ Форма Управления по защите прав потребителей', shWa:'📤 Отправить себе в WhatsApp', shTip:'Сфотографируйте полку и чек и приложите к форме. По закону о защите прав потребителей при двух разных ценах на один товар платят меньшую – это можно потребовать прямо на кассе.', shNeed:'Введите цену, которую вы видели', shClose:'Закрыть', delFee:'Доставка: {f} (мин. заказ {m}) · на декабрь 2026 – точная цена на сайте', delFree:'бесплатно от {t}', delTot:'Итого с доставкой: {t}',
  nbScan:'Сканер', nbLists:'Мои списки', nbInfo:'Инфо и доступность',
  listsH:'Мои списки', emptyLists:'Списки пока пусты. Отсканируйте товар и решите: купить здесь или добавить в список более дешёвого магазина.',
  ifHere:'Если бы вы купили всё там, где сканировали: {p}', splitPay:'Разделив покупку, вы заплатите {p} и сэкономите', storesItems:'Магазинов: {s} · товаров: {i}',
@@ -616,6 +633,8 @@ am:{ name:'አማርኛ', dir:'ltr',
  subBtn:'🔄 ከሌለ ምትክ', subIf:'🔄 ከሌለ – {n}', subPickH:'{n} ከሌለ ምን ይምጣ?', subSearch:'ሌላ ምርት ፈልግ', subSet:'ምትክ ተመርጧል፦ {n}', subRm:'ምትኩን አስወግድ', subNone:'ተስማሚ ምርቶች አልተገኙም – ይፈልጉ።', subUsed:'(ምትክ)', subClose:'ዝጋ',
  imgCredit:'የምርት ፎቶዎች፦ Open Food Facts (CC BY-SA ፈቃድ)፣ በባርኮድ። ፎቶ ከሌለ ምልክት ይታያል።',
  revBtn:'✅ ጨርሻለሁ – ዝርዝሩን ገምግሞ ማረጋገጥ', revH:'ዝርዝሩን መገምገም', revStep1:'ደረጃ 1 ከ2፦ ምርቶቹን ያረጋግጡ። የማያስፈልገውን ምልክት ያንሱ።', revConfirm:'ዝርዝሩን አረጋግጥ', revH2:'ዝርዝሩ ተረጋግጧል – እንዴት ይዘዛል?', revStep2:'ደረጃ 2 ከ2፦ ለእያንዳንዱ ሱቅ – በድረ-ገጹ ማዘዝ ወይም ወደ ሱቁ መሄድ።', revOnline:'🚚 ወደ {s} የትዕዛዝ ድረ-ገጽ', revCopy:'📋 የ{s} ምርቶችን ቅዳ', revNav:'🧭 ወደ ሱቁ አቅጣጫ', revNoOnline:'{s} ገና የተገናኘ የመስመር ላይ ትዕዛዝ የለውም – ወደ ሱቁ ይሂዱ።', revHow:'እንዴት እንደሚሠራ፦ ሰንሰለቶቹ ውጫዊ ድረ-ገጽ ምርቶችን በቀጥታ ወደ ጋሪያቸው እንዲያስገባ ገና አይፈቅዱም። ስለዚህ ዝርዝሩ ይቀዳል የትዕዛዝ ድረ-ገጹም ይከፈታል – በፍለጋው ይለጥፉ። ከሰንሰለት ጋር ስምምነት ሲኖር ትዕዛዙ በራሱ ይገባል።', revBack:'ወደ ማስተካከያ ተመለስ', revClose:'ዝጋ', revTot:'ጠቅላላ በ{s}፦ {t}', revRemoved:'{n} ምርቶች ተወግደዋል', revWa:'📤 ሙሉውን ዝርዝር በWhatsApp ላክ',
+ clubH:'💳 የደንበኞች ክለቦች', clubMine:'የክለብ አባል ነኝ፦', clubSave:'💳 የ{s} ክለብ አባል ቢሆኑ ቅርጫትዎ እዚያ {t} ይሆን ነበር – ተጨማሪ {v} ቁጠባ።', clubJoin:'አባልነት ብዙውን ጊዜ ነፃ ነው – በክፍያ ቦታ ወይም በሰንሰለቱ ድረ-ገጽ። ሁኔታዎቹን ያረጋግጡ።', clubIAm:'አባል ነኝ – በ{s} የክለብ ዋጋ አስላ', clubOn:'የ{s} የክለብ ዋጋዎች በርተዋል', clubOff:'የ{s} የክለብ ዋጋዎች ጠፍተዋል', clubPrice:'💳 በክለብ፦ {p}', clubTag:'የክለብ ዋጋ', clubNote:'የክለብ ዋጋዎች ሰንሰለቶቹ ማተም ከሚገባቸው ፋይሎች ናቸው (የሠራተኞችና የክሬዲት ካርድ ክለቦች አይካተቱም)።',
+ shBtn:'⚠️ በመደርደሪያ ወይም በክፍያ ቦታ ዋጋው ይለያል?', shH:'ከታተመው የተለየ ዋጋ ሪፖርት', shStore:'ሱቅ', shShelf:'በመደርደሪያው ያየሁት ዋጋ (₪)', shReg:'በክፍያ ቦታ የተከፈለው (₪፣ አማራጭ)', shMake:'አቤቱታ አዘጋጅ', shTxtH:'አቤቱታው ዝግጁ ነው – ቀድተው በቅጹ ይለጥፉ', shCopy:'📋 ጽሑፉን ቅዳ', shGov:'🏛️ ወደ የሸማቾች ጥበቃ ባለሥልጣን ቅጽ', shWa:'📤 ለራሴ በWhatsApp ላክ', shTip:'መደርደሪያውንና ደረሰኙን ፎቶ አንሥተው ከቅጹ ጋር ያያይዙ። በሕግ፣ ለአንድ ምርት ሁለት ዋጋዎች ሲታዩ ዝቅተኛውን ይከፍላሉ – በክፍያ ቦታ ሊጠይቁ ይችላሉ።', shNeed:'ያዩትን ዋጋ ያስገቡ', shClose:'ዝጋ', delFee:'የማድረሻ ክፍያ፦ {f} (ዝቅተኛ ትዕዛዝ {m}) · እስከ ዲሴምበር 2026 – ትክክለኛው ዋጋ በድረ-ገጹ', delFree:'ከ{t} በላይ ነፃ', delTot:'ጠቅላላ ከማድረሻ ጋር፦ {t}',
  nbScan:'ቅኝት', nbLists:'የእኔ ዝርዝሮች', nbInfo:'መረጃና ተደራሽነት',
  listsH:'የእኔ ዝርዝሮች', emptyLists:'ዝርዝሮቹ ገና ባዶ ናቸው። ምርት ይቃኙና ይወስኑ፦ እዚህ ይግዙ ወይም ርካሽ ሱቅ ዝርዝር ውስጥ ያስገቡ።',
  ifHere:'ሁሉንም በቃኙበት ሱቅ ቢገዙ፦ {p}', splitPay:'ግዢውን ሲከፋፍሉ {p} ይከፍላሉ፤ የሚቆጥቡት', storesItems:'{s} ሱቆች · {i} ምርቶች',
@@ -662,7 +681,9 @@ const POS={reh:[31.8948,34.8113],nz:[31.9293,34.7987],yav:[31.8780,34.7390],rlz:
 const SPOS={rl041:[31.8810,34.8160],yoh031:[31.8985,34.8095],tt018:[31.9090,34.8040],rl043:[31.9850,34.7700],tt014:[31.9905,34.8105],oa025:[31.9900,34.7680],lhv025:[31.8720,34.7300],dudu010:[31.9370,34.8270]};
 const REF={lat:31.8948,lng:34.8113};
 // chains' online ordering sites (optional alternative to driving). Others: to be linked later.
-const ONLINE={rl:{url:'https://www.rami-levy.co.il'},tt:{url:'https://www.tivtaam.co.il'},yoh:{url:'https://yochananof.co.il',pickup:true}};
+/* delivery fees as reported in the press (Dec 2026); the chain's site has the final price */
+const ONLINE={rl:{url:'https://www.rami-levy.co.il',fee:35.9,min:300},tt:{url:'https://www.tivtaam.co.il',fee:29.9,min:300,free:750},yoh:{url:'https://yochananof.co.il',pickup:true}};
+function delInfo(chain,tot){ const o=ONLINE[chain]; if(!o||!o.fee)return ''; const free=o.free&&tot>=o.free; return T('delFee',{f:money(free?0:o.fee),m:money(o.min)})+(o.free?' · '+T('delFree',{t:money(o.free)}):'')+(tot?' · '+T('delTot',{t:money(tot+(free?0:o.fee))}):''); }
 function hav(a,b,c,d){const R=6371,t=x=>x*Math.PI/180,dl=t(c-a),dg=t(d-b),q=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(q));}
 // ru/am -> he dictionary for searching Hebrew product names in other languages
 const SYN1=[
@@ -722,14 +743,14 @@ function ean13(body){let s=0;for(let i=0;i<12;i++)s+=(+body[i])*(i%2?3:1);return
 const EMO=[[/תינוק|חיתול|מטרנה|סימילאק|מגבונ/,'👶'],[/חלב|יוגורט|לבן|שמנת|מעדן|דנונה|יופלה/,'🥛'],[/גבינ|קוטג|צפתית|בולגרית|מוצרלה/,'🧀'],[/ביצ/,'🥚'],[/לחם|פית|חלה|לחמני|באגט|טורטיי/,'🍞'],[/במבה|ביסלי|צ.?יפס|תפוצ|חטיף|דוריטוס|פופקורן|בייגלה/,'🍿'],[/שוקולד|עוגי|ופל|ממתק|סוכרי|קרמבו|עוגה/,'🍫'],[/קפה|נסקפה|אספרסו|קפסול/,'☕'],[/תה /,'🍵'],[/מים /,'💧'],[/קולה|משקה|מיץ|סודה|ספרייט|פנטה|תפוזים טבעי/,'🥤'],[/בירה/,'🍺'],[/יין /,'🍷'],[/שמן/,'🫒'],[/אורז|פסטה|ספגטי|קמח|סוכר|קוסקוס|פתיתים|עדשים|שיבולת/,'🍚'],[/טונה|סלמון|דג |פילה/,'🐟'],[/עוף|שניצל|בשר|נקניק|כרעיים|קבב|המבורגר/,'🍗'],[/עגבני/,'🍅'],[/מלפפון/,'🥒'],[/בננ/,'🍌'],[/תפוח עץ|תפוחים|תפוח /,'🍎'],[/תפוז|קלמנטינ/,'🍊'],[/בצל/,'🧅'],[/גזר/,'🥕'],[/פלפל/,'🫑'],[/אבוקדו/,'🥑'],[/תפו.?א|תפוחי אדמה|בטטה/,'🥔'],[/לימון/,'🍋'],[/ענבים/,'🍇'],[/אבטיח|מלון/,'🍉'],[/חסה|כרוב|ברוקולי|כרובית/,'🥬'],[/גלידה|ארטיק/,'🍨'],[/נייר|טואלט|מגבות/,'🧻'],[/כביסה|כלים|סבון|שמפו|אקונומיקה|מרכך|ניקוי|דאודורנט|משחת שיניים/,'🧴'],[/קטשופ|מיונז|טחינה|חומוס|רסק|רוטב/,'🥫'],[/דבש|ריבה|ממרח/,'🍯']];
 function emojiFor(n){for(const [re,e] of EMO)if(re.test(n))return e;return '🛒';}
 function unitKey(u){u=String(u||''); if(/מ.?ל|מיליליטר|מל$/.test(u))return 'ml'; if(/ליטר|^ל$|ל'/.test(u))return 'l'; if(/ק.?ג|קילו/.test(u))return 'kg'; if(/גר/.test(u))return 'g'; if(/יח/.test(u))return 'u'; return '';}
-let STORES=[], PRODUCTS=[], PRICE=[], PROMO=[], PDESC=[], CODEIDX=new Map(), DATA_GEN='';
+let PCLUB=[], FORCECLUB=null; let STORES=[], PRODUCTS=[], PRICE=[], PROMO=[], PDESC=[], CODEIDX=new Map(), DATA_GEN='';
 function loadData(D){
   DATA_GEN=D.gen;
   STORES=D.stores.map(s=>{const p=SPOS[s.chain+s.sid]||POS[s.city]||[REF.lat,REF.lng]; return {id:s.chain+s.sid,chain:s.chain,city:s.city,bname:s.name,addr:s.addr,upd:s.upd,lat:p[0],lng:p[1],km:0};});
   PRODUCTS=D.P.split('\n').map((line,i)=>{const [code,name,m,q,u,w]=line.split('|'); return {id:i,code,name:{he:name,ru:name,am:name},nn:'',m:m||'',q:q?parseFloat(q):0,u:unitKey(u),w:w==='1',produce:w==='1',emoji:emojiFor(name)};});
   CODEIDX=new Map(); PRODUCTS.forEach(p=>{CODEIDX.set(p.code.replace(/^0+/,''),p.id);});
   PRICE=D.S.map(str=>{const a=new Int32Array(PRODUCTS.length); let i=0; for(const v of str.split(',')){ if(v)a[i]=parseInt(v,16); i++; } return a;});
-  PROMO=D.PR; PDESC=D.D;
+  PROMO=D.PR; PDESC=D.D; PCLUB=D.PC||D.S.map(()=>({}));
   setDistances(REF.lat,REF.lng); buildEq();
 }
 let EQ=null;
@@ -743,7 +764,7 @@ function fmtTime(iso){ try{ const d=new Date(iso); const p=n=>String(n).padStart
 const EMB=(document.getElementById('DATA').textContent||'').trim(); if(EMB&&EMB!=='null'&&EMB[0]==='{')loadData(JSON.parse(EMB));
 // ================= STATE =================
 let L='he';
-let state={here:'rl041',radius:10,far:true,items:[],fixed:[],watch:[],hist:{},lang:'he',a11y:{fs:0,hc:false,ul:false,mo:false}};
+let state={here:'rl041',radius:10,far:true,items:[],fixed:[],watch:[],clubs:{},hist:{},lang:'he',a11y:{fs:0,hc:false,ul:false,mo:false}};
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
 const STORAGE_OK=(()=>{try{localStorage.setItem('__t','1');localStorage.removeItem('__t');return true;}catch(e){return false;}})();
 let PROF=LS.get('salchacham3:profiles')||{list:[],current:null,lang:'he'}; // device-local user profiles (no password)
@@ -758,10 +779,10 @@ function hydrate(raw){ // persisted by barcode -> in-memory by product index
   state.hist={}; for(const [c,n] of Object.entries(raw.hist||{})){const i=pidOf(c); if(i>=0)state.hist[i]=n;}
   state.watch=(raw.watch||[]).map(w=>({...w,pid:pidOf(w.code)})).filter(w=>w.pid>=0);
 }
-function loadState(){ state={here:'rl041',radius:10,far:true,items:[],fixed:[],watch:[],hist:{},lang:PROF.lang||'he',a11y:{fs:0,hc:false,ul:false,mo:false}};
- const s=store.get(); if(s&&typeof s==='object'){ for(const k of ['here','radius','far','lang','autoLoc','loc'])if(s[k]!==undefined)state[k]=s[k]; state.a11y=Object.assign({fs:0,hc:false,ul:false,mo:false},s.a11y||{}); hydrate(s); }
+function loadState(){ state={here:'rl041',radius:10,far:true,items:[],fixed:[],watch:[],clubs:{},hist:{},lang:PROF.lang||'he',a11y:{fs:0,hc:false,ul:false,mo:false}};
+ const s=store.get(); if(s&&typeof s==='object'){ for(const k of ['here','radius','far','lang','autoLoc','loc','clubs'])if(s[k]!==undefined)state[k]=s[k]; if(!state.clubs||typeof state.clubs!=='object')state.clubs={}; state.a11y=Object.assign({fs:0,hc:false,ul:false,mo:false},s.a11y||{}); hydrate(s); }
  if(!STORES.some(s=>s.id===state.here))state.here='rl041'; if(!I18N[state.lang])state.lang='he'; L=state.lang; if(state.loc)setDistances(state.loc[0],state.loc[1]); }
-function save(){ const o={loc:state.loc,here:state.here,radius:state.radius,far:state.far,lang:state.lang,autoLoc:state.autoLoc,a11y:state.a11y,
+function save(){ const o={loc:state.loc,here:state.here,radius:state.radius,far:state.far,lang:state.lang,autoLoc:state.autoLoc,a11y:state.a11y,clubs:state.clubs,
   items:state.items.map(it=>({code:PRODUCTS[it.pid].code,sid:it.sid,fromSid:it.fromSid,qty:it.qty,got:it.got,subc:it.sub!=null&&PRODUCTS[it.sub]?PRODUCTS[it.sub].code:undefined})),
   fixed:state.fixed.map(f=>f.custom?{custom:f.custom,qty:f.qty}:{code:PRODUCTS[f.pid].code,qty:f.qty,sub:f.sub!=null&&PRODUCTS[f.sub]?PRODUCTS[f.sub].code:undefined}),
   hist:Object.fromEntries(Object.entries(state.hist).map(([i,n])=>[PRODUCTS[i].code,n])), watch:watchOut()}; store.set(o); PROF.lang=state.lang; saveProf(); }
@@ -856,7 +877,7 @@ function resRows(list,R,attr,noSort,lim){ let rows=list.map(p=>{const r=cheapest
   return rows.map(({p,r})=>{ const b=r[0], hi=r[r.length-1], isB=bp&&bp.id===p.id, up=unitPrice(p,b.price);
     return `<li${isB?' class="bestp"':''}><button ${attr}="${p.id}">${isB?`<span class="sr-only">${esc(T('bestTag'))}: </span>`:''}${thumbOf(p)}<span class="wn">${isB?`<span class="btag" aria-hidden="true">${esc(T('bestTag'))}</span>`:''}${esc(pName(p))}${pBrand(p)?` <span class="brand">${esc(pBrand(p))}</span>`:''}<small>${esc([pSize(p),up].filter(Boolean).join(' · '))}</small><small>${esc(T('cheapestAt',{s:sName(b.s.id)+' '+sCity(b.s.id),p:kmTxt(b.s.km)}))}</small>${isB?`<small class="bby">${esc(bestLabel(bp))}</small>`:''}</span><span class="wp">${money(b.price)}${r.length>1&&hi.price>b.price?`<small style="color:var(--brand)"><bdi dir="ltr">−${Math.round((hi.price-b.price)/hi.price*100)}%</bdi></small>`:''}</span></button></li>`; }).join(''); }
 function promoText(pr){ if(!pr)return ''; if(pr.mq>1) return T('promo').multi.replace('{n}',pr.mq).replace('{p}',money(pr.t))+' · '+money(pr.e)+' '+T('perUnitShort'); return (L==='he'&&pr.d)?pr.d:T('promo').sale; }
-function promoBadge(pa){ const pr=pa.promo; if(!pr)return ''; return pr.mq>1?T('dealBadge',{n:pr.mq,t:money(pr.t)}):T('saleSingle',{e:money(pr.e),r:money(pa.reg)}); }
+function promoBadge(pa){ const pr=pa.promo; if(!pr)return (pa.clubOffer?T('clubPrice',{p:money(pa.clubOffer.price)}):''); return (pr.club?'💳 ':'')+(pr.mq>1?T('dealBadge',{n:pr.mq,t:money(pr.t)}):T('saleSingle',{e:money(pr.e),r:money(pa.reg)}))+(!pr.club&&pa.clubOffer?' · '+T('clubPrice',{p:money(pa.clubOffer.price)}):''); }
 function rowNote(pa){ const pr=pa&&pa.promo; if(!pr||pr.mq<=1)return ''; return `<small class="pn">${esc(pr.applies?T('perUnitInDeal',{n:pr.mq,t:money(pr.t)}):T('perOneDeal',{n:pr.mq}))}</small>`; }
 function promoBlock(pa,q,btnId){ const pr=pa&&pa.promo; if(!pr)return '';
   const name=pr.d?`<span class="dn">${esc(T('dealName',{d:pr.d}))}</span>`:'';
@@ -883,6 +904,29 @@ function cheapAlt(pi,qty,sid){ const p=PRODUCTS[pi]; if(!p||p.custom||p.produce|
     const b=at(i,qty); if(!b)continue; const nv=normUnit(c,b.price).v; if(nv>nm.v*0.92)continue;
     const save=(me.price-b.price*(1/ratio))*qty; if(save<0.5)continue; if(!best||save>best.save)best={pid:i,b,save,ratio}; }
   return best; }
+let shOpen=null;
+function shelfHtml(pi,kind){ if(shOpen!==kind+':'+pi) return `<button class="lnk shb" data-shopen="${kind}" data-pi="${pi}">${esc(T('shBtn'))}</button>`;
+  const opts=STORES.filter(x=>x.km<=state.radius||x.id===state.here).filter(s=>priceAt(pi,s.id,1)).map(s=>`<option value="${s.id}"${s.id===state.here?' selected':''}>${esc(sFull(s.id))}</option>`).join('');
+  return `<div class="shf" role="group" aria-labelledby="shH-${kind}"><h3 id="shH-${kind}" tabindex="-1" style="margin:0 0 .4rem;font-size:1rem">${esc(T('shH'))}</h3>
+   <label class="shl">${esc(T('shStore'))}<select id="shSt-${kind}">${opts}</select></label>
+   <label class="shl">${esc(T('shShelf'))}<input id="shP-${kind}" type="number" inputmode="decimal" step="0.01" min="0"></label>
+   <label class="shl">${esc(T('shReg'))}<input id="shR-${kind}" type="number" inputmode="decimal" step="0.01" min="0"></label>
+   <p class="hint" id="shErr-${kind}" role="alert" style="margin:.2rem 0;color:#a3141c"></p>
+   <div class="row2" style="margin:.3rem 0 0"><button class="btn pri" data-shmake="${kind}" data-pi="${pi}">${esc(T('shMake'))}</button><button class="btn" data-shclose="${kind}" data-pi="${pi}">${esc(T('shClose'))}</button></div>
+   <div id="shOut-${kind}"></div><p class="hint" style="margin:.4rem 0 0">${esc(T('shTip'))}</p></div>`; }
+function shelfText(pi,sid,shelf,reg){ const p=PRODUCTS[pi], pa=priceAt(pi,sid,1), st=storeObj(sid), now=new Date();
+  const L2=['פנייה בעניין מחיר שונה מהמחיר שפורסם לפי חוק קידום התחרות בענפי המזון והפארם (סעיף 30 – פרסום מחירים, סעיף 31 – איסור פרסום מטעה).','',
+   'רשת וסניף: '+CHAIN[st.chain].he+' – '+(st.bname||'')+(st.addr?', '+st.addr:''),'מוצר: '+p.name.he+(pSize(p)?' ('+pSize(p)+')':'')+' · ברקוד/קוד: '+p.code,
+   'המחיר שפורסם בקובץ המחירים של הרשת: ₪'+pa.price.toFixed(2)+(pa.promo?(pa.promo.applies?' (מחיר מבצע: '+(pa.promo.d||'')+')':' (מחיר ליחידה; קיים גם מבצע: '+(pa.promo.d||'')+')'):'')+' · קובץ מעודכן ל־'+fmtTime(st.upd||DATA_GEN),
+   'המחיר שהוצג על המדף: ₪'+(+shelf).toFixed(2)];
+  if(reg) L2.push('המחיר שחויבתי בקופה: ₪'+(+reg).toFixed(2));
+  L2.push('תאריך ושעה: '+now.toLocaleString('he-IL'),'','אבקש לבדוק את הפער. מצורפים צילום המדף והקבלה.');
+  return L2.join('\n'); }
+function wireShelf(root,kind,rerender){ root.querySelectorAll(`[data-shopen="${kind}"]`).forEach(b=>b.onclick=()=>{ shOpen=kind+':'+b.dataset.pi; rerender(); const h=$('shH-'+kind); h&&h.focus(); });
+  root.querySelectorAll(`[data-shclose="${kind}"]`).forEach(b=>b.onclick=()=>{ shOpen=null; rerender(); const n=root.querySelector(`[data-shopen="${kind}"]`); n&&n.focus(); });
+  root.querySelectorAll(`[data-shmake="${kind}"]`).forEach(b=>b.onclick=()=>{ const pi=+b.dataset.pi, shelf=$('shP-'+kind).value, reg=$('shR-'+kind).value, sid=$('shSt-'+kind).value; if(!shelf||+shelf<=0){ $('shErr-'+kind).textContent=T('shNeed'); $('shP-'+kind).focus(); return; } $('shErr-'+kind).textContent='';
+    const t=shelfText(pi,sid,shelf,reg); $('shOut-'+kind).innerHTML=`<h4 style="margin:.6rem 0 .3rem" tabindex="-1" id="shOH-${kind}">${esc(T('shTxtH'))}</h4><pre class="shtxt">${esc(t)}</pre><div class="row2" style="margin:0"><button class="btn" id="shCp-${kind}">${esc(T('shCopy'))}</button><a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="https://www.gov.il/he/service/filing_a_complaint_to_fair_trade_authority" target="_blank" rel="noopener">${esc(T('shGov'))}</a></div><div class="row2" style="margin:.4rem 0 0"><a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${esc(T('shWa'))}</a></div>`;
+    $('shCp-'+kind).onclick=async()=>{ try{ await navigator.clipboard.writeText(t); announce(T('copied')); }catch(e){ announce(T('copyFail')); } }; $('shOH-'+kind).focus(); }); }
 function altHtml(pi,qty,swapIx){ const a=cheapAlt(pi,qty); if(!a)return ''; const c=PRODUCTS[a.pid];
   return `<div class="alt"><strong>${esc(T('altH'))}:</strong> ${esc(T('altLine',{n:pName(c)+(pSize(c)?' '+pSize(c):''),p:money(a.b.price),s:sName(a.b.s.id),v:money(a.save)}))}
    ${swapIx!==undefined?` <button class="lnk" data-swap="${swapIx}" data-to="${a.pid}">${esc(T('altSwap'))}<span class="sr-only"> – ${esc(pName(c))}</span></button>`:` <button class="lnk" data-open="${a.pid}">🔍<span class="sr-only"> ${esc(pName(c))}</span></button>`}</div>`; }
@@ -894,7 +938,12 @@ function similarFor(pi,R,exclude){ // similar products sold in stores that don't
     for(const s of stores){ const a=priceAt(i,s.id,1); if(a)out.push({pi:i,s,price:a.price}); } }
   out.sort((a,b)=>a.price-b.price); const seen=new Set(), res=[]; for(const o of out){ if(seen.has(o.s.id))continue; seen.add(o.s.id); res.push(o); if(res.length>=5)break; } return res; }
 function sIdx(sid){return STORES.findIndex(s=>s.id===sid);}
-function priceAt1(g,si,q){ const c=PRICE[si][g]; if(!c)return null; const reg=c/100; const pr=PROMO[si][g];
+function clubOK(si){ const ch=STORES[si].chain; return !!(state.clubs&&state.clubs[ch])||FORCECLUB===ch; }
+function dealPrice(pr,reg,q){ const e=pr[0]/100, promo={e,mq:pr[1],t:pr[2]/100,d:PDESC[pr[3]]||''}; promo.applies=(promo.mq<=1||q>=promo.mq); let price=reg; if(promo.applies) price=promo.mq<=1?e:(Math.floor(q/promo.mq)*promo.t+(q%promo.mq)*reg)/q; return {price,promo}; }
+function priceAt1(g,si,q){ const r=priceAt0(g,si,q); if(!r)return r; const cp=PCLUB[si]&&PCLUB[si][g]; if(!cp)return r;
+  const c=dealPrice(cp,r.reg,q); if(c.price>=r.price-0.004){ return r; } c.promo.club=PDESC[cp[4]]||T('clubTag');
+  if(clubOK(si)) return {price:c.price,reg:r.reg,promo:c.promo,pid:g}; r.clubOffer={price:c.price,promo:c.promo}; return r; }
+function priceAt0(g,si,q){ const c=PRICE[si][g]; if(!c)return null; const reg=c/100; const pr=PROMO[si][g];
   if(pr){ const e=pr[0]/100; if(e<reg){ const promo={e,mq:pr[1],t:pr[2]/100,d:PDESC[pr[3]]||''}; promo.applies=(promo.mq<=1||q>=promo.mq);
       let price=reg; if(promo.applies) price = promo.mq<=1 ? e : (Math.floor(q/promo.mq)*promo.t + (q%promo.mq)*reg)/q;
       return {price,reg,promo,pid:g}; } }
@@ -928,6 +977,7 @@ function eanSvg(code,label){const d=code.split('').map(Number);let bits='101';co
   return `<svg viewBox="0 0 ${w} 76" role="img" aria-label="${esc(label)} – ${code}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr"><rect width="${w}" height="76" fill="#fff"/><g fill="#000">${r}</g><text x="${w/2}" y="74" font-size="9" text-anchor="middle" font-family="monospace" fill="#000">${code}</text></svg>`;}
 
 // ================= RENDER STATIC TEXT =================
+try{ if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window&&/github\.io$/.test(location.hostname)) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }catch(e){}
 function applyLang(){ try{ $('imgCr').textContent=T('imgCredit'); }catch(e){}
   const D=I18N[L]; document.documentElement.lang=L; document.documentElement.dir=D.dir; document.title=D.appName+' – '+D.tagline;
   $('skip').textContent=T('skip'); $('appName').textContent=T('appName'); $('tagline').textContent=T('tagline');
@@ -1128,9 +1178,9 @@ function showProduct(pi,noScroll){
       <a class="navl" href="${mapsUrl(n.s.id)}" target="_blank" rel="noopener" >🗺️ ${esc(T('maps'))}<span class="sr-only"> Google – ${esc(sFull(n.s.id))}</span></a></div>`}</li>`;});
   h+='</ul>';
   const sim=similarFor(pi,R); if(sim.length){ h+=`<h3 class="sect" style="margin:0">${esc(T('similarH'))}</h3><ul class="stores">`+sim.map(o=>`<li class="store"><div class="l1"><span aria-hidden="true">${PRODUCTS[o.pi].emoji}</span><div class="sinfo"><div class="sname">${esc(pName(PRODUCTS[o.pi]))}${pBrand(PRODUCTS[o.pi])?` <span class="brand">${esc(pBrand(PRODUCTS[o.pi]))}</span>`:''}</div><div class="smeta">${esc(sName(o.s.id))} · ${esc(sCity(o.s.id))} · ${esc(kmTxt(o.s.km))}</div></div><div class="sprice">${money(o.price)}</div></div><div class="l2"><button class="addto" data-open="${o.pi}">🔍 ${esc(T('openWhere'))}<span class="sr-only"> – ${esc(pName(PRODUCTS[o.pi]))}</span></button></div></li>`).join('')+'</ul>'; }
-  h+=altHtml(pi,1);
+  h+=altHtml(pi,1)+shelfHtml(pi,'p');
   h+='</article>';
-  const pc=$('productCard'); pc.innerHTML=h; $('results').innerHTML='';
+  const pc=$('productCard'); pc.innerHTML=h; $('results').innerHTML=''; wireShelf(pc,'p',()=>showProduct(pi,true));
   $('qDec').onclick=()=>chq(-1); $('qInc').onclick=()=>chq(1);
   const dp=$('dealP'); if(dp)dp.onclick=()=>{ qty=+dp.dataset.mq; showProduct(pi,true); const t=$('qv'); announce(totFor(PRODUCTS[pi],money(priceAt(pi,state.here,qty).price*qty),qty)); const b2=$('productCard').querySelector('.btn.pri'); b2&&b2.focus(); };
   $('fxP').onclick=()=>{toggleFixed(pi,qty);showProduct(pi,true);$('fxP').focus();};
@@ -1248,7 +1298,7 @@ function showWhere(pi,noScroll){
       <div class="l2"><button class="addto" data-add="${n.s.id}" aria-pressed="${already}">${already?'✔ '+esc(T('inList')):'+ '+esc(T('addList'))}<span class="sr-only"> – ${esc(sName(n.s.id))}, ${money(n.price)}</span></button>
       <a class="navl" href="${wazeUrl(n.s.id)}" target="_blank" rel="noopener">🧭 Waze<span class="sr-only"> – ${esc(sFull(n.s.id))}</span></a></div></li>`;});
   h+=`</ol><div style="padding:.8rem"><button class="lnk" id="wBack">← ${esc(T('back'))}</button></div></article>`;
-  h=h.replace(/<\/article>\s*$/,'')+altHtml(pi,1)+(/<\/article>\s*$/.test(h)?'</article>':''); const wc=$('whereCard'); wc.innerHTML=h; wc.querySelectorAll('.alt [data-open]').forEach(b=>b.onclick=()=>showWhere(+b.dataset.open)); $('wRes').innerHTML=''; $('wCount').textContent='';
+  h=h.replace(/<\/article>\s*$/,'')+altHtml(pi,1)+shelfHtml(pi,'w')+(/<\/article>\s*$/.test(h)?'</article>':''); const wc=$('whereCard'); wc.innerHTML=h; wc.querySelectorAll('.alt [data-open]').forEach(b=>b.onclick=()=>showWhere(+b.dataset.open)); wireShelf(wc,'w',()=>showWhere(pi,true)); $('wRes').innerHTML=''; $('wCount').textContent='';
   const dw=$('dealW'); if(dw)dw.onclick=()=>{ wQty=+dw.dataset.mq; showWhere(pi,true); announce(totFor(PRODUCTS[pi],money(cheapestIn(pi,state.radius,wQty)[0].price*wQty),wQty)); const b2=$('whereCard').querySelector('[data-add]'); b2&&b2.focus(); };
   $('wDec').onclick=()=>{wQty=qAdd(PRODUCTS[pi],wQty,-1);showWhere(pi,true);$('wDec').focus();};
   $('wInc').onclick=()=>{wQty=qAdd(PRODUCTS[pi],wQty,1);showWhere(pi,true);$('wInc').focus();};
@@ -1335,6 +1385,10 @@ function basketHtml(){ const {tot,split,FX}=basketCalc(), b=tot[0], w=tot[tot.le
    ${tot.length>1&&w.t>b.t&&w.miss===b.miss?`<p style="margin:.2rem 0 0">${esc(T('vsWorst',{p:money(w.t-b.t),s:sName(w.s.id)}))}</p>`:''}
    ${hereT&&b.s.id!==state.here&&hereT.t>b.t&&hereT.miss===b.miss?`<p style="margin:.2rem 0 0;font-weight:700;color:var(--brand-d)">${esc(T('vsYour',{s:sName(state.here),p:money(hereT.t-b.t)}))}</p>`:''}
    <div class="l2" style="padding:0;margin-top:.5rem"><button class="addto" data-make="${b.s.id}">${esc(T('makeOne',{s:sName(b.s.id)}))}</button><a class="navl" href="${wazeUrl(b.s.id)}" target="_blank" rel="noopener">🧭 Waze<span class="sr-only"> – ${esc(sFull(b.s.id))}</span></a></div>${b.s.id!==state.here?onlineHtml(b.s.id,FX.map(f=>f.pid).join(',')):''}</div>`;
+  { const chains=[...new Set(tot.filter(x=>x.miss===b.miss).map(x=>x.s.chain))]; const pot=[];
+    for(const ch of chains){ if(state.clubs[ch])continue; const st=tot.find(x=>x.s.chain===ch); if(!st)continue; FORCECLUB=ch; let t=0; FX.forEach(f=>{ const v=fxPrice(f,st.s.id); if(v!==null)t+=v*f.qty; }); FORCECLUB=null; const top2=tot.slice(0,2).some(x=>x.s.chain===ch); if(st.t-t>=1&&(top2||t<b.t-1))pot.push({ch,sid:st.s.id,t,v:st.t-t,best:t<b.t-1}); }
+    pot.sort((a,b)=>b.v-a.v); if(pot.length) h+=`<div class="clubbox" style="margin:.7rem 0 0">${pot.slice(0,2).map(x=>`<p style="margin:0 0 .3rem;font-weight:700">${esc(T('clubSave',{s:sName(x.sid),t:money(x.t),v:money(x.v)}))}</p><button class="addto" data-club="${x.ch}">${esc(T('clubIAm',{s:sName(x.sid)}))}</button>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:.5rem 0">')}<p class="hint" style="margin:.4rem 0 0">${esc(T('clubJoin'))}</p></div>`;
+    const allCh=[...new Set(STORES.map(s=>s.chain))]; h+=`<fieldset class="clubset"><legend>${esc(T('clubMine'))}</legend>${allCh.map(ch=>`<label><input type="checkbox" data-clubtg="${ch}" ${state.clubs[ch]?'checked':''}> ${esc(CHAIN[ch][L])}</label>`).join('')}<p class="hint" style="margin:.3rem 0 0;width:100%">${esc(T('clubNote'))}</p></fieldset>`; }
   { const alts=FX.map((f,i)=>({f,ix:state.fixed.indexOf(f),a:cheapAlt(f.pid,f.qty,b.s.id)})).filter(x=>x.a); if(alts.length){ const v=alts.reduce((t,x)=>t+x.a.save,0);
     h+=`<div class="alt" style="margin:.7rem 0 0">${esc(T('altAll',{v:money(v),k:alts.length}))}<ul style="margin:.3rem 0;padding-inline-start:1.2rem">${alts.map(x=>`<li>${esc(pName(PRODUCTS[x.f.pid]))} ← ${esc(pName(PRODUCTS[x.a.pid]))} (${esc(money(x.a.save))})</li>`).join('')}</ul><button class="addto" data-swapall="${b.s.id}">${esc(T('altAllBtn'))}</button></div>`; } }
   if(split&&split.miss<=b.miss&&split.miss===b.miss&&split.t<b.t-0.005&&b.t-split.t<=50){ h+=`<p class="hint" style="margin:.7rem 0 0;font-weight:700">${esc(T('splitRule',{a:sName(split.a.id),b:sName(split.b.id),p:money(b.t-split.t)}))}</p>`; }
@@ -1439,6 +1493,8 @@ function wireFixed(){ const el=$('listsBody');
       $('subList').querySelectorAll('[data-subset]').forEach(b2=>b2.onclick=()=>{ state.fixed[ix].sub=+b2.dataset.to; subOpen=-1; save(); renderLists(); announce(T('subSet',{n:pName(PRODUCTS[+b2.dataset.to])})); }); },200); }); sq.addEventListener('keydown',e=>{ if(e.key==='Escape'){ e.stopPropagation(); subOpen=-1; renderLists(); } }); }
   const bb=$('bestBtn'); if(bb)bb.onclick=()=>{basketOpen=!basketOpen;renderLists();$('bestBtn').focus();};
   el.querySelectorAll('[data-make]').forEach(b=>b.onclick=()=>{const sid=b.dataset.make;makeListsFrom(()=>sid);});
+  el.querySelectorAll('[data-club]').forEach(b=>b.onclick=()=>{ const ch=b.dataset.club; state.clubs[ch]=true; save(); renderLists(); announce(T('clubOn',{s:CHAIN[ch][L]})); const r=$('basketRes'); if(r){r.setAttribute('tabindex','-1');r.focus();} });
+  el.querySelectorAll('[data-clubtg]').forEach(c=>c.onchange=()=>{ const ch=c.dataset.clubtg; if(c.checked)state.clubs[ch]=true; else delete state.clubs[ch]; save(); renderLists(); announce(T(c.checked?'clubOn':'clubOff',{s:CHAIN[ch][L]})); const n=$('listsBody').querySelector(`[data-clubtg="${ch}"]`); n&&n.focus(); });
   el.querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>{ const ix=+b.dataset.swap, to=+b.dataset.to; if(!state.fixed[ix])return; if(inFixed(to)){state.fixed.splice(ix,1);} else state.fixed[ix].pid=to; save(); renderLists(); announce(T('altSwapped',{n:pName(PRODUCTS[to])})); $('fxH').setAttribute('tabindex','-1'); $('fxH').focus(); });
   el.querySelectorAll('[data-swapall]').forEach(b=>b.onclick=()=>{ let n=0; const sid=b.dataset.swapall; state.fixed.slice().forEach(f=>{ if(f.custom)return; const a=cheapAlt(f.pid,f.qty,sid); if(a&&!inFixed(a.pid)){f.pid=a.pid;n++;} }); save(); renderLists(); announce(T('altSwappedN',{n})); const r=$('basketRes'); if(r){r.setAttribute('tabindex','-1');r.focus();} });
   el.querySelectorAll('[data-makesplit]').forEach(b=>b.onclick=()=>{const sp=basketCalc().split;makeListsFrom(i=>sp.asg[i]);});
@@ -1448,9 +1504,9 @@ function wireCopySite(){ $('listsBody').querySelectorAll('[data-copysite]').forE
 function wireFinish(){ wireCopySite(); wireWatch(); const fb=$('finBtn'); if(fb)fb.onclick=()=>{finOpen=!finOpen;renderLists();$('finBtn').focus();};
   const fa=$('finAll'); if(fa)fa.onclick=()=>{finOpen=false;renderLists();announce(T('keptAll'));};
   const fs=$('finSplit'); if(fs)fs.onclick=()=>{ const sid=fs.dataset.s, f=finishCalc(); for(const it of f.best.moved){ it.sid=sid; } const m={}; state.items=state.items.filter(it=>{const k=it.pid+'|'+it.sid;if(m[k]){m[k].qty+=it.qty;return false;}m[k]=it;return true;}); save(); renderBadge(); finOpen=false; renderLists(); announce(T('movedAside',{s:sName(sid)})); const h=$('lh-'+sid); if(h){h.setAttribute('tabindex','-1');h.focus();} }; }
-function onlineHtml(sid,ids){ const s=storeObj(sid), o=ONLINE[s.chain];
+function onlineHtml(sid,ids,tot){ const s=storeObj(sid), o=ONLINE[s.chain];
   if(!o) return `<p class="hint" style="margin:.4rem 0 0">🚚 ${esc(T('noOnline',{s:sName(sid)}))}</p>`;
-  return `<div class="online"><p class="hint" style="margin:0 0 .4rem">${esc(T('deliveryNote'))}</p><div class="row2" style="margin:0"><a class="navl" href="${o.url}" target="_blank" rel="noopener">${esc(T('deliveryBtn',{s:sName(sid)}))}${o.pickup?' '+esc(T('pickupNote')):''}</a><button class="lnk" data-copysite="${esc(ids)}">${esc(T('copyForSite'))}</button></div></div>`; }
+  return `<div class="online"><p class="hint" style="margin:0 0 .4rem">${esc(T('deliveryNote'))}</p>${o.fee?`<p class="hint" style="margin:0 0 .4rem;font-weight:700">🚚 ${esc(delInfo(s.chain,tot||0))}</p>`:''}<div class="row2" style="margin:0"><a class="navl" href="${o.url}" target="_blank" rel="noopener">${esc(T('deliveryBtn',{s:sName(sid)}))}${o.pickup?' '+esc(T('pickupNote')):''}</a><button class="lnk" data-copysite="${esc(ids)}">${esc(T('copyForSite'))}</button></div></div>`; }
 /* Review & order: step 1 check the list, step 2 per store order online (open the chain's site + copy its items) or go there. */
 let revStep=1, revKeep=null;
 function storeItemsText(sid){ return state.items.filter(it=>it.sid===sid).map(it=>{ const p=PRODUCTS[it.pid]; return p.name.he+(p.produce?' '+qFmt(p,it.qty):(it.qty>1?' ×'+it.qty:''))+(it.sub!=null&&PRODUCTS[it.sub]?' ('+T('subIf',{n:PRODUCTS[it.sub].name.he}).replace('🔄 ','')+')':''); }).join('\n'); }
@@ -1464,7 +1520,7 @@ function revHtml(){ const g={}; state.items.forEach((it,ix)=>{(g[it.sid]=g[it.si
     order.map(sid=>{ const st=storeObj(sid), o=ONLINE[st.chain], tot=g[sid].reduce((a,[it])=>a+(pp(it.pid,sid,it.qty)||0)*it.qty,0);
       return `<section class="revs"><h3 style="margin:0 0 .2rem;font-size:1rem">📍 ${esc(sFull(sid))}</h3><p style="margin:0 0 .4rem;font-weight:800">${esc(T('revTot',{s:sName(sid),t:money(tot)}))} · ${esc(T('items',{n:g[sid].length}))}</p>
       <div class="row2" style="margin:0">${o?`<a class="btn pri" href="${o.url}" target="_blank" rel="noopener" data-revgo="${sid}" style="display:flex;align-items:center;justify-content:center;text-decoration:none">${esc(T('revOnline',{s:sName(sid)}))}${o.pickup?' '+esc(T('pickupNote')):''}</a>`:`<a class="btn" href="${wazeUrl(sid)}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">${esc(T('revNav'))}<span class="sr-only"> – ${esc(sFull(sid))}</span></a>`}<button class="btn" data-revcopy="${sid}">${esc(T('revCopy',{s:sName(sid)}))}</button></div>
-      ${o?'':`<p class="hint" style="margin:.3rem 0 0">${esc(T('revNoOnline',{s:sName(sid)}))}</p>`}</section>`; }).join('')+
+      ${o?(o.fee?`<p class="hint" style="margin:.3rem 0 0;font-weight:700">🚚 ${esc(delInfo(st.chain,tot))}</p>`:''):`<p class="hint" style="margin:.3rem 0 0">${esc(T('revNoOnline',{s:sName(sid)}))}</p>`}</section>`; }).join('')+
     `<p class="hint" style="margin:.6rem 0">${esc(T('revHow'))}</p><div class="row2"><button class="btn" id="revBack">${esc(T('revBack'))}</button><button class="btn" id="revWa">${esc(T('revWa'))}</button></div><div class="row2" style="margin-top:.4rem"><button class="btn" id="revCancel">${esc(T('revClose'))}</button></div>`; }
 function openReview(){ revStep=1; revKeep=state.items.map(()=>true); let d=$('revDlg'); if(!d){ d=document.createElement('div'); d.id='revDlg'; d.className='revov'; d.innerHTML='<div class="revp" role="dialog" aria-modal="true" aria-labelledby="revH"></div>'; document.body.appendChild(d);
     d.addEventListener('keydown',e=>{ if(e.key==='Escape'){ e.preventDefault(); closeReview(); } if(e.key==='Tab'){ const f=[...d.querySelectorAll('button,a[href],input')].filter(x=>!x.disabled&&x.offsetParent); if(!f.length)return; if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus();} else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus();} } }); }
